@@ -52,4 +52,6 @@ To run all numerical verifications and figures locally:
 pip install numpy scipy pandas matplotlib
 ```
 
-*Prepared under the Khalanga Crest for ASSA Actuarial Candidates.*
+> *"All models are wrong, but some are useful."* — George E. P. Box
+
+*Prepared under the Khalanga Crest for ASSA Actuarial Candidates · Released under the [MIT License](https://github.com/thabangTheActuaryCoder/ASSA-A211-Financial-Mathematics/blob/main/LICENSE).*

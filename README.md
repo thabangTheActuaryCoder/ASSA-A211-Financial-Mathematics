@@ -12,6 +12,11 @@
   <a href="https://thabangtheactuarycoder.github.io/ASSA-A211-Financial-Mathematics/"><img src="https://img.shields.io/badge/Course%20Notes%20%26%20Slides-Read%20Online-C31330?style=flat-square" alt="Read Online" /></a>
   <img src="https://img.shields.io/badge/ASSA%20Syllabus-2027%20A211-4E5A7A?style=flat-square" alt="ASSA 2027 Syllabus" />
   <img src="https://img.shields.io/badge/Stack-Python%20%7C%20Quarto%20%7C%20LaTeX-1B7A78?style=flat-square" alt="Python Quarto LaTeX" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-C98A2B?style=flat-square" alt="MIT License" /></a>
+</p>
+
+<p align="center">
+  <em>&ldquo;All models are wrong, but some are useful.&rdquo;</em> &mdash; George E. P. Box
 </p>
 
 ---
@@ -58,3 +63,7 @@ Pushing to `main` automatically publishes the Quarto Book and slide PDFs via Git
 ## Branding & Styling
 
 Custom **Khalanga × ASSA** theme lives in [`style/khalanga-assa-beamer.sty`](./style/khalanga-assa-beamer.sty) and [`notes/theme/`](./notes/theme/), pairing the **Khalanga Heraldic Crest** (`style/logos/khalanga-crest.png`) with the ASSA colour palette (ASSA Crimson `#C31330`, Dark Crimson `#8F0D22`, ASSA Slate `#4E5A7A`, Deep Slate `#2B3448`, Teal `#1B7A78`, and Gold `#C98A2B`).
+
+## License
+
+Released under the [MIT License](./LICENSE) © 2026–2027 Thabang Bongani Junior Baloyi (*Khalanga Actuarial Series*).

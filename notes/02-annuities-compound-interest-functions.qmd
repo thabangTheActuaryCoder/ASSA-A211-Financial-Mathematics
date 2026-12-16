@@ -142,6 +142,45 @@ Students lose easy marks by thinking *"higher frequency $p$ always means a bigge
 | **8** | $\ddot{a}_{\overline{n}|}^{(2)}$ / $\ddot{s}_{\overline{n}|}^{(2)}$ | $d^{(2)} = 7.5499\%$ | $7.1101$ | $15.3502$ | Half-yearly in advance |
 | **9 (Largest)** | $\ddot{a}_{\overline{n}|}$ / $\ddot{s}_{\overline{n}|}$ | $d = 7.4074\%$ | $7.2469$ | $15.6455$ | Entire R1 paid **earliest** (start of year) |
 
+::: {.proof}
+**Full Step-by-Step Mathematical Proofs of the Four Key Pairwise Comparisons (Zero Skipped Steps!):**
+
+1. **Proof that $\ddot{s}_{\overline{n}|} > s_{\overline{n}|}$ (and $\ddot{a}_{\overline{n}|} > a_{\overline{n}|}$) because $0 < d < i$:**
+   - *Step 1 (Write both definitions):* $\ddot{s}_{\overline{n}|} = \dfrac{(1+i)^n - 1}{d}$ and $s_{\overline{n}|} = \dfrac{(1+i)^n - 1}{i}$.
+   - *Step 2 (Prove $0 < d < i$):* For any $i > 0$, we have $1 + i > 1 \implies \dfrac{1}{1+i} < 1 \implies d = \dfrac{i}{1+i} < i$ (and $d > 0$).
+   - *Step 3 (Take reciprocals — inequality flips!):* $0 < d < i \implies \dfrac{1}{d} > \dfrac{1}{i}$.
+   - *Step 4 (Multiply both sides by the positive numerator $(1+i)^n - 1 > 0$):*
+     $$
+     \frac{(1+i)^n - 1}{d} > \frac{(1+i)^n - 1}{i} \implies \mathbf{\ddot{s}_{\overline{n}|} > s_{\overline{n}|}}.
+     $$
+     *(Exact difference check: $\ddot{s}_{\overline{n}|} - s_{\overline{n}|} = \big((1+i)^n - 1\big)\!\left(\frac{1}{d} - \frac{1}{i}\right) = \big((1+i)^n - 1\big)\!\left(\frac{1+i}{i} - \frac{1}{i}\right) = (1+i)^n - 1 > 0$! Multiplying step 3 by $(1 - v^n) > 0$ identically proves $\ddot{a}_{\overline{n}|} > a_{\overline{n}|}$.)*
+
+2. **Proof that $a_{\overline{n}|}^{(p)} > a_{\overline{n}|}$ (and $s_{\overline{n}|}^{(p)} > s_{\overline{n}|}$) for integer $p > 1$ because $0 < i^{(p)} < i$:**
+   - *Step 1 (Expand $1 + i = (1 + i^{(p)}/p)^p$ by the Binomial Theorem):*
+     $$
+     1 + i = \left(1 + \frac{i^{(p)}}{p}\right)^p = 1 + p\left(\frac{i^{(p)}}{p}\right) + \binom{p}{2}\left(\frac{i^{(p)}}{p}\right)^2 + \dots > 1 + i^{(p)} \implies 0 < i^{(p)} < i.
+     $$
+   - *Step 2 (Take reciprocals & multiply by $1 - v^n > 0$):*
+     $$
+     \frac{1}{i^{(p)}} > \frac{1}{i} \implies \frac{1 - v^n}{i^{(p)}} > \frac{1 - v^n}{i} \implies \mathbf{a_{\overline{n}|}^{(p)} > a_{\overline{n}|}} \quad (\text{and } \mathbf{s_{\overline{n}|}^{(p)} > s_{\overline{n}|}}).
+     $$
+
+3. **Proof that $\ddot{a}_{\overline{n}|} > \ddot{a}_{\overline{n}|}^{(p)}$ (and $\ddot{s}_{\overline{n}|} > \ddot{s}_{\overline{n}|}^{(p)}$) for integer $p > 1$ because $0 < d < d^{(p)}$ (THE #1 Frequency Trap!):**
+   - *Step 1 (Prove $d < d^{(p)}$ via Bernoulli's inequality):* Let $x = 1 - v^{1/p} \in (0, 1)$, so $v^{1/p} = 1 - x$ and $d^{(p)} = p x$. Since $(1 - x)^p > 1 - px$ for integer $p \ge 2$ and $0 < x < 1$:
+     $$
+     1 - d = v = (1 - x)^p > 1 - px = 1 - d^{(p)} \implies 0 < d < d^{(p)}.
+     $$
+   - *Step 2 (Take reciprocals & multiply by $1 - v^n > 0$):*
+     $$
+     \frac{1}{d} > \frac{1}{d^{(p)}} \implies \frac{1 - v^n}{d} > \frac{1 - v^n}{d^{(p)}} \implies \mathbf{\ddot{a}_{\overline{n}|} > \ddot{a}_{\overline{n}|}^{(p)}} \quad (\text{and } \mathbf{\ddot{s}_{\overline{n}|} > \ddot{s}_{\overline{n}|}^{(p)}}).
+     $$
+
+4. **Proof that $a_{\overline{n}|}^{(p)} < \bar{a}_{\overline{n}|} < \ddot{a}_{\overline{n}|}^{(p)}$ (and $s_{\overline{n}|}^{(p)} < \bar{s}_{\overline{n}|} < \ddot{s}_{\overline{n}|}^{(p)}$) because $d^{(p)} < \delta < i^{(p)}$:**
+   - Using the strict exponential inequality $e^u > 1 + u$ (valid for all $u \neq 0$):
+     - Set $u = +\delta/p > 0$: $e^{\delta/p} - 1 > \delta/p \implies i^{(p)} = p(e^{\delta/p} - 1) > \delta \implies \dfrac{1}{\delta} > \dfrac{1}{i^{(p)}} \implies \mathbf{\bar{a}_{\overline{n}|} > a_{\overline{n}|}^{(p)}}$.
+     - Set $u = -\delta/p < 0$: $e^{-\delta/p} > 1 - \delta/p \implies 1 - e^{-\delta/p} < \delta/p \implies d^{(p)} = p(1 - e^{-\delta/p}) < \delta \implies \dfrac{1}{d^{(p)}} > \dfrac{1}{\delta} \implies \mathbf{\ddot{a}_{\overline{n}|}^{(p)} > \bar{a}_{\overline{n}|}}$. $\blacksquare$
+:::
+
 ### 2. Increasing & Decreasing Annuity Comparisons (Universal vs. Practical Rules)
 
 1. **Same-numerator increasing trio (ALWAYS holds for all $i > 0, n \ge 1$):**

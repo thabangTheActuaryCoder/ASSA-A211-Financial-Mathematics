@@ -9,6 +9,16 @@
 
 Passing ASSA Subject A211 on the first attempt requires pairing **core theoretical mastery** (aligned to the **2019 CM1 Financial Mathematics notes** and the **2027 ASSA A211 Syllabus**) with **surgical exam technique** tuned to how ASSA examiners actually set questions and award marks [@assa2027a211].
 
+::: {.callout-important}
+## IFoA CM1A & CM1B Chief Examiner Requirements (Applies Directly to ASSA A211)
+Across recent IFoA CM1 Examiners' Reports (accessible without membership via free **IFoA VLE guest access** and the open **IAI Examiners' Report portal**), markers consistently penalise five avoidable habits:
+1. **Insufficient intermediate working:** Always display full annuity/discount factor substitutions so you earn follow-through method marks after any arithmetic slip.
+2. **Hard-coding inputs in spreadsheet models (Paper B):** Link every formula dynamically to a clearly labelled input block — hard-coded numbers break sensitivity tests and forfeit audit-trail marks.
+3. **Cashflow timing & valuation-horizon oversights:** Verify whether payments are in advance vs. in arrears, whether yields are nominal vs. effective, and check the exact valuation horizon (sketch a number line first!).
+4. **Action-verb & context discipline:** Match the command verb (*state*, *outline*, *calculate*, *discuss*) and tie discursive answers directly to the specific financial scenario rather than pasting generic textbook lists.
+5. **Time allocation:** Avoid getting stuck debugging one complex formula or searching open-book notes; secure high-probability marks across all parts first.
+:::
+
 ## Crosswalk: 2019 CM1 Notes $\leftrightarrow$ 2027 ASSA Syllabus $\leftrightarrow$ Past Papers
 
 Every Financial Mathematics chapter in the **2019 CM1 Core Reading (Chapters 2–14)** maps cleanly into this book and recurs predictably across the **2019–2026 ASSA A211 exam sittings**:

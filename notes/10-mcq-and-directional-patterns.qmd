@@ -226,13 +226,49 @@ At a positive annual effective interest rate $i > 0$ and term $n \ge 2$, which o
 - **D.** $(Ia)_{\overline{n}|} > (Da)_{\overline{n}|}$
 
 ::: {.callout-tip collapse="true"}
-## Reveal Answer & Distractor Autopsy (MCQ 9)
+## Reveal Answer & Complete Algebraic Dissection of Every Option (MCQ 9)
 **Correct Answer: B.**
 
-- **Why B is right:** All four accumulated values share the numerator $(1+i)^n - 1$, and their denominators strictly decrease: $i^{(4)} > \delta > d^{(12)} > d^{(2)} \implies s_{\overline{n}|}^{(4)} < \bar{s}_{\overline{n}|} < \ddot{s}_{\overline{n}|}^{(12)} < \ddot{s}_{\overline{n}|}^{(2)}$!
-- **Trap in A (THE #1 Frequency Trap!):** Reverses the direction for **advance** annuities! Increasing $p$ delays part of each year's payment past Day 1, so $\ddot{a}_{\overline{n}|}^{(12)} < \ddot{a}_{\overline{n}|}^{(4)} < \ddot{a}_{\overline{n}|}$!
-- **Trap in C:** Continuous payments arrive *earlier* on average than monthly-in-arrears payments ($\delta < i^{(12)}$), so $\bar{a}_{\overline{n}|} > a_{\overline{n}|}^{(12)}$!
-- **Trap in D:** $(Da)_{\overline{n}|}$ pays the largest cashflows *earlier* than $(Ia)_{\overline{n}|}$ for the same total cash $\frac{n(n+1)}{2}$, so $(Da)_{\overline{n}|} > (Ia)_{\overline{n}|}$ for all $n \ge 2, i > 0$!
+**How to dissect EVERY option from scratch by substituting closed-form definitions** (remember: every PV annuity has numerator $1 - v^n > 0$ and every AV annuity has numerator $(1+i)^n - 1 > 0$, so comparing fractions with the **same positive numerator** means **smaller denominator = LARGER value**!):
+
+- **Dissecting Option A ($\ddot{a}_{\overline{n}|}^{(12)} > \ddot{a}_{\overline{n}|}^{(4)} > \ddot{a}_{\overline{n}|}$?):**
+  Translate each symbol:
+  $$
+  \ddot{a}_{\overline{n}|}^{(12)} = \frac{1 - v^n}{d^{(12)}}, \qquad
+  \ddot{a}_{\overline{n}|}^{(4)} = \frac{1 - v^n}{d^{(4)}}, \qquad
+  \ddot{a}_{\overline{n}|} = \frac{1 - v^n}{d}.
+  $$
+  Compare denominators using $d < d^{(4)} < d^{(12)}$ (higher $p$ pushes $d^{(p)}$ **UP** toward $\delta$!). Dividing the same positive numerator $(1 - v^n)$ by a **larger** denominator gives a **smaller** number:
+  $$
+  d < d^{(4)} < d^{(12)} \implies \frac{1 - v^n}{d^{(12)}} < \frac{1 - v^n}{d^{(4)}} < \frac{1 - v^n}{d} \implies \ddot{a}_{\overline{n}|}^{(12)} < \ddot{a}_{\overline{n}|}^{(4)} < \ddot{a}_{\overline{n}|}.
+  $$
+  Option A has the arrows backwards $\implies$ **FALSE!**
+
+- **Dissecting Option B ($s_{\overline{n}|}^{(4)} < \bar{s}_{\overline{n}|} < \ddot{s}_{\overline{n}|}^{(12)} < \ddot{s}_{\overline{n}|}^{(2)}$?):**
+  Translate each symbol (note the common positive numerator $N = (1+i)^n - 1 > 0$!):
+  $$
+  s_{\overline{n}|}^{(4)} = \frac{(1+i)^n - 1}{i^{(4)}}, \quad
+  \bar{s}_{\overline{n}|} = \frac{(1+i)^n - 1}{\delta}, \quad
+  \ddot{s}_{\overline{n}|}^{(12)} = \frac{(1+i)^n - 1}{d^{(12)}}, \quad
+  \ddot{s}_{\overline{n}|}^{(2)} = \frac{(1+i)^n - 1}{d^{(2)}}.
+  $$
+  From the rate ordering $d^{(2)} < d^{(12)} < \delta < i^{(4)}$, the denominators **strictly decrease** from left to right:
+  $$
+  i^{(4)} > \delta > d^{(12)} > d^{(2)}
+  \implies \frac{N}{i^{(4)}} < \frac{N}{\delta} < \frac{N}{d^{(12)}} < \frac{N}{d^{(2)}}
+  \implies s_{\overline{n}|}^{(4)} < \bar{s}_{\overline{n}|} < \ddot{s}_{\overline{n}|}^{(12)} < \ddot{s}_{\overline{n}|}^{(2)}.
+  $$
+  Every single inequality holds strictly for all $i > 0, n \ge 1$ $\implies$ **100% TRUE!**
+
+- **Dissecting Option C ($\bar{a}_{\overline{n}|} < a_{\overline{n}|}^{(12)} < \ddot{a}_{\overline{n}|}^{(12)}$?):**
+  Translate: $\bar{a}_{\overline{n}|} = \frac{1 - v^n}{\delta}$ vs. $a_{\overline{n}|}^{(12)} = \frac{1 - v^n}{i^{(12)}}$. Since $\delta < i^{(12)}$, dividing by the smaller denominator $\delta$ makes $\bar{a}_{\overline{n}|} > a_{\overline{n}|}^{(12)}$ (the first inequality is reversed!) $\implies$ **FALSE!**
+
+- **Dissecting Option D ($(Ia)_{\overline{n}|} > (Da)_{\overline{n}|}$?):**
+  Translate both into explicit sums: $(Ia)_{\overline{n}|} = \sum_{k=1}^n k v^k$ and $(Da)_{\overline{n}|} = \sum_{k=1}^n (n + 1 - k)v^k$. Test $n = 2$ directly:
+  $$
+  (Da)_{\overline{2}|} - (Ia)_{\overline{2}|} = (2v + v^2) - (v + 2v^2) = v - v^2 = v(1 - v) > 0 \implies (Da)_{\overline{2}|} > (Ia)_{\overline{2}|}!
+  $$
+  More generally, $(Da)_{\overline{n}|} = \frac{n - a_{\overline{n}|}}{i} > \frac{\ddot{a}_{\overline{n}|} - n v^n}{i} = (Ia)_{\overline{n}|}$ for all $n \ge 2, i > 0$ because the bigger payments arrive earlier $\implies$ **FALSE!**
 :::
 
 ---
@@ -247,13 +283,68 @@ For any positive effective annual interest rate $i > 0$, integer $n \ge 2$, and 
 - **D.** $\ddot{s}_{\overline{n}|} = s_{\overline{n-1}|} + 1$
 
 ::: {.callout-tip collapse="true"}
-## Reveal Answer & Distractor Autopsy (MCQ 10)
+## Reveal Answer & Complete Algebraic Dissection of Every Option (MCQ 10)
 **Correct Answer: D (FALSE!).**
 
-- **5-second $n = 1$ / $i = 0$ kill-shot on D:** Look at $i \to 0^+$: LHS $\ddot{s}_{\overline{n}|} \to n$, while RHS $s_{\overline{n-1}|} + 1 \to (n-1) + 1 = n$ (passes $i = 0$!). Now plug **$n = 1$** with $i > 0$: LHS is $\ddot{s}_{\overline{1}|} = 1 + i$, whereas RHS is $s_{\overline{0}|} + 1 = 0 + 1 = 1 \neq 1 + i$ ❌! The **true** identity is **$\ddot{s}_{\overline{n}|} = s_{\overline{n+1}|} - 1$** (option D copied the index-shift direction from $\ddot{a}_{\overline{n}|} = 1 + a_{\overline{n-1}|}$!).
-- **Why A is TRUE (`Apr 2019 Specimen`):** $\frac{1}{d^{(p)}} - \frac{1}{i^{(p)}} = \frac{1}{p}$ identically for all $i > 0$, so multiplying by $(1 - v^n)$ gives $\ddot{a}_{\overline{n}|}^{(p)} - a_{\overline{n}|}^{(p)} = \frac{1 - v^n}{p}$.
-- **Why B is TRUE:** $\frac{i^{(p)}}{1 - v^n} - \frac{i^{(p)}}{(1+i)^n - 1} = \frac{i^{(p)}(1 - v^n)}{1 - v^n} = i^{(p)}$.
-- **Why C is TRUE (`Sep 2025 Q1(iv)`):** Since $(Ia)_{\overline{n-1}|} + n v^n = (Ia)_{\overline{n}|}$, the LHS equals $(X - Y)a_{\overline{n}|} + Y(Ia)_{\overline{n}|} = \sum_{k=1}^n \big((X - Y) + kY\big)v^k = \sum_{k=1}^n \big(X + (k - 1)Y\big)v^k$!
+**Complete step-by-step algebraic dissection of EVERY single option (zero skipped steps!):**
+
+- **Dissecting Option A ($\ddot{a}_{\overline{n}|}^{(p)} - a_{\overline{n}|}^{(p)} \stackrel{?}{=} \dfrac{1 - v^n}{p}$ — `Apr 2019 Specimen`):**
+  1. Substitute the definitions $\ddot{a}_{\overline{n}|}^{(p)} = \frac{1 - v^n}{d^{(p)}}$ and $a_{\overline{n}|}^{(p)} = \frac{1 - v^n}{i^{(p)}}$, and factor out $(1 - v^n)$:
+     $$
+     \ddot{a}_{\overline{n}|}^{(p)} - a_{\overline{n}|}^{(p)}
+     = \frac{1 - v^n}{d^{(p)}} - \frac{1 - v^n}{i^{(p)}}
+     = (1 - v^n)\left(\frac{1}{d^{(p)}} - \frac{1}{i^{(p)}}\right).
+     $$
+  2. Substitute $d^{(p)} = p(1 - v^{1/p})$ and $i^{(p)} = p\big((1+i)^{1/p} - 1\big) = p(v^{-1/p} - 1)$:
+     $$
+     \frac{1}{d^{(p)}} - \frac{1}{i^{(p)}}
+     = \frac{1}{p(1 - v^{1/p})} - \frac{1}{p(v^{-1/p} - 1)}.
+     $$
+  3. Multiply top and bottom of the second fraction by $v^{1/p}$ (so $v^{1/p}(v^{-1/p} - 1) = 1 - v^{1/p}$, matching the first denominator!):
+     $$
+     \frac{1}{d^{(p)}} - \frac{1}{i^{(p)}}
+     = \frac{1}{p}\left[\frac{1}{1 - v^{1/p}} - \frac{v^{1/p}}{1 - v^{1/p}}\right]
+     = \frac{1}{p}\cdot\frac{1 - v^{1/p}}{1 - v^{1/p}}
+     = \frac{1}{p}.
+     $$
+  4. Multiply back by $(1 - v^n)$: $\ddot{a}_{\overline{n}|}^{(p)} - a_{\overline{n}|}^{(p)} = \dfrac{1 - v^n}{p}$ $\implies$ **TRUE!**
+
+- **Dissecting Option B ($\dfrac{1}{a_{\overline{n}|}^{(p)}} - \dfrac{1}{s_{\overline{n}|}^{(p)}} \stackrel{?}{=} i^{(p)}$):**
+  1. Substitute $a_{\overline{n}|}^{(p)} = \dfrac{1 - v^n}{i^{(p)}}$ and $s_{\overline{n}|}^{(p)} = \dfrac{(1+i)^n - 1}{i^{(p)}}$ (note: $(1+i)^n - 1$, never $v^n - 1$!):
+     $$
+     \frac{1}{a_{\overline{n}|}^{(p)}} - \frac{1}{s_{\overline{n}|}^{(p)}}
+     = \frac{i^{(p)}}{1 - v^n} - \frac{i^{(p)}}{(1+i)^n - 1}.
+     $$
+  2. Multiply top and bottom of the second fraction by $v^n = (1+i)^{-n}$ (so $v^n\big((1+i)^n - 1\big) = 1 - v^n$!):
+     $$
+     \frac{i^{(p)}}{1 - v^n} - \frac{i^{(p)}\,v^n}{1 - v^n}
+     = \frac{i^{(p)}(1 - v^n)}{1 - v^n} = i^{(p)} \implies \textbf{TRUE!}
+     $$
+
+- **Dissecting Option C ($(X - Y)a_{\overline{n}|} + Y(Ia)_{\overline{n-1}|} + Y n v^n \stackrel{?}{=} \sum_{k=1}^n (X + (k-1)Y)v^k$ — `Sep 2025 Q1(iv)`):**
+  1. Substitute the explicit sum definitions $a_{\overline{n}|} = \sum_{k=1}^n v^k$ and $(Ia)_{\overline{n-1}|} = \sum_{k=1}^{n-1} k v^k$:
+     $$
+     \text{LHS} = (X - Y)\sum_{k=1}^n v^k + Y\underbrace{\left(\sum_{k=1}^{n-1} k v^k + n v^n\right)}_{= \sum_{k=1}^n k v^k}.
+     $$
+  2. Combine both sums over $k = 1, \dots, n$:
+     $$
+     \text{LHS} = \sum_{k=1}^n \Big[(X - Y) + kY\Big]v^k = \sum_{k=1}^n \Big[X + (k - 1)Y\Big]v^k = \text{RHS} \implies \textbf{TRUE!}
+     $$
+
+- **Dissecting Option D ($\ddot{s}_{\overline{n}|} \stackrel{?}{=} s_{\overline{n-1}|} + 1$):**
+  1. Expand the LHS using $\ddot{s}_{\overline{n}|} = (1+i)\,s_{\overline{n}|} = (1+i)\dfrac{(1+i)^n - 1}{i}$:
+     $$
+     \ddot{s}_{\overline{n}|}
+     = \frac{(1+i)^{n+1} - (1+i)}{i}
+     = \frac{(1+i)^{n+1} - 1 - i}{i}
+     = \frac{(1+i)^{n+1} - 1}{i} - \frac{i}{i}
+     = \mathbf{s_{\overline{n+1}|} - 1}.
+     $$
+  2. Compare against the RHS using $s_{\overline{n-1}|} = \dfrac{(1+i)^{n-1} - 1}{i}$:
+     $$
+     s_{\overline{n-1}|} + 1 = \frac{(1+i)^{n-1} - 1 + i}{i} \neq \frac{(1+i)^{n+1} - 1 - i}{i} = \ddot{s}_{\overline{n}|}.
+     $$
+  3. *(Fast $n = 1$ check: LHS $= \ddot{s}_{\overline{1}|} = 1 + i$, RHS $= s_{\overline{0}|} + 1 = 1 \neq 1 + i$!)* $\implies$ **FALSE — Option D is the answer!**
 :::
 
 ## Python Verification & Distractor Anatomy Visualisation

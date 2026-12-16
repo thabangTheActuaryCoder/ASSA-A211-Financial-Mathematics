@@ -174,21 +174,43 @@ Students lose easy marks by thinking *"higher frequency $p$ always means a bigge
 | **11** | $a_{\overline{m+n}|} = a_{\overline{m}|} + v^m a_{\overline{n}|}$ | Split stream at $t = m$ and discount second piece by $v^m$ | Using $v^n$ instead of $v^m$ |
 | **12** | $(Ia)_{\overline{n}|} = (Ia)_{\overline{n-1}|} + n\,v^n$ (`Sep 2025 Q1`) | Peel off the final payment $n$ at $t = n$! | Forgetting $+n v^n$ when replacing $(Ia)_{\overline{n}|}$ |
 
-### 4. The 10-Second MCQ Elimination Weapons ($i \to 0^+$ & $n = 1$ Tests!)
+### 4. The Step-by-Step Dissection Method (Translate Symbols Into Plain Algebra!)
 
-When an MCQ gives four messy algebraic formulas and asks *"Which one equals...?"*, **NEVER panic or expand everything blindly!** Run these two 5-second stress tests:
+You **never** have to memorise all 12 identities by heart! Whenever an MCQ asks *"Which identity is TRUE / FALSE?"* or *"Which annuity is greater?"*, **dissect** each option in three mechanical steps using ordinary algebra:
 
-1. **Zero-Interest Test ($i \to 0^+$, so $v = 1$):**
-   - Every unit level annuity ($a_{\overline{n}|}, \ddot{a}_{\overline{n}|}, a_{\overline{n}|}^{(p)}, \bar{a}_{\overline{n}|}, s_{\overline{n}|}, \ddot{s}_{\overline{n}|}^{(p)}$) MUST collapse to **$n$** (total raw cash paid!).
-   - Every arithmetic annuity paying $X, X+Y, \dots, X+(n-1)Y$ MUST collapse to $nX + Y\frac{(n-1)n}{2}$!
-   - Any option that evaluates to $n + 1$, $n - 1$, or $nX + Y\frac{n(n+1)}{2}$ is **100% WRONG — eliminate immediately!**
-2. **Single-Year Test ($n = 1$):**
-   - Plug $n = 1$: $a_{\overline{1}|} = v$, $\ddot{a}_{\overline{1}|} = 1$, $s_{\overline{1}|} = 1$, $\ddot{s}_{\overline{1}|} = 1 + i$, $(Ia)_{\overline{1}|} = v$, $(I\ddot{a})_{\overline{1}|} = 1$, $(Ia)_{\overline{0}|} = 0$!
-   - *Watch it destroy `ASSA Sep 2025 Q1(iv)` in 4 seconds!* For payments $X, X+Y, \dots$ over $n = 1$ year, there is ONLY ONE payment: **$X$ at $t = 1$**, so PV MUST equal **$X v$**!
-     - Option A: $X a_{\overline{1}|} + Y (Ia)_{\overline{1}|} = Xv + Yv \neq Xv$ ❌
-     - Option B: $(X - Y)a_{\overline{1}|} + Y(Ia)_{\overline{0}|} = (X - Y)v \neq Xv$ ❌
-     - Option C: $(X + Y)(Ia)_{\overline{1}|} = (X + Y)v \neq Xv$ ❌
-     - Option D: $(X - Y)a_{\overline{1}|} + Y(Ia)_{\overline{0}|} + Y(1)v^1 = (X - Y)v + 0 + Yv = \mathbf{Xv}$ ✅ **INSTANT WINNER!**
+1. **Step 1 — Translate every actuarial symbol into its raw closed-form (or sum):**
+   $$
+   \begin{aligned}
+   a_{\overline{n}|} &= \frac{1 - v^n}{i} = \sum_{k=1}^n v^k, &
+   s_{\overline{n}|} &= \frac{(1+i)^n - 1}{i} = \sum_{k=0}^{n-1} (1+i)^k, \\[4pt]
+   \ddot{a}_{\overline{n}|} &= \frac{1 - v^n}{d} = (1+i)\frac{1 - v^n}{i}, &
+   \ddot{s}_{\overline{n}|} &= \frac{(1+i)^n - 1}{d} = (1+i)\frac{(1+i)^n - 1}{i}, \\[4pt]
+   a_{\overline{n}|}^{(p)} &= \frac{1 - v^n}{i^{(p)}}, \quad \ddot{a}_{\overline{n}|}^{(p)} = \frac{1 - v^n}{d^{(p)}}, &
+   s_{\overline{n}|}^{(p)} &= \frac{(1+i)^n - 1}{i^{(p)}}, \quad \ddot{s}_{\overline{n}|}^{(p)} = \frac{(1+i)^n - 1}{d^{(p)}}, \\[4pt]
+   i^{(p)} &= p\big((1+i)^{1/p} - 1\big) = p\big(v^{-1/p} - 1\big), &
+   d^{(p)} &= p\big(1 - v^{1/p}\big), \\[4pt]
+   (Ia)_{\overline{n}|} &= \sum_{k=1}^n k\,v^k, &
+   (Da)_{\overline{n}|} &= \sum_{k=1}^n (n + 1 - k)\,v^k.
+   \end{aligned}
+   $$
+   *(Careful with signs: $a_{\overline{n}|}$ has $1 - v^n$ in the numerator, while $s_{\overline{n}|}$ has $(1+i)^n - 1$ — NEVER $v^n - 1$, because $v^n < 1$ would make it negative!)*
+2. **Step 2 — Factor out the common numerator ($1 - v^n$ or $(1+i)^n - 1$) or convert $(1+i)^n - 1$ to $1 - v^n$ by multiplying top & bottom by $v^n$!**
+   - Example: To dissect $\ddot{s}_{\overline{n}|} \stackrel{?}{=} s_{\overline{n-1}|} + 1$, expand the LHS directly:
+     $$
+     \ddot{s}_{\overline{n}|} = (1+i)\,\frac{(1+i)^n - 1}{i}
+     = \frac{(1+i)^{n+1} - 1 - i}{i}
+     = \frac{(1+i)^{n+1} - 1}{i} - 1
+     = s_{\overline{n+1}|} - 1 \neq s_{\overline{n-1}|} + 1!
+     $$
+3. **Step 3 — Backup 10-Second Sanity Checks ($i \to 0^+$ and $n = 1$):**
+   - **Zero-Interest Test ($i \to 0^+$, $v = 1$):** Every unit level annuity ($a, \ddot{a}, a^{(p)}, \bar{a}, s, \ddot{s}^{(p)}$) MUST collapse to **$n$**; every arithmetic annuity $X, X+Y, \dots, X+(n-1)Y$ MUST collapse to $nX + Y\frac{(n-1)n}{2}$.
+   - **Single-Year Test ($n = 1$):** Plug $a_{\overline{1}|} = v$, $\ddot{a}_{\overline{1}|} = 1$, $s_{\overline{1}|} = 1$, $\ddot{s}_{\overline{1}|} = 1 + i$, $(Ia)_{\overline{1}|} = v$, $(Ia)_{\overline{0}|} = 0$!
+     - *Watch it destroy `ASSA Sep 2025 Q1(iv)` in 4 seconds!* For payments $X, X+Y, \dots$ over $n = 1$ year, there is ONLY ONE payment: **$X$ at $t = 1$**, so PV MUST equal **$X v$**!
+       - Option A: $X a_{\overline{1}|} + Y (Ia)_{\overline{1}|} = Xv + Yv \neq Xv$ ❌
+       - Option B: $(X - Y)a_{\overline{1}|} + Y(Ia)_{\overline{0}|} = (X - Y)v \neq Xv$ ❌
+       - Option C: $(X + Y)(Ia)_{\overline{1}|} = (X + Y)v \neq Xv$ ❌
+       - Option D: $(X - Y)a_{\overline{1}|} + Y(Ia)_{\overline{0}|} + Y(1)v^1 = (X - Y)v + 0 + Yv = \mathbf{Xv}$ ✅ **INSTANT WINNER!**
+   *(See [Chapter 10, MCQ 9 & MCQ 10](10-mcq-and-directional-patterns.qmd#mcq-9-ranking-p-thly-advance-vs.-arrears-annuities-pattern-2-sep-2025-q1-archetype) for complete, zero-skipped-steps algebraic dissections of all 8 options!)*
 
 ::: {.callout-tip collapse="true"}
 ## Quick Drill — Test Yourself on `ASSA Sep 2025 Q1(ii)–(iii)`!

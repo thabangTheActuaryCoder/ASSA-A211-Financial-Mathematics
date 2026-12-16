@@ -1,0 +1,68 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+
+\setlecturefooter{Lecture 8: Project Appraisal}
+
+\begin{document}
+
+\assatitleframe
+  {PART II: EQUATION OF VALUE \& APPLICATIONS \quad|\quad LECTURE 8 OF 8}
+  {Project Appraisal}
+  {Net Present Value, Accumulated Profit under unequal borrow/lend rates, IRR, Payback \& Discounted Payback}
+  {ASSA Subject A211 — Objective 2.3 (2.3.1 \& 2.3.2)}
+  {ASSA Subject A211: Financial Mathematics \quad|\quad Khalanga Actuarial Series (2027)}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{NPV, Accumulated Profit \& unequal borrowing/lending rates \hfill \sylref{Syl 2.3.1}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Single constant rate $i$}
+        \small
+        \[
+          \mathrm{NPV}(i) = \sum_{k} c_k v^{t_k} + \int_0^T \rho(t) e^{-\delta t}\,dt
+        \]
+        \[
+          \text{Accumulated Profit} = \mathrm{NPV}(i)\,(1+i)^T.
+        \]
+        Accept standalone project iff $\mathrm{NPV}(i) > 0$.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Borrowing rate $i_1 >$ Lending rate $i_2$}
+        \small
+        \begin{enumerate}
+          \item Accumulate overdraft at $i_1$ until exact \alert{Discounted Payback Period $t^*$} where $B(t^*) = 0$.
+          \item Accumulate post-$t^*$ surplus cashflows to $T$ at $i_2$ to obtain true Accumulated Profit $B(T)$.
+        \end{enumerate}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Comparing NPV, IRR, DPP \& Payback Period \hfill \sylref{Syl 2.3.2}}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\textwidth}{@{}lcccX@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Time value?} & \textbf{All cashflows?} & \textbf{Mutually excl.?} & \textbf{Key strengths \& limitations} \\
+    \midrule
+    \textbf{NPV} & Yes & Yes & \textbf{Yes} & Gold standard; directly measures absolute wealth creation; requires choosing $i$. \\
+    \textbf{IRR} & Yes & Yes & No & Scale-blind; multiple/no roots for non-conventional cashflows; crossover conflicts with NPV. \\
+    \textbf{DPP} & Yes & No & No & Useful liquidity break-even check; needed when $i_1 \neq i_2$; ignores cashflows after $t^*$. \\
+    \textbf{PP} & No & No & No & Crude screening only; ignores both time value of money and post-payback profitability. \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{6pt}
+  \begin{exampleblock}{Worked Example 8.1 (Solar Project with $i_1 = 12\%$, $i_2 = 7\%$)}
+    \footnotesize
+    Outlay R$5\text{m}$ at $t=0$; continuous revenue R$1.1\text{m}$ p.a.\ for $8$ years.
+    \begin{itemize}
+      \item $\mathrm{PP} = 5.0/1.1 = \mathbf{4.5455}$ yrs; \quad $\mathrm{DPP}$ solves $1.1\,\bar{a}_{\angl{t^*}\,12\%} = 5.0 \implies t^* = \mathbf{6.3874}$ yrs.
+      \item Accumulated Profit at $t=8$: $1.1\text{m} \times \bar{s}_{\angl{8 - 6.3874}\,7\%} = \mathbf{R1\,874\,251.32}$.
+      \item $\mathrm{IRR}$ solves $1.1\,\bar{a}_{\angl{8}\,i^*} = 5.0 \implies i^* = \mathbf{17.08\%}$ p.a.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+
+\setlecturefooter{Lecture 4: Duration, Convexity \& Immunisation}
+
+\begin{document}
+
+\assatitleframe
+  {PART I: THEORY OF INTEREST RATES \quad|\quad LECTURE 4 OF 8}
+  {Duration, Convexity \&\\Redington Immunisation}
+  {Interest-rate sensitivity, second-order Taylor approximations, and immunising liability portfolios}
+  {ASSA Subject A211 — Objective 1.8 (1.8.1 – 1.8.3)}
+  {ASSA Subject A211: Financial Mathematics \quad|\quad Khalanga Actuarial Series (2027)}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Macaulay duration, Modified duration \& Convexity \hfill \sylref{Syl 1.8.1 \& 1.8.2}}
+  For cashflows $\{(t_k, c_k)\}$ with $P(i) = \sum_k c_k (1+i)^{-t_k} = \sum_k c_k v^{t_k}$:
+  \begin{block}{Definitions}
+    \small
+    \[
+      \tau = D_M = \frac{\sum_k t_k c_k v^{t_k}}{P(i)}, \qquad
+      \nu = D_{\mathrm{mod}} = -\frac{P'(i)}{P(i)} = v\,\tau, \qquad
+      C = \frac{P''(i)}{P(i)} = \frac{\sum_k t_k(t_k+1)c_k v^{t_k+2}}{P(i)}.
+    \]
+  \end{block}
+  \vspace{4pt}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Second-order Taylor approximation:}
+      \[
+        \frac{\Delta P}{P(i)} \approx -\nu\,\Delta i + \frac{1}{2}\,C\,(\Delta i)^2.
+      \]
+      \footnotesize
+      Duration alone (tangent line) understates true bond prices for all positive-cashflow portfolios because $C > 0$.
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{Quick benchmarks}
+        \footnotesize
+        \begin{itemize}
+          \item $n$-yr zero-coupon: $\tau = n$, $C = n(n+1)v^2$.
+          \item Perpetuity immediate: $\nu = 1/i$, $\tau = 1/d$.
+          \item Portfolio $\tau$: market-value-weighted average.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\sectiondivider{Redington's Theory of Immunisation}{Protecting net surplus $S(i) = V_A(i) - V_L(i)$ against small parallel yield shifts \quad \sylref{Syl 1.8.3}}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Redington's three conditions \& proof \hfill \sylref{Syl 1.8.3}}
+  Expanding net surplus $S(i) = V_A(i) - V_L(i)$ about current yield $i_0$:
+  \[
+    S(i_0 + \Delta i) = S(i_0) + S'(i_0)\,\Delta i + \frac{1}{2}S''(i_0)\,(\Delta i)^2 + o\bigl((\Delta i)^2\bigr).
+  \]
+  \begin{block}{Redington's Conditions at $i = i_0$}
+    \small
+    \begin{enumerate}
+      \item \textbf{Present value match:} $V_A(i_0) = V_L(i_0) \implies S(i_0) = 0$.
+      \item \textbf{Duration / volatility match:} $V_A'(i_0) = V_L'(i_0) \iff \tau_A = \tau_L \implies S'(i_0) = 0$.
+      \item \textbf{Greater asset convexity:} $V_A''(i_0) > V_L''(i_0) \iff C_A > C_L \implies S''(i_0) > 0$.
+    \end{enumerate}
+  \end{block}
+  \vspace{2pt}
+  \textbf{Practical limitations:} Parallel small shifts only (vulnerable to curve twists); requires continuous dynamic rebalancing (transaction costs); long-dated assets may be scarce; breaks under default, option, or mortality risk.
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Worked exam example: Redington portfolio \hfill \exambadge{Example 4.1}}
+  Single liability of R$1\,000\,000$ due in $8$ years at flat yield $i_0 = 8\%$. Match using $3$-year and $12$-year zero-coupon bonds.
+  \begin{exampleblock}{Solution}
+    \small
+    \begin{itemize}
+      \item $V_L = 1\,000\,000 \times 1.08^{-8} = \mathrm{R}540\,268.88$, $\tau_L = 8$, $C_L = 8(9)v^2 = 61.73$.
+      \item Solving $X_3 + X_{12} = V_L$ and $3X_3 + 12X_{12} = 8V_L$ gives $w_3 = \frac{4}{9}$, $w_{12} = \frac{5}{9}$:
+        \[
+          X_3 = \mathrm{R}240\,119.50 \;(F_3 = \mathrm{R}302\,481.46), \qquad X_{12} = \mathrm{R}300\,149.38 \;(F_{12} = \mathrm{R}755\,827.22).
+        \]
+      \item Convexity check: $C_A = \bigl[\frac{4}{9}(12) + \frac{5}{9}(156)\bigr]v^2 = 92v^2 = 78.88 > 61.73 = C_L$ \checkmark.
+      \item Stress test: $S(6\%) = +\mathrm{R}2\,179.82 > 0$ and $S(10\%) = +\mathrm{R}1\,581.23 > 0$!
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

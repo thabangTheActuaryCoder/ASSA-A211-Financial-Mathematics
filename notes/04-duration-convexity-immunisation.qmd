@@ -1,0 +1,197 @@
+# Duration, Convexity & Immunisation {#sec-immunisation}
+
+::: {.chapter-meta}
+[ASSA Syllabus 1.8]{.assa-pill}
+[numpy · scipy · matplotlib]{.assa-pill .assa-pill-teal}
+[[Lecture Slides (PDF)](slides-pdf/L04_Duration_Convexity_Immunisation.pdf)]{.assa-pill .assa-pill-slate}
+:::
+
+Life insurers and pension funds hold assets to back long-term liabilities. Because present values move inversely with interest rates, a mismatch between asset and liability cashflow timings exposes the fund to insolvency when yields shift. **Duration**, **convexity**, and **Redington's theory of immunisation** provide the mathematical toolkit to measure and neutralise this risk [@assa2027a211; @redington1952review].
+
+## Duration and Convexity (Syllabus 1.8.1 & 1.8.2)
+
+Consider a cashflow sequence $\{(t_k, c_k)\}_{k=1}^m$ with present value $P(i) = \sum_{k=1}^m c_k (1+i)^{-t_k} = \sum_{k=1}^m c_k e^{-\delta t_k}$ (where $\delta = \ln(1+i)$ and $v = (1+i)^{-1}$).
+
+Differentiating $P(i)$ with respect to $i$:
+
+$$
+P'(i) = -\sum_{k=1}^m t_k\,c_k\,(1+i)^{-t_k - 1} = -v \sum_{k=1}^m t_k\,c_k\,v^{t_k},
+$$
+$$
+P''(i) = \sum_{k=1}^m t_k(t_k + 1)\,c_k\,(1+i)^{-t_k - 2} = v^2 \sum_{k=1}^m t_k(t_k + 1)\,c_k\,v^{t_k}.
+$$
+
+::: {.assa-formula-box}
+::: {.assa-formula-title}
+Core Sensitivity Measures (ASSA A211 Notation)
+:::
+1. **Macaulay Duration (Discounted Mean Term, DMT):** present-value-weighted average payment time:
+   $$\tau = D_M := \frac{\sum_{k=1}^m t_k\,c_k\,v^{t_k}}{\sum_{k=1}^m c_k\,v^{t_k}} = -\frac{P'(\delta)}{P(\delta)}.$$
+2. **Effective / Modified Duration (Volatility):** proportional sensitivity to a small change in effective rate $i$:
+   $$\nu = D_{\text{mod}} := -\frac{P'(i)}{P(i)} = v\,\tau = \frac{\tau}{1 + i}.$$
+3. **Convexity (with respect to $i$):** normalised curvature of the price–yield curve:
+   $$C := \frac{P''(i)}{P(i)} = \frac{\sum_{k=1}^m t_k(t_k + 1)\,c_k\,v^{t_k + 2}}{P(i)}.$$
+   *(Continuous-time / force-of-interest convexity is $C_\delta = \frac{P''(\delta)}{P(\delta)} = \frac{\sum t_k^2 c_k v^{t_k}}{P(\delta)}$, measuring the second moment of cashflow times.)*
+:::
+
+### Second-Order Taylor Approximation for Price Sensitivity
+
+Expanding $P(i + \Delta i)$ around $i$ using Taylor's theorem:
+
+$$
+P(i + \Delta i) \approx P(i) + P'(i)\,\Delta i + \frac{1}{2}P''(i)\,(\Delta i)^2
+\quad \Longrightarrow \quad
+\frac{\Delta P}{P(i)} \approx -\nu\,\Delta i + \frac{1}{2}C\,(\Delta i)^2.
+$$
+
+- **First-order (duration) approximation** $-\nu\,\Delta i$ uses the tangent line and always **underestimates** the true new price for positive-cashflow portfolios (since $P''(i) > 0$, i.e., $P(i)$ is strictly convex).
+- **Adding the convexity term** $+\frac{1}{2}C\,(\Delta i)^2 > 0$ dramatically improves accuracy for larger yield shifts and shows why **higher convexity is desirable** for an investor: prices rise *more* when yields fall and fall *less* when yields rise.
+
+### Key Properties of Duration
+
+- **Zero-coupon bond of term $n$:** $\tau = n$, $\nu = n v$, $C = n(n+1)v^2$.
+- **Level perpetuity immediate:** $P(i) = 1/i \implies \nu = 1/i$, $\tau = (1+i)/i = 1/d$, $C = 2/i^2$.
+- **Portfolio duration:** the duration of a portfolio of assets is the **market-value-weighted average** of the individual asset durations:
+  $$\tau_{\text{port}} = \sum_j w_j\,\tau_j, \qquad w_j = \frac{P_j}{\sum_r P_r}.$$
+- **Monotonicity:** For standard coupon bonds, duration **increases** as maturity increases (typically), **decreases** as coupon rate increases, and **decreases** as yield $i$ increases.
+
+## Redington's Theory of Immunisation (Syllabus 1.8.3)
+
+Suppose an insurer faces fixed liability outflows $\{L_t\}$ with present value $V_L(i)$ and backs them with asset inflows $\{A_t\}$ with present value $V_A(i)$. Define the **net surplus** $S(i) := V_A(i) - V_L(i)$.
+
+::: {#thm-redington}
+## Redington's Conditions for Local Immunisation
+A portfolio of assets $\{A_t\}$ is **immunised** against any sufficiently small parallel shift $\Delta i$ away from the current effective rate $i_0$ (meaning $S(i_0) = 0$ and $S(i_0 + \Delta i) \ge 0$ for all small $\Delta i \neq 0$) if the following three conditions hold at $i = i_0$:
+
+1. **Equal Present Values:**
+   $$V_A(i_0) = V_L(i_0).$$
+2. **Equal Volatility / Duration:**
+   $$V_A'(i_0) = V_L'(i_0) \quad \Longleftrightarrow \quad \nu_A(i_0) = \nu_L(i_0) \quad \Longleftrightarrow \quad \tau_A(i_0) = \tau_L(i_0).$$
+3. **Greater Asset Convexity (Spread of Asset Cashflows):**
+   $$V_A''(i_0) > V_L''(i_0) \quad \Longleftrightarrow \quad C_A(i_0) > C_L(i_0).$$
+:::
+
+::: {.proof}
+Expanding the surplus function $S(i) = V_A(i) - V_L(i)$ via Taylor's theorem about $i_0$:
+$$
+S(i_0 + \Delta i) = S(i_0) + S'(i_0)\,\Delta i + \frac{1}{2}S''(i_0)\,(\Delta i)^2 + o\big((\Delta i)^2\big).
+$$
+- By Condition (1), $S(i_0) = V_A(i_0) - V_L(i_0) = 0$.
+- By Condition (2), $S'(i_0) = V_A'(i_0) - V_L'(i_0) = 0$, so $i_0$ is a stationary point of $S(i)$. (Dividing $V_A'(i_0) = V_L'(i_0)$ by $-V_A(i_0) = -V_L(i_0)$ gives $\nu_A = \nu_L$, and multiplying by $(1+i_0)$ gives $\tau_A = \tau_L$.)
+- By Condition (3), $S''(i_0) = V_A''(i_0) - V_L''(i_0) > 0$, so by the second-derivative test, $i_0$ is a **strict local minimum** of $S(i)$.
+
+Hence for all sufficiently small $\Delta i \neq 0$, $S(i_0 + \Delta i) \approx \frac{1}{2}\big[V_A''(i_0) - V_L''(i_0)\big](\Delta i)^2 > 0$, ensuring a strictly positive surplus whether interest rates rise or fall.
+:::
+
+### Practical Limitations of Redington Immunisation (Higher-Order Exam Points)
+
+1. **Small parallel shifts only:** Large yield movements or **non-parallel shifts (twists/steepening)** of the yield curve can breach immunisation.
+2. **Dynamic rebalancing required:** As time passes and interest rates fluctuate, asset and liability durations drift apart, requiring ongoing trading (incurring transaction costs and tax).
+3. **Asset availability:** Long-dated fixed-interest assets with sufficiently high duration/convexity may not exist in the market (especially in emerging bond markets).
+4. **Uncertain cashflows & default risk:** Redington assumes fixed, default-free cashflows; callable bonds, inflation-linked liabilities, or mortality/lapse uncertainty break deterministic matching.
+
+::: {.exam-box}
+**Worked Exam Example 4.1 (Constructing a Redington-Immunised Portfolio).**
+An insurer must pay a single liability of R$1\,000\,000$ in exactly **8 years**. The current flat term structure is $i_0 = 8\%$ p.a. effective. The insurer can invest in two zero-coupon bonds maturing in **3 years** and **12 years** respectively.
+1. Find the nominal face values $F_3$ and $F_{12}$ (and initial present values $X_3, X_{12}$) that satisfy Redington's first two conditions.
+2. Verify Redington's third condition (convexity).
+3. Compute the exact surplus if yields immediately jump to $10\%$ or drop to $6\%$.
+
+**Solution.**
+1. Present value of liability: $V_L = 1\,000\,000 \times 1.08^{-8} = \text{R}540\,268.88$, with $\tau_L = 8$.
+   Let $X_3, X_{12}$ be the initial amounts invested in the 3-year and 12-year zero-coupon bonds:
+   - Condition (1): $X_3 + X_{12} = V_L = 540\,268.88$.
+   - Condition (2): $3 X_3 + 12 X_{12} = 8 V_L$.
+   Solving gives $w_{12} = \frac{8 - 3}{12 - 3} = \frac{5}{9}$ and $w_3 = \frac{4}{9}$:
+   $$X_3 = \frac{4}{9} V_L = \text{R}240\,119.50 \implies F_3 = X_3(1.08)^3 = \text{R}302\,481.46,$$
+   $$X_{12} = \frac{5}{9} V_L = \text{R}300\,149.38 \implies F_{12} = X_{12}(1.08)^{12} = \text{R}755\,827.22.$$
+2. Condition (3) — Convexities at $i_0 = 8\%$:
+   $$C_L = 8(9)\,v^2 = 72\,v^2 = 61.7284,$$
+   $$C_A = \frac{4}{9}\cdot 3(4)v^2 + \frac{5}{9}\cdot 12(13)v^2 = \left(\frac{48}{9} + \frac{780}{9}\right)v^2 = 92\,v^2 = 78.8752 > C_L.$$
+   Because the asset cashflows (times 3 and 12) straddle the liability (time 8), $C_A > C_L$ holds strictly—in fact this portfolio is **full-immunised** (surplus $\ge 0$ for *all* $i > -1$!).
+:::
+
+## Python Lab: Price–Yield Convexity & Redington Surplus Profile
+
+```{python}
+#| label: fig-redington-immunisation
+#| fig-cap: "Left: True price–yield curve of a 10-year 7% coupon bond vs. first-order (duration) and second-order (duration + convexity) Taylor approximations around i_0 = 8%. Right: Net surplus S(i) = V_A(i) - V_L(i) for Example 4.1 showing the strict local minimum at i_0 = 8% (Redington immunisation)."
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+SLATE_DEEP = "#2B3448"
+SLATE = "#4E5A7A"
+TEAL = "#1B7A78"
+GOLD = "#C98A2B"
+
+# --- Panel A: Bond Taylor Approximation (10yr, 7% annual coupon, par 100) ---
+def bond_price(i, n=10, c=7.0, R=100.0):
+    t = np.arange(1, n + 1)
+    cf = np.full(n, c)
+    cf[-1] += R
+    return np.sum(cf * (1 + i)**(-t))
+
+i0 = 0.08
+t = np.arange(1, 11)
+cf = np.full(10, 7.0); cf[-1] += 100.0
+P0 = bond_price(i0)
+v0 = 1 / (1 + i0)
+tau_b = np.sum(t * cf * v0**t) / P0
+nu_b = tau_b * v0
+C_b = np.sum(t * (t + 1) * cf * v0**(t + 2)) / P0
+
+i_grid = np.linspace(0.03, 0.14, 200)
+di = i_grid - i0
+P_true = np.array([bond_price(r) for r in i_grid])
+P_dur = P0 * (1 - nu_b * di)
+P_conv = P0 * (1 - nu_b * di + 0.5 * C_b * di**2)
+
+# --- Panel B: Verify Example 4.1 Redington Immunisation ---
+VL_0 = 1_000_000 * (1.08)**(-8)
+F3 = (4/9) * VL_0 * (1.08)**3
+F12 = (5/9) * VL_0 * (1.08)**12
+
+def surplus(r):
+    VA = F3 * (1 + r)**(-3) + F12 * (1 + r)**(-12)
+    VL = 1_000_000 * (1 + r)**(-8)
+    return VA - VL
+
+print(f"Bond (10y, 7%) at i0=8%: P0=R{P0:.2f}, DMT={tau_b:.4f} yrs, ModDur={nu_b:.4f}, Convexity={C_b:.4f}")
+print(f"Example 4.1 Surplus Checks:")
+print(f"  At i =  6%: S = +R{surplus(0.06):,.2f}")
+print(f"  At i =  8%: S =  R{surplus(0.08):,.2f}")
+print(f"  At i = 10%: S = +R{surplus(0.10):,.2f}")
+
+i_red = np.linspace(0.03, 0.14, 200)
+S_vals = np.array([surplus(r) for r in i_red])
+
+fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)
+
+ax = axes[0]
+ax.plot(i_grid * 100, P_true, color=SLATE_DEEP, lw=2.5, label="Exact Bond Price $P(i)$")
+ax.plot(i_grid * 100, P_dur, "--", color=CRIMSON, lw=1.9, label="Duration (1st-order tangent)")
+ax.plot(i_grid * 100, P_conv, "-.", color=TEAL, lw=2.0, label="Duration + Convexity (2nd-order)")
+ax.scatter([i0 * 100], [P0], color=GOLD, zorder=5, s=55, edgecolor=SLATE_DEEP, label=f"Expansion point $i_0 = 8\\%$")
+ax.set_xlabel("Effective Annual Yield $i$ (%)")
+ax.set_ylabel("Bond Price (per R100 nominal)")
+ax.set_title("Price–Yield Convexity & Taylor Approximations", fontweight="bold", color=SLATE_DEEP)
+ax.grid(True, alpha=0.25)
+ax.legend(frameon=True, fontsize=8.2)
+
+ax2 = axes[1]
+ax2.plot(i_red * 100, S_vals / 1000, color=CRIMSON, lw=2.5, label=r"Net Surplus $S(i) = V_A(i) - V_L(i)$")
+ax2.fill_between(i_red * 100, 0, S_vals / 1000, color=CRIMSON, alpha=0.10)
+ax2.axhline(0, color=SLATE, lw=1.2, ls="--")
+ax2.axvline(8.0, color=GOLD, lw=1.5, ls=":", label=r"Immunisation yield $i_0 = 8\%$")
+ax2.scatter([8.0], [0.0], color=GOLD, zorder=5, s=55, edgecolor=SLATE_DEEP)
+ax2.set_xlabel("Effective Annual Yield $i$ (%)")
+ax2.set_ylabel("Surplus $S(i)$ (R thousands)")
+ax2.set_title("Redington Immunisation Surplus (Example 4.1)", fontweight="bold", color=SLATE_DEEP)
+ax2.grid(True, alpha=0.25)
+ax2.legend(frameon=True, fontsize=8.5)
+
+plt.tight_layout()
+plt.show()
+```

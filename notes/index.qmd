@@ -1,0 +1,53 @@
+# Preface {.unnumbered}
+
+::: {.assa-banner}
+::: {.assa-banner-crest}
+![](images/khalanga-crest.png)
+:::
+::: {.assa-banner-text}
+## ASSA Subject A211 — Financial Mathematics
+
+**Khalanga Actuarial Series** · Intermediate Technical Examination (2027 Syllabus) · Actuarial Society of South Africa (ASSA)
+:::
+:::
+
+Welcome to the interactive study notes and computational companion for **Subject A211 — Financial Mathematics** of the **Actuarial Society of South Africa (ASSA)**, aligned 100% to the **2027 Intermediate Technical Syllabus** [@assa2027a211].
+
+Subject A211 establishes the deterministic mathematical foundations of actuarial modelling: quantifying the time value of money, constructing equations of value, pricing fixed-interest securities, equities, and property, analysing the term structure of interest rates, immunising liability portfolios against interest-rate movements, and appraising capital investment projects.
+
+In these notes we combine:
+
+1. **Formal Actuarial Theory & Proofs** — complete mathematical derivations of every interest-rate identity, compound-interest function, yield-curve relation, and Redington immunisation condition;
+2. **Exam-Ready Worked Examples** — structured to reflect ASSA's skill-level split (**25% Knowledge**, **65% Application**, **10% Higher Order**) and 2h15m written exam conventions (South African Rand `R`, tax on coupons & CGT, optional redemption date bounds, and index-linked lags); and
+3. **Executable Python Labs** — reproducible `numpy`, `scipy`, `pandas`, and `matplotlib` verifications and visualisations that build deep intuition alongside closed-form actuarial formulae.
+
+::: {.callout-note}
+## Core References & Syllabus Links
+These notes follow the **ASSA Subject A211 2027 Syllabus** [@assa2027a211] alongside standard actuarial texts: @garrett2013introduction, @mccutcheon1986introduction, @kellison2009theory, @broverman2017mathematics, @wang2024finance, and the *Formulae and Tables for Examinations* [@ifoa2002tables].
+
+- **Built on:** A111 (Actuarial Statistics)
+- **Leads directly into:** A113 (Business Finance), A213 (Contingencies), A214 (Actuarial Economic Modelling), A311 (Actuarial Risk Management), N311 (Core Actuarial Professional Practice), and F105 (Finance & Investment Principles).
+:::
+
+## Syllabus Roadmap & Lecture Slides
+
+| Part | Chapter | Syllabus Objectives | Core Topics | Slides |
+| :--- | :--- | :--- | :--- | :---: |
+| **Part I (50%)** | 1. Cashflow Models & Interest Rates | 1.1 – 1.4 | Generalised cashflows, simple/compound interest & discount, $i, d, i^{(p)}, d^{(p)}, \delta(t)$, real vs. money rates | [PDF](slides-pdf/L01_Cashflow_Models_Interest_Rates.pdf) |
+| **Part I (50%)** | 2. Annuities & Compound Interest Functions | 1.5 – 1.6 | General cashflow streams, level/deferred/$p$-thly/continuous/increasing annuities $a_{\overline{n}|}, \ddot{a}_{\overline{n}|}, (Ia)_{\overline{n}|}, (\bar{I}\bar{a})_{\overline{n}|}$ | [PDF](slides-pdf/L02_Annuities_Compound_Interest_Functions.pdf) |
+| **Part I (50%)** | 3. Term Structure of Interest Rates | 1.7 | Yield-curve theories, discrete & continuous spot/forward rates, bootstrapping, par yield & YTM | [PDF](slides-pdf/L03_Term_Structure_Interest_Rates.pdf) |
+| **Part I (50%)** | 4. Duration, Convexity & Immunisation | 1.8 | Macaulay & modified duration, convexity, Taylor sensitivity, Redington's immunisation conditions | [PDF](slides-pdf/L04_Duration_Convexity_Immunisation.pdf) |
+| **Part II (50%)** | 5. Equations of Value & Loan Schedules | 2.1, 2.2.1 | Certain & uncertain equations of value, existence/uniqueness, flat rate vs. APR, retrospective/prospective loan schedules | [PDF](slides-pdf/L05_Equations_of_Value_Loans.pdf) |
+| **Part II (50%)** | 6. Fixed-Interest & Index-Linked Bonds | 2.2.2 – 2.2.4 | Makeham's formula, running & redemption yield, income tax & CGT, optional redemption bounds, index-linked bonds with lag | [PDF](slides-pdf/L06_Bonds_Fixed_Interest_Taxation.pdf) |
+| **Part II (50%)** | 7. Equities, Property & Inflation | 2.2.5 | Dividend discount & Gordon growth models, variable growth, commercial property rent reviews, nominal vs. real valuation | [PDF](slides-pdf/L07_Equities_Property_Inflation.pdf) |
+| **Part II (50%)** | 8. Project Appraisal | 2.3 | NPV, accumulated profit (equal & unequal borrow/lend rates), IRR, crossover rate, payback & discounted payback | [PDF](slides-pdf/L08_Project_Appraisal.pdf) |
+
+## Python Environment
+
+To run all numerical verifications and figures locally:
+
+```bash
+pip install numpy scipy pandas matplotlib
+```
+
+*Prepared under the Khalanga Crest for ASSA Actuarial Candidates.*

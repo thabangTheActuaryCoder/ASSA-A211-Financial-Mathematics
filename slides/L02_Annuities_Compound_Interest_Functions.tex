@@ -1,0 +1,133 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+
+\setlecturefooter{Lecture 2: Annuities \& Compound Interest Functions}
+
+\begin{document}
+
+\assatitleframe
+  {PART I: THEORY OF INTEREST RATES \quad|\quad LECTURE 2 OF 8}
+  {Annuities \& Compound\\Interest Functions}
+  {Valuing general cashflow streams, level, $p$-thly, continuous, deferred, and increasing annuities}
+  {ASSA Subject A211 — Objectives 1.5 \& 1.6}
+  {ASSA Subject A211: Financial Mathematics \quad|\quad Khalanga Actuarial Series (2027)}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Valuing general cashflow streams \hfill \sylref{Syl 1.5}}
+  For any accumulation factor $A(0, t)$ and discount factor $v(t) = A(0, t)^{-1} = \exp\!\left(-\int_0^t \delta(s)\,ds\right)$:
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Discrete cashflows $\{(t_k, c_{t_k})\}$}
+        \[
+          \mathrm{PV}_0 = \sum_{k=1}^m c_{t_k}\,v(t_k), \qquad \mathrm{AV}_T = A(0, T)\,\mathrm{PV}_0.
+        \]
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Continuous rate $\rho(t)$ on $[a, b]$}
+        \[
+          \mathrm{PV}_0 = \int_a^b \rho(t)\,v(t)\,dt, \qquad \mathrm{AV}_T = A(0, T)\,\mathrm{PV}_0.
+        \]
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{6pt}
+  \textbf{Key combinations tested in ASSA 1.5:}
+  \begin{itemize}
+    \item Equal vs.\ time-varying cashflows (discrete or continuous $\rho(t)$);
+    \item Deferred cashflow blocks (shifted by $m$ years);
+    \item Constant vs.\ piecewise or continuously varying force of interest $\delta(t)$.
+  \end{itemize}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\sectiondivider{1. Level \& Deferred Annuities}{Unified denominator rule across annual, $p$-thly, and continuous payments \quad \sylref{Syl 1.6.1 \& 1.6.2}}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Level annuities certain: the unified denominator rule \hfill \sylref{Syl 1.6.1}}
+  Every unit level annuity over $n$ years has numerator $1 - v^n$ (PV) or $(1+i)^n - 1$ (AV):
+  \vspace{4pt}
+  \small
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabularx}{\textwidth}{@{}lcccX@{}}
+    \toprule
+    \textbf{Payment timing} & \textbf{PV symbol} & \textbf{Closed form} & \textbf{AV symbol} & \textbf{Perpetuity ($n \to \infty$)} \\
+    \midrule
+    Annual in arrears & $\ann{n}$ & $(1 - v^n)/i$ & $\snn{n}$ & $a_{\angl{\infty}} = 1/i$ \\
+    $p$-thly in arrears & $\annp{n}{p}$ & $(1 - v^n)/\ip$ & $\snnp{n}{p}$ & $a_{\angl{\infty}}^{(p)} = 1/\ip$ \\
+    Continuous & $\annbar{n}$ & $(1 - v^n)/\delta$ & $\snnbar{n}$ & $\bar{a}_{\angl{\infty}} = 1/\delta$ \\
+    $p$-thly in advance & $\annduep{n}{p}$ & $(1 - v^n)/\dpnom$ & $\snnduep{n}{p}$ & $\ddot{a}_{\angl{\infty}}^{(p)} = 1/\dpnom$ \\
+    Annual in advance & $\anndue{n}$ & $(1 - v^n)/d$ & $\snndue{n}$ & $\ddot{a}_{\angl{\infty}} = 1/d$ \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{6pt}
+  \begin{block}{Deferred annuities \hfill \sylref{Syl 1.6.2}}
+    \small
+    \[
+      {}_{m|}\ann{n} = v^m \ann{n} = \ann{m+n} - \ann{m}, \qquad
+      {}_{m|}\annduep{n}{p} = v^m \annduep{n}{p}, \qquad
+      {}_{m|}\annbar{n} = v^m \annbar{n}.
+    \]
+    \textbf{Careful:} ${}_{m|}\ann{n}$ starts paying at $t = m + 1$; ${}_{m|}\anndue{n}$ starts paying at $t = m$.
+  \end{block}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\sectiondivider{2. Increasing \& Varying Annuities}{Closed-form derivations for $(Ia)_{\angl{n}}$, $(I\ddot{a})_{\angl{n}}$, $(I\bar{a})_{\angl{n}}$, and $(\bar{I}\bar{a})_{\angl{n}}$ \quad \sylref{Syl 1.6.3}}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Increasing annuities: four core ASSA functions \hfill \sylref{Syl 1.6.3}}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Discrete \& step-wise increasing}
+        \small
+        \[
+          \Iann{n} = \sum_{k=1}^n k\,v^k = \frac{\anndue{n} - n v^n}{i}
+        \]
+        \[
+          \Ianndue{n} = \sum_{k=1}^n k\,v^{k-1} = \frac{\anndue{n} - n v^n}{d}
+        \]
+        \[
+          \Iannbar{n} = \sum_{k=1}^n k \int_{k-1}^k v^t\,dt = \frac{\anndue{n} - n v^n}{\delta}
+        \]
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Continuously increasing ($\rho(t) = t$)}
+        \small
+        Integrating $\int_0^n t\,e^{-\delta t}\,dt$ by parts:
+        \[
+          \Ibarannbar{n} = \frac{\annbar{n} - n v^n}{\delta}.
+        \]
+      \end{block}
+      \vspace{4pt}
+      \begin{exampleblock}{Arithmetic \& geometric escalations}
+        \footnotesize
+        \begin{itemize}
+          \item $P, P+Q, \dots$: $(P-Q)\ann{n} + Q\Iann{n}$.
+          \item $C, C(1+g), \dots$: $\frac{C}{1+g}a_{\angl{n}\,i^*}$ where $i^* = \frac{i-g}{1+g}$.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Worked exam example \hfill \exambadge{ASSA 1.6}}
+  At $i = 7\%$ p.a.\ effective, compute the present value at $t = 0$ of:
+  \begin{enumerate}
+    \item A 10-year annuity of R$1\,200$ p.a.\ payable \textbf{monthly in arrears}, deferred 3 years;
+    \item Payments of R$500$ at $t=4$, R$1\,000$ at $t=5$, $\dots$, R$5\,000$ at $t=13$;
+    \item A continuous stream at rate $\rho(t) = 200t$ p.a.\ for $t \in [0, 8]$.
+  \end{enumerate}
+  \begin{exampleblock}{Solution summary ($i^{(12)} = 0.0678497$, $\delta = 0.0676586$)}
+    \small
+    \begin{itemize}
+      \item (1) $1\,200 \cdot {}_{3|}\annp{10}{12} = 1\,200\,v^3\frac{1-v^{10}}{i^{(12)}} = \mathbf{R7\,098.04}$.
+      \item (2) $500 \cdot {}_{3|}\Iann{10} = 500\,v^3\frac{\anndue{10} - 10v^{10}}{0.07} = \mathbf{R14\,178.74}$.
+      \item (3) $200 \cdot \Ibarannbar{8} = 200\frac{\annbar{8} - 8v^8}{\delta} = \mathbf{R4\,498.65}$.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,216 @@
+# Equations of Value & Loan Schedules {#sec-loans}
+
+::: {.chapter-meta}
+[ASSA Syllabus 2.1 & 2.2.1]{.assa-pill}
+[numpy · scipy · pandas · matplotlib]{.assa-pill .assa-pill-teal}
+[[Lecture Slides (PDF)](slides-pdf/L05_Equations_of_Value_Loans.pdf)]{.assa-pill .assa-pill-slate}
+:::
+
+Every pricing, yield-solving, and loan-amortisation problem in actuarial science reduces to a single unifying principle: the **equation of value** [@assa2027a211; @garrett2013introduction].
+
+## Equations of Value (Syllabus 2.1)
+
+### Certain Cashflows & Valuation Date Invariance (Syllabus 2.1.1)
+
+An **equation of value** states that, at a chosen valuation date $t^*$ and constant effective rate $i$, the present (or accumulated) value of inflows equals that of outflows—equivalently, the net present value of all signed cashflows $\{(t_k, c_k)\}_{k=1}^m$ is zero:
+
+$$
+f(i) := \sum_{k=1}^m c_k\,(1+i)^{-t_k} = 0 \quad \Longleftrightarrow \quad \sum_{k:\,c_k > 0} c_k\,(1+i)^{t^* - t_k} = \sum_{k:\,c_k < 0} |c_k|\,(1+i)^{t^* - t_k}.
+$$
+
+Because $(1+i)^{t^*} > 0$ for all $i > -1$, multiplying the equation by $(1+i)^{t^*}$ does not change its roots: the solution $i$ is **completely independent of the chosen valuation date $t^*$**.
+
+### Allowing for Uncertain Cashflows (Syllabus 2.1.2)
+
+When the receipt or payment $c_k$ at time $t_k$ is uncertain (e.g., default risk on a corporate loan, survival-contingent life annuity, or random insurance claim), there are two standard adjustments:
+
+1. **Probability weighting (expected present value):** Multiply each cashflow $c_k$ by its probability $p_k$ of occurring (e.g., survival probability ${}_{t_k}p_x$ in Subject A213):
+   $$\text{EPV} = \sum_{k=1}^m p_k\,c_k\,v^{t_k}.$$
+2. **Risk-adjusted discount rate:** Discount the *promised* cashflows at a higher rate $i_{\text{adj}} = i + \pi$, where $\pi > 0$ is a risk premium (credit spread). (Note: if survival is constant hazard $e^{-\mu t}$, then $p_t v^t = e^{-(\delta + \mu)t}$, making both approaches algebraically identical!)
+
+### Conditions for a Unique Positive Solution (Syllabus 2.1.3)
+
+::: {#thm-eq-value-uniqueness}
+## Existence and Uniqueness of a Positive Yield ($i > 0$)
+Consider a discrete cashflow stream $\{(t_k, c_k)\}_{k=1}^m$ with $0 \le t_1 < t_2 < \dots < t_m$. A **unique strictly positive root** $i^* > 0$ to the equation of value $f(i) = \sum_{k=1}^m c_k (1+i)^{-t_k} = 0$ is guaranteed if the following **two conditions** hold:
+
+1. **Single sign change (conventional cashflow ordering):** All outflows precede all inflows (there exists $t_0$ such that $c_k \le 0$ for $t_k < t_0$ and $c_k \ge 0$ for $t_k > t_0$, with at least one strictly negative and one strictly positive cashflow)—or symmetrically, all inflows precede all outflows.
+2. **Positive undiscounted net profit:** The total amount of inflows exceeds the total amount of outflows:
+   $$f(0) = \sum_{k=1}^m c_k > 0 \qquad (\text{when outflows precede inflows}).$$
+:::
+
+::: {.proof}
+Assume all outflows precede $t_0$ and all inflows follow $t_0$. Multiply $f(i)$ by $(1+i)^{t_0} > 0$ to define the equivalent accumulated-value function at $t_0$:
+$$
+g(i) := (1+i)^{t_0} f(i) = \underbrace{\sum_{t_k < t_0} c_k (1+i)^{t_0 - t_k}}_{\text{each } c_k \le 0,\; t_0 - t_k > 0} + \underbrace{\sum_{t_k > t_0} c_k (1+i)^{-(t_k - t_0)}}_{\text{each } c_k \ge 0,\; t_k - t_0 > 0}.
+$$
+Differentiating with respect to $i > -1$:
+$$
+g'(i) = \sum_{t_k < t_0} c_k (t_0 - t_k)(1+i)^{t_0 - t_k - 1} - \sum_{t_k > t_0} c_k (t_k - t_0)(1+i)^{-(t_k - t_0) - 1} < 0.
+$$
+Thus $g(i)$ is **strictly decreasing** on $(-1, \infty)$, so it can cross zero **at most once**. Furthermore:
+- By Condition (2), $g(0) = f(0) = \sum c_k > 0$.
+- As $i \to \infty$, the positive inflow terms vanish while the negative outflow terms diverge to $-\infty$, so $\lim_{i \to \infty} g(i) = -\infty$.
+
+Since $g$ is continuous and strictly decreasing on $[0, \infty)$ with $g(0) > 0$ and $\lim_{i\to\infty} g(i) = -\infty$, the **Intermediate Value Theorem** guarantees a **unique root** $i^* \in (0, \infty)$.
+:::
+
+## Loan Schedules & APR (Syllabus 2.2.1)
+
+Suppose a borrower takes out a loan of principal $L_0$ at effective rate $i$ per period, repaid by $n$ regular level instalments of size $X$ at $t = 1, 2, \dots, n$. The equation of value at $t = 0$ gives:
+
+$$
+L_0 = X\,a_{\overline{n}|\,i} \quad \Longrightarrow \quad X = \frac{L_0}{a_{\overline{n}|\,i}}.
+$$
+
+Each instalment $X$ splits into an **interest component** $I_k$ and a **capital repayment** $C_k$:
+
+$$
+I_k = i\,L_{k-1}, \qquad C_k = X - I_k, \qquad L_k = L_{k-1} - C_k = (1+i)L_{k-1} - X,
+$$
+
+with $L_n = 0$. For level repayments, the capital components grow geometrically: $C_{k+1} = (1+i)C_k = X\,v^{n-k}$.
+
+### Retrospective vs. Prospective Loan Balance
+
+::: {#thm-retro-prosp}
+## Equivalence of Retrospective and Prospective Loan Outstanding
+Immediately after the $k$-th payment ($0 \le k \le n$), the loan balance $L_k$ computed **retrospectively** (accumulated loan minus accumulated past payments) equals the balance computed **prospectively** (present value of remaining future payments):
+$$
+L_k^{\text{retro}} := L_0(1+i)^k - X\,s_{\overline{k}|}
+\;=\;
+X\,a_{\overline{n-k}|} =: L_k^{\text{prosp}}.
+$$
+:::
+
+::: {.proof}
+From the initial equation of value $L_0 = X\,a_{\overline{n}|}$, multiply both sides by $(1+i)^k$:
+$$
+L_0(1+i)^k = X\,(1+i)^k \frac{1 - v^n}{i} = X\,\frac{(1+i)^k - v^{n-k}}{i}
+= X\,\frac{(1+i)^k - 1}{i} + X\,\frac{1 - v^{n-k}}{i}
+= X\,s_{\overline{k}|} + X\,a_{\overline{n-k}|}.
+$$
+Subtracting $X\,s_{\overline{k}|}$ from both sides gives $L_0(1+i)^k - X\,s_{\overline{k}|} = X\,a_{\overline{n-k}|}$.
+:::
+
+::: {.callout-tip}
+## When to Use Retrospective vs. Prospective in Exams
+- Use the **prospective method** when all remaining payments are known and regular (e.g., level instalments after a rate change).
+- Use the **retrospective method** when past payments are known, especially if the final payment is irregular (a smaller "drop" payment) or if past rates changed while future payments are still unknown!
+:::
+
+### Flat Rate of Interest vs. Annual Percentage Rate (APR)
+
+Consumer lenders sometimes quote a **flat rate** $i_{\text{flat}}$ on a loan $L_0$ over $n$ years: total interest is calculated on the *original* principal throughout, so total repayments are $L_0(1 + n\,i_{\text{flat}})$ and each $p$-thly instalment is $\frac{L_0(1 + n\,i_{\text{flat}})}{np}$.
+
+The **APR** (Annual Percentage Rate) is the **true annual effective rate** $i$ (rounded down to the nearest $0.1\%$ under UK/South African statutory consumer-credit conventions, or reported to 2 d.p. in ASSA calculations) solving:
+
+$$
+L_0 = \frac{L_0(1 + n\,i_{\text{flat}})}{n}\,a_{\overline{n}|\,i}^{(p)}.
+$$
+
+Because interest is charged on the full initial balance even as capital is repaid, **$\text{APR} \approx 2\,i_{\text{flat}}$** (roughly double the flat rate)!
+
+::: {.exam-box}
+**Worked Exam Example 5.1 (Home Loan Schedule & Mid-Term Rate Increase).**
+A home buyer borrows $L_0 = \text{R}1\,200\,000$ over **20 years**, repaid by level **monthly instalments in arrears** at a nominal interest rate of $i^{(12)} = 10.5\%$ p.a.
+1. Calculate the monthly instalment $M$.
+2. Find the loan outstanding after exactly 5 years ($60$ payments) and the interest/capital split of the 61st payment.
+3. Immediately after the 60th payment, the bank raises the rate to $i^{(12)} = 12\%$ p.a. If the borrower keeps the **same remaining term** (15 years), find the new monthly instalment $M'$.
+
+**Solution.**
+1. Monthly effective rate $j = \frac{0.105}{12} = 0.00875$, $N = 240$ months:
+   $$M = \frac{1\,200\,000}{a_{\overline{240}|\,0.875\%}} = \frac{1\,200\,000}{100.162274} = \text{R}11\,980.56.$$
+2. Prospectively after 60 months (180 payments remaining):
+   $$L_{60} = M\,a_{\overline{180}|\,0.875\%} = 11\,980.558 \times 90.465078 = \text{R}1\,083\,822.17.$$
+   For the 61st payment (at the original rate):
+   $$I_{61} = 0.00875 \times 1\,083\,822.17 = \text{R}9\,483.44, \qquad C_{61} = 11\,980.56 - 9\,483.44 = \text{R}2\,497.11.$$
+3. At the new monthly rate $j' = \frac{0.12}{12} = 0.01$ over 180 remaining months:
+   $$M' = \frac{1\,083\,822.17}{a_{\overline{180}|\,1\%}} = \frac{1\,083\,822.17}{83.321664} = \text{R}13\,007.69.$$
+:::
+
+## Python Lab: Loan Amortisation Engine & Flat Rate vs. APR Solver
+
+```{python}
+#| label: fig-loan-amortisation
+#| fig-cap: "Left: Monthly interest vs. capital repayment split over the 20-year R1.2m home loan (Example 5.1, original rate), showing exponential growth of the capital share. Right: Outstanding balance trajectory comparing original 10.5% nominal rate against a flat-rate APR comparison."
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy.optimize import brentq
+
+CRIMSON = "#C31330"
+SLATE_DEEP = "#2B3448"
+SLATE = "#4E5A7A"
+TEAL = "#1B7A78"
+GOLD = "#C98A2B"
+
+# --- Verify Example 5.1 ---
+L0 = 1_200_000.0
+j = 0.105 / 12
+N = 240
+a_240 = (1 - (1 + j)**(-N)) / j
+M = L0 / a_240
+
+# Build full amortisation schedule
+bal = np.zeros(N + 1); bal[0] = L0
+interest = np.zeros(N); capital = np.zeros(N)
+for k in range(1, N + 1):
+    interest[k - 1] = bal[k - 1] * j
+    capital[k - 1] = M - interest[k - 1]
+    bal[k] = bal[k - 1] - capital[k - 1]
+
+L60_prosp = M * (1 - (1 + j)**(-180)) / j
+L60_retro = L0 * (1 + j)**60 - M * ((1 + j)**60 - 1) / j
+j_new = 0.12 / 12
+M_new = L60_prosp / ((1 - (1 + j_new)**(-180)) / j_new)
+
+print(f"Example 5.1 Verification:")
+print(f"  Monthly instalment M  = R{M:,.2f}")
+print(f"  L_60 (prospective)    = R{L60_prosp:,.2f}")
+print(f"  L_60 (retrospective)  = R{L60_retro:,.2f}")
+print(f"  61st payment split    = Interest R{interest[60]:,.2f} | Capital R{capital[60]:,.2f}")
+print(f"  New instalment (12%)  = R{M_new:,.2f}")
+
+# --- Flat Rate vs APR Demonstration (5-year vehicle finance, monthly payments) ---
+flat_rates = np.linspace(0.04, 0.16, 25)
+aprs = []
+for f_r in flat_rates:
+    n_yrs = 5
+    annual_pay = (1 + n_yrs * f_r) / n_yrs
+    def eq_val(i_eff):
+        i12 = 12 * ((1 + i_eff)**(1/12) - 1)
+        return annual_pay * (1 - (1 + i_eff)**(-n_yrs)) / i12 - 1.0
+    aprs.append(brentq(eq_val, 1e-6, 1.0))
+aprs = np.array(aprs)
+
+fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)
+
+# Panel A: Stacked Interest vs Capital Split
+months = np.arange(1, N + 1) / 12.0
+ax = axes[0]
+ax.stackplot(months, interest / 1000, capital / 1000,
+             labels=["Interest component $I_k$", "Capital repayment $C_k$"],
+             colors=[CRIMSON, TEAL], alpha=0.82)
+ax.axvline(5.0, color=GOLD, ls="--", lw=1.6, label="Year 5 (Payment 60)")
+ax.set_xlabel("Time (years)")
+ax.set_ylabel("Monthly Payment Split (R thousands)")
+ax.set_title("Home Loan Amortisation Split (R1.2m, 20 yrs)", fontweight="bold", color=SLATE_DEEP)
+ax.set_xlim(0, 20)
+ax.grid(True, alpha=0.25)
+ax.legend(frameon=True, fontsize=8.5, loc="center right")
+
+# Panel B: Flat Rate vs True APR
+ax2 = axes[1]
+ax2.plot(flat_rates * 100, aprs * 100, "o-", color=CRIMSON, lw=2.2, markersize=4, label="Exact Effective APR (5-yr monthly)")
+ax2.plot(flat_rates * 100, 2 * flat_rates * 100, "--", color=SLATE, lw=1.8, label=r"Rule of thumb: $\mathrm{APR} \approx 2\,i_{\mathrm{flat}}$")
+ax2.set_xlabel("Quoted Flat Rate $i_{\\mathrm{flat}}$ (% p.a.)")
+ax2.set_ylabel("True Effective APR (% p.a.)")
+ax2.set_title("Flat Rate vs. True Effective APR", fontweight="bold", color=SLATE_DEEP)
+ax2.grid(True, alpha=0.25)
+ax2.legend(frameon=True, fontsize=8.5)
+
+plt.tight_layout()
+plt.show()
+```

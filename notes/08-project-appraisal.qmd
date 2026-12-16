@@ -1,0 +1,179 @@
+# Project Appraisal {#sec-project-appraisal}
+
+::: {.chapter-meta}
+[ASSA Syllabus 2.3]{.assa-pill}
+[numpy · scipy · pandas · matplotlib]{.assa-pill .assa-pill-teal}
+[[Lecture Slides (PDF)](slides-pdf/L08_Project_Appraisal.pdf)]{.assa-pill .assa-pill-slate}
+:::
+
+Actuaries and corporate finance teams evaluate capital investments—such as launching a new insurance product, constructing infrastructure, or acquiring a portfolio—using discounted cashflow (DCF) criteria: **Net Present Value (NPV)**, **Accumulated Profit**, **Internal Rate of Return (IRR)**, **Payback Period (PP)**, and **Discounted Payback Period (DPP)** [@assa2027a211; @garrett2013introduction].
+
+## Net Present Value & Accumulated Profit (Syllabus 2.3.1)
+
+For a project with discrete net cashflows $\{(t_k, c_k)\}_{k=0}^m$ (and/or continuous cashflow rate $\rho(t)$ over $[0, T]$) valued at a single constant effective interest rate $i$:
+
+$$
+\text{NPV}(i) = \sum_{k=0}^m c_k\,(1+i)^{-t_k} + \int_0^T \rho(t)\,e^{-\delta t}\,dt,
+\qquad
+\text{Accumulated Profit at } T = \text{NPV}(i)\,(1+i)^T.
+$$
+
+- **Decision rule (single project):** Accept if $\text{NPV}(i) > 0$ (value-creating above the cost of capital $i$).
+- **Decision rule (mutually exclusive projects):** Choose the project with the **highest positive $\text{NPV}(i)$** at the investor's cost of capital.
+
+### Different Borrowing Rate ($i_1$) and Lending Rate ($i_2$)
+
+In realistic ASSA exam questions, a company **borrows** at a higher interest rate $i_1$ whenever the project's running balance is in **overdraft (negative)**, and **earns** a lower reinvestment rate $i_2 < i_1$ once the overdraft is repaid and the balance turns **positive**:
+
+1. While the investor's cumulative balance $B(t) \le 0$, accumulate all cashflows at the **borrowing rate $i_1$** until the exact time $t^*$ when $B(t^*) = 0$ (this time $t^*$ is the **Discounted Payback Period** at the borrowing rate $i_1$!).
+2. For $t > t^*$, once the loan is fully cleared ($B(t) > 0$), accumulate all subsequent positive cashflows to the end of the project $T$ at the **lending (reinvestment) rate $i_2$** to obtain the true **Accumulated Profit** $B(T)$.
+
+::: {.callout-important}
+## Key Consequence of $i_1 \neq i_2$
+When $i_1 > i_2$, you **cannot** simply compute $\text{NPV}(i_1)\,(1+i_1)^T$! You must first locate the exact **Discounted Payback Period $t^*$** where the overdraft reaches zero at rate $i_1$, and then switch to accumulating at $i_2$ for $t \in [t^*, T]$.
+:::
+
+## IRR, Payback Period & Discounted Payback Period (Syllabus 2.3.2)
+
+### Internal Rate of Return (IRR / Yield)
+
+The **Internal Rate of Return** $i^*$ is the effective annual rate of interest that sets the project's Net Present Value to zero:
+
+$$
+\text{NPV}(i^*) = 0.
+$$
+
+- **Acceptance rule (conventional project):** Accept if $i^* > i_{\text{hurdle}}$ (the investor's cost of capital).
+- **Strengths:** Scale-free percentage return, easy for non-technical executives to understand, independent of external interest-rate assumptions during calculation.
+- **Limitations (critical for ASSA Higher-Order questions!):**
+  1. **Non-existence or multiple IRRs:** Non-conventional projects with more than one sign change in cashflows (e.g., mining/nuclear decommissioning outflows at the end) can have zero or multiple positive roots!
+  2. **Scale blindness:** A R100 project with 50% IRR has much smaller NPV than a R10m project with 18% IRR when cost of capital is 10%.
+  3. **Reinvestment assumption & timing conflicts:** IRR implicitly assumes intermediate inflows are reinvested at $i^*$ rather than the true cost of capital; for mutually exclusive projects, NPV and IRR can **disagree** below the **crossover rate** $i_c$ (where $\text{NPV}_A(i_c) = \text{NPV}_B(i_c)$).
+
+### Payback Period (PP) & Discounted Payback Period (DPP)
+
+- **Payback Period (PP):** the earliest time $t_{\text{PP}}$ at which the **undiscounted** cumulative cashflow turns non-negative:
+  $$t_{\text{PP}} = \inf\!\left\{t \ge 0 : \sum_{t_k \le t} c_k \ge 0\right\}.$$
+- **Discounted Payback Period (DPP):** the earliest time $t_{\text{DPP}}$ at which the **discounted** cumulative cashflow (at borrowing/hurdle rate $i_1$) turns non-negative:
+  $$t_{\text{DPP}} = \inf\!\left\{t \ge 0 : \sum_{t_k \le t} c_k\,(1 + i_1)^{-t_k} \ge 0\right\}.$$
+
+### Critical Comparison of Appraisal Criteria (Syllabus 2.3.2)
+
+| Criterion | Accounts for Time Value of Money? | Uses All Project Cashflows? | Handles Mutually Exclusive Projects? | Key Practical Role |
+| :--- | :---: | :---: | :---: | :--- |
+| **NPV** | Yes | Yes | **Yes (gold standard)** | Directly measures absolute shareholder wealth created |
+| **IRR** | Yes | Yes | No (scale & crossover conflicts) | Intuitive percentage hurdle check on conventional standalone projects |
+| **DPP** | Yes | **No** (ignores post-DPP cashflows) | No | Liquidity & break-even risk check; essential when $i_{\text{borrow}} \neq i_{\text{lend}}$ |
+| **PP** | **No** | **No** (ignores post-PP cashflows) | No | Crude liquidity screening only; never use as sole decision criterion |
+
+::: {.exam-box}
+**Worked Exam Example 8.1 (Unequal Borrowing & Lending Rates + Crossover Comparison).**
+A South African solar project requires an initial capital outlay of **R$5\,000\,000$** at $t = 0$, followed by continuous net revenues at a constant rate of **R$1\,100\,000$ p.a.** for **8 years**. The company finances negative balances by borrowing at **$i_1 = 12\%$ p.a. effective** and invests surplus funds at **$i_2 = 7\%$ p.a. effective**.
+1. Calculate the **Payback Period (PP)** and the **Discounted Payback Period (DPP)** at $i_1 = 12\%$.
+2. Calculate the exact **Accumulated Profit** at $t = 8$.
+3. Compute the project's **IRR**.
+
+**Solution.**
+1. **Payback Period:** $1.1\,t_{\text{PP}} = 5.0 \implies t_{\text{PP}} = \frac{5.0}{1.1} = 4.5455$ years ($\approx 4$ yrs $6.5$ months).
+   **Discounted Payback Period:** At $i_1 = 12\%$, $\delta_1 = \ln(1.12) = 0.1133287$. Solve $1.1\,\bar{a}_{\overline{t^*}|\,12\%} = 5.0$:
+   $$\frac{1 - e^{-\delta_1 t^*}}{\delta_1} = \frac{5.0}{1.1} = 4.545455 \implies e^{-\delta_1 t^*} = 1 - 4.545455(0.1133287) = 0.484870,$$
+   $$t^* = -\frac{\ln(0.484870)}{0.1133287} = 6.3874\text{ years}.$$
+2. **Accumulated Profit at $t = 8$:** For the remaining $8 - t^* = 1.6126$ years, the continuous revenue of R$1.1\text{m}$ p.a. accumulates at $i_2 = 7\%$ ($\delta_2 = \ln(1.07) = 0.0676586$):
+   $$B(8) = 1\,100\,000\,\bar{s}_{\overline{8 - t^*}|\,7\%} = 1\,100\,000 \times \frac{1.07^{1.6126} - 1}{0.0676586} = \text{R}1\,874\,251.32.$$
+3. **IRR:** Solving $1.1\,\bar{a}_{\overline{8}|\,i^*} = 5.0$ numerically gives $i^* = 17.0805\%$ p.a. effective.
+:::
+
+## Python Lab: Project Balance Trajectory & Mutually Exclusive Crossover Analysis
+
+```{python}
+#| label: fig-project-appraisal
+#| fig-cap: "Left: Running investor balance B(t) for Example 8.1 under unequal borrowing (12%) and lending (7%) rates, marking exact Payback Period (4.55 yrs), Discounted Payback Period (6.39 yrs), and terminal Accumulated Profit (R1.87m). Right: NPV profiles of two mutually exclusive projects showing the crossover rate where NPV and IRR rankings conflict."
+
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.optimize import brentq
+
+CRIMSON = "#C31330"
+SLATE_DEEP = "#2B3448"
+SLATE = "#4E5A7A"
+TEAL = "#1B7A78"
+GOLD = "#C98A2B"
+
+# --- Verify Example 8.1 ---
+C0 = 5_000_000.0
+rho = 1_100_000.0
+T = 8.0
+i1, i2 = 0.12, 0.07
+d1, d2 = np.log(1 + i1), np.log(1 + i2)
+
+t_pp = C0 / rho
+t_dpp = -np.log(1 - (C0 / rho) * d1) / d1
+acc_profit = rho * (np.exp(d2 * (T - t_dpp)) - 1) / d2
+
+def npv_cont(i):
+    d = np.log(1 + i)
+    return -C0 + rho * (1 - np.exp(-d * T)) / d
+
+irr_ex = brentq(npv_cont, 1e-5, 0.80)
+
+print(f"Example 8.1 Verification:")
+print(f"  Payback Period (PP)            = {t_pp:.4f} years")
+print(f"  Discounted Payback Period (DPP)= {t_dpp:.4f} years")
+print(f"  Accumulated Profit at t = 8    = R{acc_profit:,.2f}")
+print(f"  Project IRR                    = {irr_ex*100:.4f}% p.a.")
+
+# Running balance trajectory B(t)
+t_grid = np.linspace(0, T, 300)
+B_t = np.where(
+    t_grid <= t_dpp,
+    -C0 * np.exp(d1 * t_grid) + rho * (np.exp(d1 * t_grid) - 1) / d1,
+    rho * (np.exp(d2 * (t_grid - t_dpp)) - 1) / d2
+)
+B_undisc = -C0 + rho * t_grid
+
+# --- Panel B: Mutually Exclusive Projects A & B (NPV vs IRR conflict) ---
+# Project A: smaller upfront, faster inflows (higher IRR)
+# Project B: larger upfront, larger long-term inflows (higher NPV at low rates)
+cf_A = np.array([-1000, 500, 450, 350, 200])
+cf_B = np.array([-1500, 250, 450, 650, 950])
+times = np.arange(5)
+
+def npv_cf(cf, i): return np.sum(cf * (1 + i)**(-times))
+irr_A = brentq(lambda r: npv_cf(cf_A, r), 1e-5, 1.0)
+irr_B = brentq(lambda r: npv_cf(cf_B, r), 1e-5, 1.0)
+i_cross = brentq(lambda r: npv_cf(cf_A, r) - npv_cf(cf_B, r), 1e-5, 0.5)
+
+print(f"Crossover Analysis: IRR_A={irr_A*100:.2f}%, IRR_B={irr_B*100:.2f}%, Crossover i_c={i_cross*100:.2f}%")
+
+fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)
+
+ax = axes[0]
+ax.plot(t_grid, B_t / 1e6, color=CRIMSON, lw=2.5, label=r"Running balance $B(t)$ ($i_1=12\%, i_2=7\%$)")
+ax.plot(t_grid, B_undisc / 1e6, "--", color=SLATE, lw=1.7, label="Undiscounted cumulative cashflow")
+ax.axhline(0, color=SLATE_DEEP, lw=1.1)
+ax.scatter([t_pp, t_dpp, T], [0, 0, acc_profit / 1e6], color=[SLATE, GOLD, TEAL], s=60, zorder=5)
+ax.annotate(f"PP = {t_pp:.2f}y", (t_pp, 0), xytext=(t_pp - 1.5, 0.8), fontsize=8.3, color=SLATE, fontweight="bold")
+ax.annotate(f"DPP = {t_dpp:.2f}y", (t_dpp, 0), xytext=(t_dpp - 1.3, -1.2), fontsize=8.3, color=GOLD, fontweight="bold")
+ax.annotate(f"Profit\nR{acc_profit/1e6:.2f}m", (T, acc_profit/1e6), xytext=(6.0, 2.3), fontsize=8.3, color=TEAL, fontweight="bold")
+ax.set_xlabel("Time $t$ (years)")
+ax.set_ylabel("Cumulative Balance (R millions)")
+ax.set_title("Project Balance Trajectory (Example 8.1)", fontweight="bold", color=SLATE_DEEP)
+ax.grid(True, alpha=0.25)
+ax.legend(frameon=True, fontsize=8.0, loc="lower right")
+
+i_vals = np.linspace(0.0, 0.28, 160)
+ax2 = axes[1]
+ax2.plot(i_vals * 100, [npv_cf(cf_A, r) for r in i_vals], color=TEAL, lw=2.3, label=f"Project A (IRR = {irr_A*100:.1f}%)")
+ax2.plot(i_vals * 100, [npv_cf(cf_B, r) for r in i_vals], color=CRIMSON, lw=2.3, label=f"Project B (IRR = {irr_B*100:.1f}%)")
+ax2.axhline(0, color=SLATE_DEEP, lw=1.1)
+ax2.axvline(i_cross * 100, color=GOLD, ls=":", lw=1.8, label=f"Crossover $i_c = {i_cross*100:.1f}\\%$")
+ax2.scatter([i_cross * 100], [npv_cf(cf_A, i_cross)], color=GOLD, s=60, zorder=5, edgecolor=SLATE_DEEP)
+ax2.set_xlabel("Cost of Capital $i$ (% p.a.)")
+ax2.set_ylabel("Net Present Value (R thousands)")
+ax2.set_title("Mutually Exclusive Projects: NPV vs. IRR Conflict", fontweight="bold", color=SLATE_DEEP)
+ax2.grid(True, alpha=0.25)
+ax2.legend(frameon=True, fontsize=8.2)
+
+plt.tight_layout()
+plt.show()
+```

@@ -1,0 +1,111 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+
+\setlecturefooter{Lecture 3: Term Structure of Interest Rates}
+
+\begin{document}
+
+\assatitleframe
+  {PART I: THEORY OF INTEREST RATES \quad|\quad LECTURE 3 OF 8}
+  {Term Structure of\\Interest Rates}
+  {Economic yield-curve theories, discrete \& continuous spot and forward rates, bootstrapping, par yields, and YTM}
+  {ASSA Subject A211 — Objective 1.7 (1.7.1 – 1.7.3)}
+  {ASSA Subject A211: Financial Mathematics \quad|\quad Khalanga Actuarial Series (2027)}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Economic theories of the term structure \hfill \sylref{Syl 1.7.1}}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Expectations Theory}
+        \footnotesize
+        Long-term spot rates are geometric averages of expected future short rates. Forward rates are unbiased predictors of future spot rates.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Liquidity Preference}
+        \footnotesize
+        Risk-averse investors demand a \alert{term (liquidity) premium} to hold longer, more volatile bonds—biasing curves upward.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Market Segmentation}
+        \footnotesize
+        Institutions match liability horizons (banks: short; life insurers/pensions: long). Supply \& demand in each segment drives yields.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{8pt}
+  \textbf{Other key drivers:} Expected inflation, SARB monetary policy (repo rate), sovereign fiscal/credit risk, and government debt issuance.
+\end{frame}
+
+% -------------------------------------------------------------------------
+\sectiondivider{1. Spot \& Forward Rates}{No-arbitrage equivalence in discrete and continuous time \quad \sylref{Syl 1.7.2}}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Discrete \& continuous spot and forward rates \hfill \sylref{Syl 1.7.2}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Discrete time ($y_t$ and $f_{t,r}$)}
+        \small
+        Zero-coupon discount factor: $v(t) = (1 + y_t)^{-t}$.\\[4pt]
+        No-arbitrage equivalence:
+        \[
+          (1 + y_{t+r})^{t+r} = (1 + y_t)^t (1 + f_{t,r})^r,
+        \]
+        \[
+          1 + f_{t,1} = \frac{v(t)}{v(t+1)}, \qquad (1+y_n)^n = \prod_{k=0}^{n-1}(1 + f_{k,1}).
+        \]
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Continuous time ($y(t)$ and $F(t)$)}
+        \small
+        $P(0, t) = e^{-t\,y(t)} = \exp\!\left(-\int_0^t F(s)\,ds\right)$.\\[4pt]
+        Exact calculus link:
+        \[
+          F(t) = \frac{d}{dt}\bigl[t\,y(t)\bigr] = y(t) + t\,y'(t),
+        \]
+        \[
+          y(t) = \frac{1}{t}\int_0^t F(s)\,ds.
+        \]
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{6pt}
+  \centering
+  \alert{Upward-sloping spot curve ($y'(t) > 0$) $\implies F(t) > y(t)$;} \quad Downward-sloping ($y'(t) < 0$) $\implies F(t) < y(t)$.
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Par yield, Yield to Maturity \& Bootstrapping \hfill \sylref{Syl 1.7.3}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Par yield ($yc_n$) \& YTM}
+        \small
+        \begin{itemize}
+          \item \textbf{YTM:} single constant yield $y_{\mathrm{YTM}}$ equating PV of all bond cashflows to market price $P$.
+          \item \textbf{Par yield:} coupon rate on a par-priced ($P=1$), par-redeemed ($R=1$) $n$-year bond:
+          \[
+            yc_n = \frac{1 - v(n)}{\sum_{k=1}^n v(k)}.
+          \]
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Worked Bootstrapping \hfill \exambadge{Example 3.1}}
+        \footnotesize
+        Annual-coupon bonds ($R=100$):\\
+        1y 6\% @ 98.50; 2y 7\% @ 98.15; 3y 8\% @ 98.80.
+        \begin{itemize}
+          \item $v(1) = 98.50/106 = 0.929245 \implies y_1 = 7.614\%$
+          \item $v(2) = (98.15 - 7v(1))/107 = 0.856498 \implies y_2 = 8.053\%$
+          \item $v(3) = (98.80 - 8(v(1)+v(2)))/108 = 0.782538 \implies y_3 = 8.517\%$
+          \item $f_{2,1} = v(2)/v(3) - 1 = \mathbf{9.451\%}$
+          \item $yc_3 = (1 - v(3))/(v(1)+v(2)+v(3)) = \mathbf{8.467\%}$.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

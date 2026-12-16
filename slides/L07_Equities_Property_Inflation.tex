@@ -1,0 +1,67 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+
+\setlecturefooter{Lecture 7: Equities, Property \& Inflation Valuation}
+
+\begin{document}
+
+\assatitleframe
+  {PART II: EQUATION OF VALUE \& APPLICATIONS \quad|\quad LECTURE 7 OF 8}
+  {Equities, Property \&\\Inflation Valuation}
+  {Dividend discount models, variable growth, commercial property rent reviews, and real vs.\ nominal valuation}
+  {ASSA Subject A211 — Objective 2.2.5}
+  {ASSA Subject A211: Financial Mathematics \quad|\quad Khalanga Actuarial Series (2027)}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Ordinary shares: Gordon growth \& multi-stage DDM \hfill \sylref{Syl 2.2.5}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Gordon constant-growth model ($i > g$)}
+        \small
+        With $D_k = D_1(1+g)^{k-1}$:
+        \[
+          P_0 = \frac{D_1}{i - g} = \frac{D_0(1+g)}{i - g},
+          \qquad
+          i = \frac{D_1}{P_0} + g.
+        \]
+        For $p$-thly dividends growing annually at $g$:
+        \[
+          P_0 = \frac{D}{i - g} \cdot \frac{i}{\ip}.
+        \]
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Multi-stage (variable) dividend growth}
+        \small
+        Growth at $g_1$ for $m$ years, then $g_2 < i$ forever:
+        \[
+          P_0 = \sum_{k=1}^m D_k\,v^k + v^m \frac{D_m(1+g_2)}{i - g_2}.
+        \]
+        \footnotesize
+        Always verify the timing of the first dividend after the growth change!
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Commercial property with $k$-yearly rent reviews \hfill \sylref{Syl 2.2.5}}
+  Suppose initial net annual rent $R$ is paid $p$-thly in advance for $k$ years, then reviewed every $k$ years at compound rate $g < i$ p.a.:
+  \begin{block}{Exact perpetuity formula}
+    \[
+      P_0 = \frac{V_1}{1 - \left(\frac{1+g}{1+i}\right)^k} = \frac{R\,\annduep{k}{p}}{1 - (1+g)^k v^k}.
+    \]
+  \end{block}
+  \vspace{4pt}
+  \begin{exampleblock}{Worked Example 7.1 (Sandton Office Block)}
+    \small
+    Gross rent R$600\,000$ p.a.\ quarterly in advance, $8\%$ expenses ($R_{\mathrm{net}} = \mathrm{R}552\,000$), $5$-year reviews at $g = 5.5\%$ p.a., nominal yield $i = 11\%$ p.a.:
+    \begin{itemize}
+      \item $V_1 = 552\,000\,\ddot{a}_{\angl{5}\,11\%}^{(4)} = \mathrm{R}2\,178\,565.12$; \quad $q = (1.055/1.11)^5 = 0.775617$.
+      \item Fair value: $P_0 = \frac{2\,178\,565.12}{1 - 0.775617} = \mathbf{R9\,709\,142.79}$.
+      \item At price R$9.5\text{m}$ with $5\%$ inflation: $i = 11.1258\% \implies r = \frac{1.111258}{1.05} - 1 = \mathbf{5.8341\%}$.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

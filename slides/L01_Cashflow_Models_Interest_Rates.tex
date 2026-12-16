@@ -1,0 +1,185 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+
+\setlecturefooter{Lecture 1: Cashflow Models \& Interest Rates}
+
+\begin{document}
+
+\assatitleframe
+  {PART I: THEORY OF INTEREST RATES \quad|\quad LECTURE 1 OF 8}
+  {Cashflow Models \&\\Interest Rates}
+  {Generalised cashflows, simple \& compound interest, nominal rates, force of interest $\delta(t)$, and real vs.\ money rates}
+  {ASSA Subject A211 — Objectives 1.1, 1.2, 1.3 \& 1.4}
+  {ASSA Subject A211: Financial Mathematics \quad|\quad Khalanga Actuarial Series (2027)}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Lecture roadmap \& syllabus outcomes}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{Learning outcomes.} After this lecture you should be able to:
+      \begin{itemize}
+        \item model financial and insurance contracts as \alert{generalised cashflows} (amount \& timing certainty);
+        \item relate effective interest $i$, discount $d$, nominal rates $\ip, \dpnom$, and force of interest $\delta$;
+        \item accumulate and discount under a \alert{time-varying force of interest $\delta(t)$};
+        \item distinguish \alert{real vs.\ money} interest rates via the exact Fisher equation.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \begin{block}{2027 ASSA Syllabus Alignment}
+        \small
+        \textbf{1.1}: Generalised cashflow models\\[3pt]
+        \textbf{1.2}: Effective, nominal \& force of interest\\[3pt]
+        \textbf{1.3}: Real vs.\ money rates\\[3pt]
+        \textbf{1.4}: Simple/compound interest \& commercial discount
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\sectiondivider{1. Generalised Cashflow Models}{Inflows, outflows, and uncertainty in financial \& insurance contracts \quad \sylref{Syl 1.1}}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Financial \& insurance instruments as cashflow models \hfill \sylref{Syl 1.1.2}}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.08}
+  \begin{tabularx}{\textwidth}{@{}lXXl@{}}
+    \toprule
+    \textbf{Instrument} & \textbf{Outflow ($-$)} & \textbf{Inflows ($+$)} & \textbf{Uncertainty (Amount / Timing)} \\
+    \midrule
+    Zero-coupon bond & Purchase price at $t=0$ & Single redemption $R$ at $t=n$ & Both known (excl.\ default) \\
+    Fixed-interest bond & Purchase price at $t=0$ & Fixed coupons + redemption $R$ & Both known (unless callable) \\
+    Index-linked bond & Purchase price at $t=0$ & CPI-scaled coupons + redemption & \alert{Amount uncertain}; timing known \\
+    Ordinary share (equity) & Purchase price at $t=0$ & Discretionary dividends + resale & \alert{Both uncertain} \\
+    Repayment loan & Advance $+L$ (borrower) & Level repayments (interest + capital) & Known if fixed rate \\
+    Term assurance & Regular/single premiums & Sum assured only if death in $[0,n]$ & \alert{Occurrence \& timing uncertain} \\
+    Endowment assurance & Regular/single premiums & Sum assured on death or maturity & Timing uncertain; payment certain \\
+    Contingent annuity & Purchase price at $t=0$ & Regular income while alive & Duration (timing) uncertain \\
+    Car / Health insurance & Policy premiums & Claims on insured events & \alert{Both amount \& timing uncertain} \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{4pt}
+  \begin{exampleblock}{Exam tip}
+    Always state the \textbf{perspective} (investor vs.\ borrower; insurer vs.\ policyholder) before assigning signs.
+  \end{exampleblock}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\sectiondivider{2. Interest, Discount \& Force of Interest}{Simple vs.\ compound laws, nominal rates, and $\delta(t)$ \quad \sylref{Syl 1.2 \& 1.4}}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Simple interest, compound interest \& commercial discount \hfill \sylref{Syl 1.4}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Accumulation \& discount laws}
+        \small
+        \begin{itemize}
+          \item \textbf{Simple interest:} $A(t) = 1 + it$, $\mathrm{PV} = C/(1+it)$.
+          \item \textbf{Compound interest:} $A(t) = (1+i)^t$, $v = (1+i)^{-1}$.
+          \item \textbf{Simple (commercial) discount:} $\mathrm{PV} = C(1 - dt)$ for $t < 1/d$.
+        \end{itemize}
+      \end{block}
+      \vspace{3pt}
+      \textbf{Principle of consistency:} Only compound interest satisfies
+      \[
+        A(t_1, t_2)\,A(t_2, t_3) = A(t_1, t_3).
+      \]
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Effective $i$, $d$, and $v$ \hfill \sylref{Syl 1.2.1}}
+        \small
+        Equating present values of 1 due at $t=1$:
+        \[
+          1 - d = v = \frac{1}{1+i}
+        \]
+        \[
+          d = \frac{i}{1+i} = i v, \qquad i = \frac{d}{1-d}, \qquad i - d = id.
+        \]
+      \end{block}
+      \vspace{3pt}
+      \footnotesize
+      \emph{General reasoning:} Borrowing 1 for a year costs $i$ in arrears at $t=1$ or $d = iv$ in advance at $t=0$. The difference $i - d = id$ is one year's interest earned on $d$.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Nominal rates $\ip$, $\dpnom$ \& force of interest $\delta$ \hfill \sylref{Syl 1.2.2}}
+  Equating one-year accumulation factors across compounding frequencies:
+  \[
+    1 + i = \left(1 + \frac{\ip}{p}\right)^p = \left(1 - \frac{\dpnom}{p}\right)^{-p} = (1 - d)^{-1} = e^{\delta}.
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Conversion formulae}
+        \small
+        \begin{align*}
+          \ip &= p\bigl[(1+i)^{1/p} - 1\bigr] \\
+          \dpnom &= p\bigl[1 - (1+i)^{-1/p}\bigr] \\
+          \delta &= \ln(1+i) = -\ln(1-d)
+        \end{align*}
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{alertblock}{Limit \& strict ordering ($i > 0, p > 1$)}
+        \small
+        \[
+          \lim_{p\to\infty} \ip = \lim_{p\to\infty} \dpnom = \delta
+        \]
+        \[
+          d < \dpnom < \delta < \ip < i.
+        \]
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Time-varying force of interest $\delta(t)$ \& real rates \hfill \sylref{Syl 1.2.3 \& 1.3}}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Force of interest as a function of time:}
+      \[
+        \delta(t) := \frac{A'(t)}{A(t)} \implies A(t_1, t_2) = \exp\!\left(\int_{t_1}^{t_2} \delta(s)\,ds\right).
+      \]
+      \textbf{Implied equivalent annual effective rate} over $[t_1, t_2]$:
+      \[
+        \begin{aligned}
+          (1 + i_{\mathrm{eq}})^{t_2 - t_1} &= A(t_1, t_2) \\
+          \implies i_{\mathrm{eq}} &= \exp\!\left(\frac{1}{t_2-t_1}\int_{t_1}^{t_2}\delta(s)\,ds\right) - 1.
+        \end{aligned}
+      \]
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Real vs.\ Money Rates (Fisher Equation)}
+        \small
+        With money rate $i$, inflation $e$, and real rate $r$:
+        \[
+          1 + i = (1 + r)(1 + e) \iff r = \frac{i - e}{1 + e}.
+        \]
+        In continuous time (exact):
+        \[
+          \delta_r = \delta_m - \delta_e.
+        \]
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Worked exam example \hfill \exambadge{ASSA 1.2.3 \& 1.3}}
+  Suppose $\delta(t) = 0.05 + 0.01t$ for $0 \le t < 4$ and $\delta(t) = 0.09$ for $t \ge 4$.
+  Find (a) the accumulated value at $t = 7$ of R$10\,000$ invested at $t = 1$, (b) the equivalent annual effective rate over $[1, 7]$, and (c) the real effective rate if inflation is $4.5\%$ p.a.
+  \vspace{4pt}
+  \begin{exampleblock}{Step-by-step solution}
+    \small
+    \begin{enumerate}
+      \item $\displaystyle \int_1^7 \delta(s)\,ds = \int_1^4 (0.05 + 0.01s)\,ds + \int_4^7 0.09\,ds = \bigl[0.05s + 0.005s^2\bigr]_1^4 + 0.27 = 0.225 + 0.27 = 0.495$.
+      \item Accumulated value: $\mathrm{R}10\,000 \times e^{0.495} = \mathbf{R16\,404.98}$.
+      \item Equivalent annual rate over $6$ years: $i_{\mathrm{eq}} = e^{0.495/6} - 1 = \mathbf{8.5999\%}$ p.a.
+      \item Exact real rate: $r = \frac{1.085999}{1.045} - 1 = \mathbf{3.9233\%}$ p.a.
+    \end{enumerate}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

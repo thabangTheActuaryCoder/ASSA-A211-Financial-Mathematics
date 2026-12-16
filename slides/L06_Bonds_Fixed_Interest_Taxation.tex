@@ -1,0 +1,91 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+
+\setlecturefooter{Lecture 6: Fixed-Interest \& Index-Linked Bonds}
+
+\begin{document}
+
+\assatitleframe
+  {PART II: EQUATION OF VALUE \& APPLICATIONS \quad|\quad LECTURE 6 OF 8}
+  {Fixed-Interest \&\\Index-Linked Bonds}
+  {Makeham's formula, running vs.\ redemption yield, income tax \& CGT, optional redemption bounds, and inflation lags}
+  {ASSA Subject A211 — Objectives 2.2.2, 2.2.3 \& 2.2.4}
+  {ASSA Subject A211: Financial Mathematics \quad|\quad Khalanga Actuarial Series (2027)}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Makeham's formula, taxation \& yields \hfill \sylref{Syl 2.2.2 \& 2.2.3}}
+  Bond with nominal $N$, annual coupon $DN$ payable $p$-thly, redemption $R$, term $n$, income tax $t_1$, CGT $t_2$:
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \begin{block}{Makeham's formula (no CGT)}
+        \small
+        With $K = R\,v^n$ and $g = \frac{(1-t_1)DN}{R}$:
+        \[
+          P = K + \frac{g}{\ip}(R - K).
+        \]
+      \end{block}
+      \begin{block}{With CGT on gain $(R - P) > 0$}
+        \small
+        Applies iff $g < \ip$ (so $P < R$):
+        \[
+          P = \frac{(1-t_1)DN\,\annp{n}{p} + (1-t_2)R\,v^n}{1 - t_2\,v^n}.
+        \]
+      \end{block}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{exampleblock}{Running vs.\ Redemption Yield}
+        \small
+        \begin{itemize}
+          \item \textbf{Running yield:} $\frac{DN}{P}$ (gross) or $\frac{(1-t_1)DN}{P}$ (net).
+          \item \textbf{Redemption yield:} exact IRR solving the full bond equation of value.
+          \item Discount bond ($P < R$) $\implies \text{GRY} > \text{Running yield}$.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Optional redemption bounds \& index-linked bonds \hfill \sylref{Syl 2.2.4 \& 2.2.2}}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{alertblock}{Capital-gain / loss test ($n \in [n_1, n_2]$)}
+        \small
+        Compare $g = \frac{(1-t_1)DN}{R}$ against $\ip$:
+        \begin{itemize}
+          \item \textbf{Capital gain ($g < \ip$, $P < R$):} $P(n)$ decreases with $n$. Worst case is \alert{latest date $n_2$}. Max safe price $= P(n_2)$; upper bound $= P(n_1)$.
+          \item \textbf{Capital loss ($g > \ip$, $P > R$):} $P(n)$ increases with $n$. Worst case is \alert{earliest date $n_1$}. Max safe price $= P(n_1)$; upper bound $= P(n_2)$.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Index-linked bonds with lag $L$}
+        \small
+        Cashflow at $t$ is scaled by $\frac{Q(t - L)}{Q(-L)}$.
+        \begin{itemize}
+          \item $L = 0$: CPI cancels; discount base cashflows at real yield $r$.
+          \item $L > 0$: under constant inflation $e$, real cashflows are eroded by $(1+e)^{-L}$ relative to zero lag.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Worked exam example: taxed callable bond \hfill \exambadge{Example 6.1}}
+  $8\%$ semi-annual bond redeemable at R$105$ per R$100$ nominal at borrower's option between years $10$ and $15$. Investor pays $t_1 = 30\%$ income tax, $t_2 = 20\%$ CGT, and requires net effective yield $i = 7\%$ p.a.
+  \begin{exampleblock}{Solution}
+    \small
+    \begin{enumerate}
+      \item $i^{(2)} = 2(1.07^{1/2} - 1) = 6.8816\%$; net coupon rate $g = \frac{0.70 \times 8}{105} = 5.3333\%$.
+      \item Since $g < i^{(2)}$, a \textbf{capital gain} arises $\implies$ CGT applies, and \alert{latest redemption ($n = 15$)} is worst for the investor.
+      \item Using $P(n) = \frac{5.6\,\annp{n}{2} + 0.80(105)v^n}{1 - 0.20v^n}$:
+        \[
+          P_{\mathrm{lower}} = P(15) = \mathbf{R88.76}\;\text{(max safe price)}, \qquad
+          P_{\mathrm{upper}} = P(10) = \mathbf{R92.07}.
+        \]
+    \end{enumerate}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

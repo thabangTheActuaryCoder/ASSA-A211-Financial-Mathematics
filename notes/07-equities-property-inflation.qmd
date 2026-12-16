@@ -1,0 +1,175 @@
+# Equities, Property & Inflation Valuation {#sec-equities-property}
+
+::: {.chapter-meta}
+[ASSA Syllabus 2.2.5]{.assa-pill}
+[numpy · scipy · matplotlib]{.assa-pill .assa-pill-teal}
+[[Lecture Slides (PDF)](slides-pdf/L07_Equities_Property_Inflation.pdf)]{.assa-pill .assa-pill-slate}
+:::
+
+Unlike fixed-interest bonds, **ordinary shares (equities)** and **freehold property** have no fixed maturity date and deliver cashflows (dividends or rental income) that are expected to grow over time—providing a long-term hedge against inflation [@assa2027a211; @garrett2013introduction].
+
+## Valuation of Ordinary Shares (Syllabus 2.2.5)
+
+### The Dividend Discount Model (DDM) & Gordon Growth Model
+
+Under the **Dividend Discount Model**, the fair present value $P_0$ of an ordinary share equals the present value of all expected future dividends $\{D_k\}_{k=1}^\infty$ discounted at the investor's required annual effective rate of return $i$:
+
+$$
+P_0 = \sum_{k=1}^\infty D_k\,(1 + i)^{-k}.
+$$
+
+::: {#thm-gordon-growth}
+## Gordon Constant-Growth Dividend Model
+Suppose the next annual dividend $D_1$ is payable at $t = 1$ (equivalently $D_1 = D_0(1+g)$ where $D_0$ was just paid) and future dividends grow geometrically at constant annual rate $g$ per annum, so $D_k = D_1(1+g)^{k-1}$ for all $k \ge 1$. If $i > g$, the series converges to:
+$$
+P_0 = \frac{D_1}{i - g} = \frac{D_0(1+g)}{i - g},
+\qquad\text{and}\qquad
+i = \underbrace{\frac{D_1}{P_0}}_{\text{Dividend yield}} + \underbrace{g}_{\text{Capital growth}}.
+$$
+:::
+
+::: {.proof}
+Substitute $D_k = D_1(1+g)^{k-1}$ into the DDM series:
+$$
+P_0 = \sum_{k=1}^\infty D_1(1+g)^{k-1}(1+i)^{-k}
+    = \frac{D_1}{1+i}\sum_{k=0}^\infty \left(\frac{1+g}{1+i}\right)^k.
+$$
+Since $i > g > -1$, the common ratio $q := \frac{1+g}{1+i}$ satisfies $0 < q < 1$. By the infinite geometric series formula $\sum_{k=0}^\infty q^k = \frac{1}{1 - q}$:
+$$
+P_0 = \frac{D_1}{1+i} \cdot \frac{1}{1 - \frac{1+g}{1+i}} = \frac{D_1}{(1+i) - (1+g)} = \frac{D_1}{i - g}.
+$$
+Rearranging gives $i = \frac{D_1}{P_0} + g$.
+:::
+
+### Variable (Multi-Stage) Dividend Growth
+
+In ASSA exams, dividends often grow at a high rate $g_1$ for the first $m$ years and then settle to a sustainable long-term growth rate $g_2 < i$ thereafter. Splitting the series at $t = m$:
+
+$$
+P_0 = \underbrace{\sum_{k=1}^m D_k\,v^k}_{\text{Explicit stage 1}}
+    + \underbrace{v^m \cdot \frac{D_m(1 + g_2)}{i - g_2}}_{\text{Terminal value at } t=m\text{ discounted to }t=0}.
+$$
+
+If dividends are paid **$p$-thly** (e.g., semi-annually) with constant annual growth rate $g$ applied once per year (total annual dividend $D$ in Year 1), the present value of Year 1's dividends at $t = 0$ is $D\,a_{\overline{1}|}^{(p)} = D\,\frac{1 - v}{i^{(p)}} = \frac{D\,i}{i^{(p)}(1+i)}$, so replacing $D_1$ by $D\,\frac{i}{i^{(p)}}$ yields:
+
+$$
+P_0 = \frac{D}{i - g} \cdot \frac{i}{i^{(p)}}.
+$$
+
+## Valuation of Commercial & Freehold Property (Syllabus 2.2.5)
+
+Commercial property leases typically specify **periodic rent reviews every $k$ years** (e.g., every 3 or 5 years): rent remains level at $R$ per annum (payable $p$-thly in advance or arrears, or continuously) during years $[0, k)$, then jumps to $R(1+g)^k$ for years $[k, 2k)$, $R(1+g)^{2k}$ for years $[2k, 3k)$, and so on in perpetuity.
+
+::: {#thm-property-rent-review}
+## Freehold Property with $k$-Yearly Rent Reviews
+Consider a freehold property yielding initial annual rent $R$ payable $p$-thly in advance (or arrears) during the first $k$ years, with rent reviewed every $k$ years in line with compound growth rate $g < i$ per annum. Let $V_1 = R\,\ddot{a}_{\overline{k}|}^{(p)}$ (if in advance; replace $\ddot{a}$ with $a$ if in arrears) be the present value at $t = 0$ of the first $k$-year block of rent. Then the value of the property in perpetuity is:
+$$
+P_0 = \frac{V_1}{1 - \left(\frac{1+g}{1+i}\right)^k}
+    = \frac{R\,\ddot{a}_{\overline{k}|}^{(p)}}{1 - (1+g)^k v^k}.
+$$
+:::
+
+::: {.proof}
+During block $m \in \{0, 1, 2, \dots\}$ covering years $[mk, (m+1)k)$, the annual rent is $R(1+g)^{mk}$. Its present value at the start of the block ($t = mk$) is $(1+g)^{mk} V_1$. Discounting each block back to $t = 0$ by $v^{mk}$ gives an infinite geometric series with common ratio $q = (1+g)^k v^k = \left(\frac{1+g}{1+i}\right)^k < 1$:
+$$
+P_0 = \sum_{m=0}^\infty V_1\left[(1+g)^k v^k\right]^m = \frac{V_1}{1 - (1+g)^k v^k}.
+$$
+:::
+
+### Allowing for Inflation: Nominal vs. Real Valuation
+
+By the Fisher identity $1 + i = (1 + r)(1 + e)$, discounting **nominal** growing cashflows $C(1 + e)^t(1 + g_{\text{real}})^t$ at the **nominal** yield $i$ produces the **exact same price** as discounting **real** cashflows $C(1 + g_{\text{real}})^t$ at the **real** yield $r$:
+
+$$
+\frac{(1+e)^t(1+g_{\text{real}})^t}{(1+i)^t}
+= \frac{(1+g_{\text{real}})^t}{(1+r)^t}.
+$$
+
+::: {.callout-warning}
+## Exam Check: Never Mix Nominal and Real!
+- Discount **nominal (money) cashflows** at the **nominal rate $i$**.
+- Discount **real (today's purchasing-power) cashflows** at the **real rate $r$**.
+- If a question gives a **fixed-lag rent review** (rent stays fixed in *money* terms for $k$ years while inflation erodes purchasing power each year!), you **must** work in nominal terms (or explicitly deflate each year's fixed rent by $(1+e)^{-t}$) — you cannot pretend rent rises every year with inflation!
+:::
+
+::: {.exam-box}
+**Worked Exam Example 7.1 (Commercial Office Block with 5-Year Rent Reviews & Expenses).**
+A freehold office block in Sandton is let on a lease with **initial gross rent of R$600\,000$ p.a.**, payable **quarterly in advance**. Rent is reviewed every **5 years** and is expected to grow at **$g = 5.5\%$ p.a. compound**. Maintenance expenses are **8% of gross rent** (incurred at the same time as rent).
+1. Calculate the fair value of the property if the investor requires a **nominal return of $i = 11\%$ p.a. effective**.
+2. If inflation is $e = 5\%$ p.a. effective, find the **real effective annual yield** earned by an investor who buys the property for R$9\,500\,000$.
+
+**Solution.**
+1. Net annual rent in the first 5-year cycle: $R_{\text{net}} = 0.92 \times 600\,000 = \text{R}552\,000$.
+   At $i = 11\%$: $d^{(4)} = 4(1 - 1.11^{-1/4}) = 0.1030104$, $v = 1.11^{-1}$, so:
+   $$V_1 = 552\,000\,\ddot{a}_{\overline{5}|}^{(4)} = 552\,000 \times \frac{1 - 1.11^{-5}}{0.1030104} = \text{R}2\,178\,565.12.$$
+   Geometric block ratio: $q = \left(\frac{1.055}{1.11}\right)^5 = 0.7756172$.
+   $$P_0 = \frac{2\,178\,565.12}{1 - 0.7756172} = \text{R}9\,709\,142.79.$$
+2. Solving $P_0(i) = 9\,500\,000$ numerically gives nominal yield $i = 11.1258\%$ p.a., and by the Fisher equation the exact real yield is:
+   $$r = \frac{1.111258}{1.05} - 1 = 5.8341\%\text{ p.a.}$$
+:::
+
+## Python Lab: Equity Sensitivity & Property Valuation Engine
+
+```{python}
+#| label: fig-equity-property
+#| fig-cap: "Left: Sensitivity of Gordon Growth equity value P_0 = D_1/(i - g) to required yield i and dividend growth g, highlighting extreme duration when (i - g) shrinks. Right: Sandton commercial property valuation (Example 7.1) vs. nominal required return i, showing the implied yield at a R9.5m purchase price."
+
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.optimize import brentq
+
+CRIMSON = "#C31330"
+SLATE_DEEP = "#2B3448"
+SLATE = "#4E5A7A"
+TEAL = "#1B7A78"
+GOLD = "#C98A2B"
+
+# --- Verify Example 7.1 ---
+def property_pv(i, R_net=552_000.0, g=0.055, k=5, p=4):
+    d_p = p * (1 - (1 + i)**(-1/p))
+    V1 = R_net * (1 - (1 + i)**(-k)) / d_p
+    q = ((1 + g) / (1 + i))**k
+    return V1 / (1 - q)
+
+P_fair = property_pv(0.11)
+i_solved = brentq(lambda x: property_pv(x) - 9_500_000.0, 0.06, 0.30)
+r_real = (1 + i_solved) / 1.05 - 1
+
+print(f"Example 7.1 Verification:")
+print(f"  Fair value at i = 11%      : R{P_fair:,.2f}")
+print(f"  Nominal yield at P = R9.5m : {i_solved*100:.4f}% p.a.")
+print(f"  Real yield (e = 5%)        : {r_real*100:.4f}% p.a.")
+
+fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)
+
+# Panel A: Gordon Growth Sensitivity
+i_eq = np.linspace(0.08, 0.16, 150)
+ax = axes[0]
+for g_val, col, ls in [(0.03, SLATE, ":"), (0.05, TEAL, "--"), (0.065, CRIMSON, "-")]:
+    P_g = 10.0 / (i_eq - g_val)  # D1 = R10
+    ax.plot(i_eq * 100, P_g, ls=ls, color=col, lw=2.3, label=f"$g = {g_val*100:.1f}\\%$ p.a.")
+ax.set_xlabel("Required Effective Return $i$ (%)")
+ax.set_ylabel("Share Price $P_0$ (for $D_1 = \\mathrm{R}10$)")
+ax.set_title("Gordon Growth Model Sensitivity $P_0 = D_1 / (i - g)$", fontweight="bold", color=SLATE_DEEP)
+ax.set_ylim(0, 750)
+ax.grid(True, alpha=0.25)
+ax.legend(frameon=True, fontsize=8.5)
+
+# Panel B: Property Value vs Yield (Example 7.1)
+i_prop = np.linspace(0.085, 0.15, 150)
+P_prop = np.array([property_pv(x) / 1e6 for x in i_prop])
+
+ax2 = axes[1]
+ax2.plot(i_prop * 100, P_prop, color=CRIMSON, lw=2.4, label="Freehold Property PV (5-yr reviews)")
+ax2.axhline(9.5, color=SLATE, ls="--", lw=1.5, label="Purchase price R9.50m")
+ax2.axvline(i_solved * 100, color=GOLD, ls=":", lw=1.7, label=f"Implied nominal yield = {i_solved*100:.2f}%")
+ax2.scatter([11.0, i_solved * 100], [P_fair / 1e6, 9.5], color=[TEAL, GOLD], s=55, zorder=5, edgecolor=SLATE_DEEP)
+ax2.set_xlabel("Nominal Required Yield $i$ (% p.a.)")
+ax2.set_ylabel("Property Value (R millions)")
+ax2.set_title("Commercial Property Valuation (Example 7.1)", fontweight="bold", color=SLATE_DEEP)
+ax2.grid(True, alpha=0.25)
+ax2.legend(frameon=True, fontsize=8.2)
+
+plt.tight_layout()
+plt.show()
+```

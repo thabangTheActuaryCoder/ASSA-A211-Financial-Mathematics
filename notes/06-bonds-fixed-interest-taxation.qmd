@@ -131,6 +131,106 @@ A South African bond pays **semi-annual coupons of 8% p.a.** ($D = 8\%$, $p = 2$
    - **Upper bound (best case for investor, $n = 10$):** $P(10) = \text{R}92.07$ per R100 nominal.
 :::
 
+## Cashflow Number Lines: Optional Redemption Window & CPI Indexation Lag
+
+Two bond timelines save more marks than any other diagram in ASSA A211 (@fig-timeline-ch6): (1) mapping the **borrower's optional redemption window** $[n_1, n_2]$ with income tax & CGT, and (2) mapping the **CPI reference dates $t - L$** for an index-linked bond (`Apr 2026 Q7`)!
+
+```{python}
+#| label: fig-timeline-ch6
+#| fig-cap: "Top: Taxed callable bond timeline (Example 6.1) showing net semi-annual coupons, the borrower's optional window [10, 15], and CGT payable at worst-case latest redemption n = 15. Bottom: Index-linked bond CPI lag timeline (L = 6 months), showing how each cashflow at time t references the lagged index Q(t - L) while purchasing power is deflated by Q(t)."
+#| echo: false
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+
+fig, axes = plt.subplots(2, 1, figsize=(10.5, 5.1), dpi=130)
+
+# --- Panel 1: Taxed Optional Redemption Bond ---
+ax = axes[0]
+ax.set_xlim(-0.8, 16.8)
+ax.set_ylim(-1.45, 1.85)
+ax.axis("off")
+
+ax.axvspan(10, 15, ymin=0.22, ymax=0.72, color=GOLD, alpha=0.16)
+ax.text(12.5, 1.38, "Borrower's Option Window $[10, 15]$\nCapital Gain ($g < i^{(2)}$) $\\Rightarrow$ Worst case $n=15$",
+        ha="center", va="bottom", fontsize=8.3, color=GOLD, fontweight="bold")
+
+ax.annotate("", xy=(16.2, 0), xytext=(-0.3, 0),
+            arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.8))
+for x, lbl in [(0, "0"), (0.5, "0.5"), (1, "1"), (10, "$n_1=10$"), (15, "$n_2=15$")]:
+    ax.plot([x, x], [-0.10, 0.10], color=SLATE_DEEP, lw=1.4)
+    ax.text(x, -0.22, lbl, ha="center", va="top", fontsize=8.5,
+            fontweight="bold" if x in (0, 10, 15) else "normal", color=SLATE_DEEP)
+ax.text(5.5, -0.22, r"$\cdots$ semi-annual net coupons $(1-t_1)\frac{D}{2} = \mathrm{R}2.80$ $\cdots$",
+        ha="center", va="top", fontsize=8.4, color=TEAL)
+
+# Purchase outflow at t=0
+ax.annotate("", xy=(0, -1.05), xytext=(0, -0.06),
+            arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.4))
+ax.text(0.15, -1.12, r"$-P$", ha="left", va="top", fontsize=9.2, color=CRIMSON, fontweight="bold")
+
+# Sample coupons
+for x in (0.5, 1.0, 10.0, 15.0):
+    ax.annotate("", xy=(x, 0.65), xytext=(x, 0.06),
+                arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.8))
+
+# Redemption + CGT at n=15
+ax.annotate("", xy=(15.0, 1.30), xytext=(15.0, 0.65),
+            arrowprops=dict(arrowstyle="-|>", color=SLATE, lw=2.3))
+ax.text(15.2, 1.05, r"$+R=105$", ha="left", va="center", fontsize=8.6, color=SLATE, fontweight="bold")
+ax.annotate("", xy=(15.0, -0.95), xytext=(15.0, -0.06),
+            arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.0, ls="--"))
+ax.text(15.0, -1.05, r"CGT: $-t_2(105-P)$", ha="center", va="top", fontsize=8.3, color=CRIMSON, fontweight="bold")
+ax.text(-0.5, 1.68, "1. Taxed Callable Bond Number Line (Example 6.1)", ha="left", fontsize=9.8, fontweight="bold", color=SLATE_DEEP)
+
+# --- Panel 2: Index-Linked Bond with 6-month CPI Lag ---
+ax2 = axes[1]
+ax2.set_xlim(-1.0, 2.7)
+ax2.set_ylim(-1.35, 1.85)
+ax2.axis("off")
+
+ax2.axvspan(-0.5, 0.0, ymin=0.25, ymax=0.65, color=SLATE, alpha=0.14)
+ax2.text(-0.25, -0.88, "Known\nhistorical\nCPI", ha="center", va="top", fontsize=8.0, color=SLATE, fontweight="bold")
+
+ax2.annotate("", xy=(2.5, 0), xytext=(-0.7, 0),
+             arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.8))
+for x, lbl in [(-0.5, "$-L=-0.5$\n$Q_{-0.5}$"), (0.0, "$0$\n$Q_0$"), (0.5, "$0.5$\n$Q_{0.5}$"),
+               (1.0, "$t=1$\n$Q_1$"), (1.5, "$1.5$\n$Q_{1.5}$"), (2.0, "$t=2$\n$Q_2$")]:
+    ax2.plot([x, x], [-0.10, 0.10], color=SLATE_DEEP, lw=1.4)
+    ax2.text(x, -0.20, lbl, ha="center", va="top", fontsize=8.2,
+             fontweight="bold" if x in (-0.5, 0.0, 1.0, 2.0) else "normal", color=SLATE_DEEP)
+
+# Lag arrows from Q(t-L) to payment at t
+for src, dst, lbl in [(0.5, 1.0, r"Coupon $4\frac{Q_{0.5}}{Q_{-0.5}}$"), (1.5, 2.0, r"Redemp. $104\frac{Q_{1.5}}{Q_{-0.5}}$")]:
+    arc = FancyArrowPatch((src, 0.15), (dst, 0.15), connectionstyle="arc3,rad=-0.42",
+                          arrowstyle="-|>", mutation_scale=12, color=GOLD, lw=1.8)
+    ax2.add_patch(arc)
+    ax2.annotate("", xy=(dst, 1.15), xytext=(dst, 0.06),
+                 arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.2))
+    ax2.text(dst, 1.25, lbl, ha="center", va="bottom", fontsize=8.5, color=TEAL, fontweight="bold")
+
+ax2.text(1.25, -1.05, r"Real deflation uses $Q_t/Q_0$, while payout uses $Q_{t-L}/Q_{-L}$ $\Rightarrow$ factor $\frac{Q_0}{Q_{-L}}(1+e)^{-L}$ remains!",
+         ha="center", fontsize=8.5, color=CRIMSON, fontweight="bold")
+ax2.text(-0.9, 1.68, "2. Index-Linked Bond CPI Lag Number Line (Apr 2026 Q7 Archetype)", ha="left", fontsize=9.8, fontweight="bold", color=SLATE_DEEP)
+
+plt.tight_layout()
+plt.show()
+```
+
+## Recurring Questions to Look Out For (ASSA & UCT `Ch12Slides` Patterns)
+
+1. **Both optional redemption directions** (`Oct 2026 Q7`, `May 2024 Q6`, UCT `Ch12Slides`):
+   - *Direction A (Max price for target yield $i$):* Capital gain ($g < i^{(p)}$) $\implies$ assume **latest** $n_2$; capital loss ($g > i^{(p)}$) $\implies$ assume **earliest** $n_1$.
+   - *Direction B (Minimum guaranteed yield given fixed price $P$):* Capital gain ($P < R$) $\implies$ **latest** $n_2$ gives minimum yield; capital loss ($P > R$) $\implies$ **earliest** $n_1$ gives minimum yield!
+2. **Bond switching investor tax brackets mid-term** (`May 2024 Q6`):
+   - *Look out for:* Investor A buys at $t = 0$ and sells to Investor B (with different $t_1, t_2$) at $t = k$. Always run a **fresh Capital Gains Test** for Investor B and remember Investor A pays CGT on $(P_{\text{sale}} - P_{\text{buy}})$ if positive!
+3. **Index-linked bond with 3-month or 8-month CPI lag** (`Apr 2026 Q7`, UCT `Ch4Slides`):
+   - *Look out for:* Write the **monetary cashflow** explicitly first ($C_t = c_t\frac{Q_{t-L}}{Q_{-L}}$), distinguish known historical CPI values from projected future CPI, then discount either monetary cashflows at $i_{\text{nom}}$ or real cashflows $C_t \frac{Q_0}{Q_t}$ at $r_{\text{real}}$.
+4. **Makeham's formula on a serial / tranche-redeemed loan stock**:
+   - *Look out for:* When R$1\text{m}$ is redeemed in equal tranches over years $6, 7, 8, 9, 10$, compute total $K = 200\,000\,v^5 a_{\overline{5}|}$ once, then apply $P = K + \frac{g}{i^{(p)}}(C - K)$!
+
 ## Python Lab: Taxed Bond Pricer & Optional Redemption Bounds
 
 ```{python}

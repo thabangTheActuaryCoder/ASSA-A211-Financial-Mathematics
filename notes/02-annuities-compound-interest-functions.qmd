@@ -177,6 +177,65 @@ At an effective rate of $i = 7\%$ p.a., find the present value at $t = 0$ of:
    $$\text{PV}_3 = 200 \times (\bar{I}\bar{a})_{\overline{8}|} = 200 \times \frac{\bar{a}_{\overline{8}|} - 8v^8}{\delta} = \text{R}4\,498.65.$$
 :::
 
+## Cashflow Number Lines: Deferred Immediate vs. Deferred Due vs. Increasing
+
+The single fastest way to avoid off-by-one timing errors in ASSA annuity questions is to draw the **number line** before choosing between $a$, $\ddot{a}$, and $(Ia)$ (@fig-timeline-ch2):
+
+```{python}
+#| label: fig-timeline-ch2
+#| fig-cap: "Side-by-side number lines showing the exact first and last payment dates for deferred immediate (_{3|}a_5), deferred due (_{3|}a_due_5), and deferred increasing (_{3|}(Ia)_5) annuities."
+#| echo: false
+
+import matplotlib.pyplot as plt
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+
+fig, axes = plt.subplots(3, 1, figsize=(10.5, 5.2), dpi=130, sharex=True)
+
+configs = [
+    (r"1. Deferred Immediate: ${}_{3|}a_{\overline{5}|} = v^3 a_{\overline{5}|}$ (1st payment at $t=4$, last at $t=8$)",
+     [4, 5, 6, 7, 8], [1, 1, 1, 1, 1], TEAL, "Deferral $m=3$"),
+    (r"2. Deferred Due: ${}_{3|}\ddot{a}_{\overline{5}|} = v^3 \ddot{a}_{\overline{5}|}$ (1st payment at $t=3$, last at $t=7$)",
+     [3, 4, 5, 6, 7], [1, 1, 1, 1, 1], CRIMSON, "Deferral $m=3$"),
+    (r"3. Deferred Increasing: ${}_{3|}(Ia)_{\overline{5}|} = v^3(Ia)_{\overline{5}|}$ (payments $1,2,3,4,5$ at $t=4\ldots 8$)",
+     [4, 5, 6, 7, 8], [0.45, 0.72, 0.99, 1.26, 1.53], SLATE, "Deferral $m=3$"),
+]
+
+for idx, (title, pay_t, heights, col, note) in enumerate(configs):
+    ax = axes[idx]
+    ax.set_xlim(-0.5, 9.0)
+    ax.set_ylim(-0.65, 2.05)
+    ax.axis("off")
+    ax.axvspan(0, 3, ymin=0.18, ymax=0.38, color=GOLD, alpha=0.16)
+    ax.text(1.5, -0.48, note, ha="center", fontsize=8.3, color=GOLD, fontweight="bold")
+    ax.annotate("", xy=(8.7, 0), xytext=(-0.2, 0),
+                arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.7))
+    for t_val in range(0, 9):
+        ax.plot([t_val, t_val], [-0.08, 0.08], color=SLATE_DEEP, lw=1.3)
+        ax.text(t_val, -0.20, f"{t_val}", ha="center", va="top", fontsize=8.5, color=SLATE_DEEP)
+    ax.plot([3, 3], [-0.25, 0.45], color=GOLD, ls="--", lw=1.4)
+    for k, (pt, h) in enumerate(zip(pay_t, heights), 1):
+        ax.annotate("", xy=(pt, h), xytext=(pt, 0.04),
+                    arrowprops=dict(arrowstyle="-|>", color=col, lw=2.1))
+        lbl = f"{k}" if idx == 2 else "1"
+        ax.text(pt, h + 0.12, lbl, ha="center", va="bottom", fontsize=8.5, color=col, fontweight="bold")
+    ax.text(-0.35, 1.75, title, ha="left", va="center", fontsize=9.5, fontweight="bold", color=SLATE_DEEP)
+
+plt.tight_layout()
+plt.show()
+```
+
+## Recurring Questions to Look Out For (ASSA & UCT Patterns)
+
+1. **First-principles proof of $(Ia)_{\overline{n}|}$, $(I\ddot{a})_{\overline{n}|}$, $(I\bar{a})_{\overline{n}|}$, or $(\bar{I}\bar{a})_{\overline{n}|}$** (`Apr 2026 Q3`, `May 2023 Q5`, `Nov 2019`):
+   - *Look out for:* Define **every** symbol ($i, v, d, \delta$) before starting, write out the explicit series or integral, and show the $(1+i)S - S$ shift or integration-by-parts step in full.
+2. **Annuity with mismatched compounding and payment frequency** (`Oct 2026 Q3` quarterly-in-advance savings at $i^{(2)} = 6\%$):
+   - *Look out for:* Convert the quoted rate directly into $i^{(p)}$ or $d^{(p)}$ matching the payment timing, and multiply the per-period payment by $p$ to get the **annual** payment rate!
+3. **Multi-stage / compound escalating annuities** (`Nov 2023 Q7`):
+   - *Look out for:* E.g., payments level for 5 years, then growing at $6\%$ p.a. for 10 years, or decreasing payments $n, n-1, \dots, 1$ — write $(Da)_{\overline{n}|} = (n+1)a_{\overline{n}|} - (Ia)_{\overline{n}|} = \frac{n - a_{\overline{n}|}}{i}$!
+4. **Annuities payable every $k$ years ($k > 1$, e.g., biennial or 3-yearly maintenance costs)**:
+   - *Look out for:* Treat $k$ years as one effective period with effective $k$-year rate $j = (1+i)^k - 1$, or apply the geometric-series denominator $i^{(1/k)} = \frac{1}{k}\big[(1+i)^k - 1\big]$.
+
 ## Python Lab: Actuarial Compound-Interest Engine & Visualisation
 
 ```{python}

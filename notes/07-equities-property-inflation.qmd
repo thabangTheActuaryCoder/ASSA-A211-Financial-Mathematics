@@ -128,6 +128,90 @@ A freehold office block in Sandton is let on a lease with **initial gross rent o
    $$r = \frac{1.111258}{1.05} - 1 = 5.8341\%\text{ p.a.}$$
 :::
 
+## Cashflow Number Lines: Non-Dividend-Date Equities & Rent-Review Blocks
+
+Visualising the exact fractional start date $h$ for an equity (`Apr 2026 Q8`) and the $k$-year rent-review blocks for commercial property (`Example 7.1`) prevents every exponent slip (@fig-timeline-ch7):
+
+```{python}
+#| label: fig-timeline-ch7
+#| fig-cap: "Top: Non-dividend-date share timeline (Apr 2026 Q8 archetype) showing the first dividend D_next due in h = 1/3 year (4 months) and annual growth factor (1+g) thereafter. Bottom: Commercial property 5-year rent-review block timeline (Example 7.1), where each 5-year block has PV V_1 at its start and steps up by (1+g)^5."
+#| echo: false
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+
+fig, axes = plt.subplots(2, 1, figsize=(10.5, 4.9), dpi=130)
+
+# --- Panel 1: Share purchased at non-dividend date ---
+ax = axes[0]
+ax.set_xlim(-0.5, 4.6)
+ax.set_ylim(-1.15, 1.95)
+ax.axis("off")
+
+ax.annotate("", xy=(4.3, 0), xytext=(-0.2, 0),
+            arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.8))
+ax.plot([0, 0], [-0.10, 0.10], color=CRIMSON, lw=2.0)
+ax.text(0, -0.22, "$t=0$\n(Buy $-P_0$)", ha="center", va="top", fontsize=8.5, color=CRIMSON, fontweight="bold")
+
+div_pts = [(1/3, r"$h=\frac{1}{3}$", r"$D_{\mathrm{next}}$", 0.85),
+           (4/3, r"$h+1$", r"$D_{\mathrm{next}}(1+g)$", 1.02),
+           (7/3, r"$h+2$", r"$D_{\mathrm{next}}(1+g)^2$", 1.20),
+           (10/3, r"$h+3$", r"$D_{\mathrm{next}}(1+g)^3$", 1.38)]
+for x, tlbl, dlbl, hgt in div_pts:
+    ax.plot([x, x], [-0.08, 0.08], color=SLATE_DEEP, lw=1.3)
+    ax.text(x, -0.22, tlbl, ha="center", va="top", fontsize=8.5, color=SLATE_DEEP)
+    ax.annotate("", xy=(x, hgt), xytext=(x, 0.06),
+                arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.1))
+    ax.text(x, hgt + 0.08, dlbl, ha="center", va="bottom", fontsize=8.2, color=TEAL, fontweight="bold")
+
+ax.text(3.95, 0.55, r"$\cdots \to \infty$", fontsize=12, color=TEAL, fontweight="bold")
+ax.text(2.1, -0.88, r"Factor out $v^h$:  $P_0 = D_{\mathrm{next}} v^h \sum_{k=0}^\infty \left(\frac{1+g}{1+i}\right)^k = (1+i)^{1-h}\frac{D_{\mathrm{next}}}{i-g}$",
+        ha="center", fontsize=8.8, color=SLATE_DEEP, fontweight="bold")
+ax.text(-0.4, 1.78, "1. Share Purchased Between Dividend Dates (Apr 2026 Q8 Archetype)", ha="left", fontsize=9.7, fontweight="bold", color=SLATE_DEEP)
+
+# --- Panel 2: Commercial Property 5-Year Rent Reviews ---
+ax2 = axes[1]
+ax2.set_xlim(-0.8, 17.5)
+ax2.set_ylim(-1.10, 1.95)
+ax2.axis("off")
+
+blocks = [(0, 5, SLATE, r"Block 0: $R$ p.a." + "\n" + r"PV at $t=0$: $V_1$"),
+          (5, 10, TEAL, r"Block 1: $R(1+g)^5$" + "\n" + r"PV at $t=5$: $V_1(1+g)^5$"),
+          (10, 15, CRIMSON, r"Block 2: $R(1+g)^{10}$" + "\n" + r"PV at $t=10$: $V_1(1+g)^{10}$")]
+for x0, x1, col, blbl in blocks:
+    ax2.axvspan(x0, x1, ymin=0.35, ymax=0.68, color=col, alpha=0.14)
+    ax2.text((x0 + x1) / 2, 0.72, blbl, ha="center", va="bottom", fontsize=8.3, color=col, fontweight="bold")
+    ax2.plot([x0, x0], [-0.14, 0.20], color=col, lw=2.0)
+
+ax2.annotate("", xy=(17.0, 0), xytext=(-0.3, 0),
+             arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.8))
+for x in (0, 5, 10, 15):
+    ax2.text(x, -0.22, f"$t={x}$", ha="center", va="top", fontsize=8.7, fontweight="bold", color=SLATE_DEEP)
+ax2.text(16.0, 0.55, r"$\cdots \to \infty$", fontsize=11, color=SLATE_DEEP, fontweight="bold")
+
+for x0 in (5, 10):
+    arc = FancyArrowPatch((x0, -0.38), (0.08, -0.38), connectionstyle="arc3,rad=0.18",
+                          arrowstyle="-|>", mutation_scale=11, color=GOLD, lw=1.4, ls="--")
+    ax2.add_patch(arc)
+ax2.text(8.2, -0.95, r"Discount each block to $t=0$:  $P_0 = V_1\left[1 + q + q^2 + \cdots\right] = \frac{V_1}{1 - q}$,  $q = \left(\frac{1+g}{1+i}\right)^5$",
+         ha="center", fontsize=8.7, color=SLATE_DEEP, fontweight="bold")
+ax2.text(-0.65, 1.78, "2. Freehold Commercial Property with 5-Year Rent Reviews (Example 7.1)", ha="left", fontsize=9.7, fontweight="bold", color=SLATE_DEEP)
+
+plt.tight_layout()
+plt.show()
+```
+
+## Recurring Questions to Look Out For (ASSA & UCT Patterns)
+
+1. **Share bought between dividend dates or with multi-stage dividend growth** (`Apr 2026 Q8`, `May 2024 Q7`):
+   - *Look out for:* Write the explicit first 3–4 cashflows on a number line! Distinguish **ex-dividend** ($P_0$ excludes $D_0$) from **cum-dividend** ($P_0$ includes $D_0$), and check whether the first dividend growth occurs at $t = 1$ or $t = 2$.
+2. **Commercial property with $k$-year rent reviews + percentage/fixed maintenance expenses + inflation** (`Example 7.1`, `Ch12Slides`):
+   - *Look out for:* Percentage expenses simply reduce net rent to $(1 - c)R$, whereas fixed escalating expenses (e.g., refurbishments every 10 years!) must be subtracted as a separate perpetuity on their own $10$-year timeline!
+3. **Implied real yield from a nominal property or equity purchase price** (`May 2024 Q7`, `Example 7.1`):
+   - *Look out for:* Solve for the nominal effective yield $i$ from the nominal cashflows first (or via linear interpolation), then convert to the exact real yield via $r = \frac{1+i}{1+e} - 1$.
+
 ## Python Lab: Equity Sensitivity & Property Valuation Engine
 
 ```{python}

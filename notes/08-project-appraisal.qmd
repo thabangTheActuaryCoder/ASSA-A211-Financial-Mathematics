@@ -94,6 +94,78 @@ A South African solar project requires an initial capital outlay of **R$5\,000\,
 3. **IRR:** Solving $1.1\,\bar{a}_{\overline{8}|\,i^*} = 5.0$ numerically gives $i^* = 17.0805\%$ p.a. effective.
 :::
 
+## Cashflow Number Line: Overdraft vs. Surplus Regimes ($i_{\text{borrow}} \neq i_{\text{lend}}$)
+
+Whenever a project has **different borrowing ($i_1$) and lending ($i_2$) rates**, draw the **two-regime project number line** (@fig-timeline-ch8) so you see immediately why $t^* = \text{DPP}$ is the exact switching boundary between $i_1$ and $i_2$:
+
+```{python}
+#| label: fig-timeline-ch8
+#| fig-cap: "Project appraisal number line for Example 8.1: separating the negative-balance overdraft phase [0, DPP] financed at i_1 = 12% from the positive-balance surplus phase [DPP, 8] reinvested at i_2 = 7%."
+#| echo: false
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+
+fig, ax = plt.subplots(figsize=(10.5, 3.4), dpi=130)
+ax.set_xlim(-0.7, 9.0)
+ax.set_ylim(-1.65, 1.95)
+ax.axis("off")
+
+# Regime shading
+ax.axvspan(0, 6.3874, ymin=0.40, ymax=0.58, color=CRIMSON, alpha=0.11)
+ax.axvspan(6.3874, 8.0, ymin=0.40, ymax=0.58, color=TEAL, alpha=0.14)
+
+# Number line
+ax.annotate("", xy=(8.6, 0), xytext=(-0.2, 0),
+            arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=2.0))
+for x, lbl in [(0, "$t=0$"), (4.5455, "PP\n$4.55$y"), (6.3874, "DPP ($t^*$)\n$6.39$y"), (8.0, "$T=8$y")]:
+    ax.plot([x, x], [-0.12, 0.12], color=SLATE_DEEP, lw=1.6)
+    ax.text(x, -0.22, lbl, ha="center", va="top", fontsize=8.6, fontweight="bold", color=SLATE_DEEP)
+
+# Initial outlay at t=0
+ax.annotate("", xy=(0, -1.25), xytext=(0, -0.06),
+            arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.8))
+ax.text(0.12, -1.30, r"Outlay $-\mathrm{R}5.0\mathrm{m}$", ha="left", va="top", fontsize=9, color=CRIMSON, fontweight="bold")
+
+# Continuous inflows band
+ax.fill_between([0, 8], 0.16, 0.42, color=TEAL, alpha=0.22)
+ax.text(4.0, 0.29, r"Continuous net revenue $\rho = +\mathrm{R}1.1\mathrm{m}$ p.a. over $[0, 8]$",
+        ha="center", va="center", fontsize=8.6, color=SLATE_DEEP, fontweight="bold")
+
+# Regime labels
+ax.text(3.2, 1.05, r"OVERDRAFT PHASE: $B(t) \leq 0$" + "\n" + r"Borrow at $i_1 = 12\%$ until $B(t^*)=0$",
+        ha="center", va="bottom", fontsize=8.7, color=CRIMSON, fontweight="bold")
+ax.text(7.2, 1.05, r"SURPLUS PHASE: $B(t) > 0$" + "\n" + r"Invest at $i_2 = 7\%$",
+        ha="center", va="bottom", fontsize=8.5, color=TEAL, fontweight="bold")
+
+# Switching boundary at DPP
+ax.plot([6.3874, 6.3874], [-0.85, 1.0], color=GOLD, ls="--", lw=2.0)
+ax.scatter([6.3874], [0], color=GOLD, s=70, zorder=6, edgecolor=SLATE_DEEP)
+ax.text(6.3874, -1.05, r"Switch point: $B(\mathrm{DPP})=0$" + "\n" + r"Solve $1.1\,\bar{a}_{\overline{t^*}|12\%}=5.0$ via $\ln$!",
+        ha="center", va="top", fontsize=8.3, color=GOLD, fontweight="bold")
+
+# Terminal accumulated profit arrow at T=8
+ax.annotate("", xy=(8.0, 0.95), xytext=(8.0, 0.42),
+            arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.4))
+ax.text(8.05, 0.72, r"Profit $B(8) = \mathrm{R}1.87\mathrm{m}$", ha="left", va="center", fontsize=8.6, color=TEAL, fontweight="bold")
+
+ax.set_title("Project Appraisal Number Line: Exact Switch from Borrowing ($i_1$) to Lending ($i_2$) at DPP",
+             fontsize=10.0, fontweight="bold", color=SLATE_DEEP, pad=4)
+plt.tight_layout()
+plt.show()
+```
+
+## Recurring Questions to Look Out For (ASSA & UCT `Ch10Slides` Patterns)
+
+1. **Multi-stage commercial development with unequal borrowing & lending rates** (`Oct 2026 Q8`, `Sep 2025 Q8`, `May 2023 Q9`):
+   - *Look out for:* Initial capital outlay + staged construction outflows + operating revenues + terminal sale value. Always find the **exact DPP $t^*$ at the borrowing rate $i_1$** (using logarithms when continuous, or exact discrete cumulative table when discrete—**never interpolate**!), then accumulate post-DPP inflows at $i_2$!
+2. **Compare two mutually exclusive projects using NPV, IRR, and crossover rate** (`Ch10Slides`):
+   - *Look out for:* Set $\text{NPV}_A(i_c) = \text{NPV}_B(i_c)$ to find the **crossover rate $i_c$**, explain that below $i_c$ the larger/longer-dated project wins on NPV even though the smaller/front-loaded project has a higher IRR, and state clearly that **NPV is the decisive criterion** for mutually exclusive projects.
+3. **Critically evaluate PP, DPP, IRR, and NPV for a board decision** (`Sep 2025 Q8`, `Ch10Slides`):
+   - *Look out for:* Beyond textbook pros/cons, mention **non-financial / strategic considerations** from the 2019 notes (`CM1-12`): cashflow & liquidity constraints, borrowing capacity, management/resource requirements, parameter uncertainty/sensitivity, and indirect strategic benefits.
+
 ## Python Lab: Project Balance Trajectory & Mutually Exclusive Crossover Analysis
 
 ```{python}

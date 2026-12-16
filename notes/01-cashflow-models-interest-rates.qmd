@@ -192,6 +192,80 @@ $$
 3. Exact Fisher equation: $r = \frac{1 + i_{\text{eq}}}{1 + e} - 1 = \frac{1.085999}{1.045} - 1 \approx 3.9233\%$ p.a.
 :::
 
+## Cashflow Number Line: Visualising Piecewise $\delta(t)$
+
+Before integrating any time-varying force of interest, always sketch the **number line** marking every cashflow date and every **regime boundary** where the formula for $\delta(t)$ changes (@fig-timeline-ch1):
+
+```{python}
+#| label: fig-timeline-ch1
+#| fig-cap: "Cashflow number line for Example 1.1: marking the investment at t = 1, the regime boundary at t = 4 where δ(t) changes, the two integral segments A(1,4) and A(4,7), and the terminal accumulated value at t = 7."
+#| echo: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+
+fig, ax = plt.subplots(figsize=(10.5, 3.0), dpi=130)
+ax.set_xlim(-0.5, 8.0)
+ax.set_ylim(-1.6, 1.85)
+ax.axis("off")
+
+# Regime shading
+ax.axvspan(0, 4, ymin=0.42, ymax=0.58, color=SLATE, alpha=0.12)
+ax.axvspan(4, 7.5, ymin=0.42, ymax=0.58, color=TEAL, alpha=0.12)
+
+# Main number line
+ax.annotate("", xy=(7.7, 0), xytext=(-0.2, 0),
+            arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=2.0))
+for t_val in range(0, 8):
+    ax.plot([t_val, t_val], [-0.10, 0.10], color=SLATE_DEEP, lw=1.5)
+    ax.text(t_val, -0.28, f"$t={t_val}$", ha="center", va="top", fontsize=9,
+            fontweight="bold" if t_val in (1, 4, 7) else "normal", color=SLATE_DEEP)
+
+# Regime boundary
+ax.plot([4, 4], [-0.55, 0.95], color=GOLD, ls="--", lw=1.8)
+ax.text(2.0, -0.78, r"Regime 1: $\delta(t)=0.05+0.01t$", ha="center", fontsize=8.8, color=SLATE, fontweight="bold")
+ax.text(5.75, -0.78, r"Regime 2: $\delta(t)=0.09$", ha="center", fontsize=8.8, color=TEAL, fontweight="bold")
+ax.text(4.0, 1.05, "Splice boundary\n(split integral here!)", ha="center", va="bottom", fontsize=8.2, color=GOLD, fontweight="bold")
+
+# Outflow at t=1 (down arrow)
+ax.annotate("", xy=(1, -1.25), xytext=(1, -0.05),
+            arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.4))
+ax.text(1.0, -1.35, r"Invest $-\mathrm{R}10\,000$", ha="center", va="top", fontsize=9, color=CRIMSON, fontweight="bold")
+
+# Terminal value at t=7 (up arrow)
+ax.annotate("", xy=(7, 1.25), xytext=(7, 0.05),
+            arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.4))
+ax.text(7.0, 1.35, r"$+\mathrm{R}16\,404.98$", ha="center", va="bottom", fontsize=9.5, color=TEAL, fontweight="bold")
+
+# Accumulation arcs
+arc1 = FancyArrowPatch((1.08, 0.18), (3.92, 0.18), connectionstyle="arc3,rad=-0.28",
+                       arrowstyle="-|>", mutation_scale=13, color=SLATE, lw=1.7)
+arc2 = FancyArrowPatch((4.08, 0.18), (6.92, 0.18), connectionstyle="arc3,rad=-0.28",
+                       arrowstyle="-|>", mutation_scale=13, color=TEAL, lw=1.7)
+ax.add_patch(arc1); ax.add_patch(arc2)
+ax.text(2.5, 0.92, r"$\times\,e^{\int_1^4 \delta\,ds} = e^{0.225}$", ha="center", fontsize=8.6, color=SLATE, fontweight="bold")
+ax.text(5.5, 0.92, r"$\times\,e^{\int_4^7 \delta\,ds} = e^{0.270}$", ha="center", fontsize=8.6, color=TEAL, fontweight="bold")
+
+ax.set_title("Number-Line Strategy: Split Accumulation at Every $\\delta(t)$ Boundary",
+             fontsize=10.5, fontweight="bold", color=SLATE_DEEP, pad=4)
+plt.tight_layout()
+plt.show()
+```
+
+## Recurring Questions to Look Out For (ASSA & UCT Patterns)
+
+1. **Describe the cashflows of an insurance or banking product from a stated perspective** (`Oct 2026 Q1` car insurance; `May 2024 Q1` product matching; `May 2023 Q2` term assurance):
+   - *Look out for:* Always cover **four dimensions** for each cashflow—direction (`+`/`-`), relative magnitude, **amount certainty**, and **timing certainty**—and include expenses/commission if asked from an insurer's perspective.
+2. **Derive the piecewise accumulation factor $A(0, t)$ and value a mixed discrete + continuous stream** (`Nov 2024 Q2`, `Apr 2026 Q2`, `Oct 2026 Q2`, `Nov 2023 Q4`):
+   - *Look out for:* Never reset the integral to $0$ at a splice point $t_1$; carry forward $A(0, t_1)$ so $A(0, t) = A(0, t_1)\exp\!\left(\int_{t_1}^t \delta_2(s)\,ds\right)$ is continuous at $t_1$. Spot $\rho(t) = c\,\delta(t)$ whenever present!
+3. **Convert between $i$, $d$, $i^{(p)}$, $d^{(p)}$, $\delta$ and simple discount on Treasury Bills** (`Apr 2026 Q1`, `Nov 2019`):
+   - *Look out for:* On a 91-day or 182-day Treasury Bill quoted at simple discount $d$, price is $100(1 - d\cdot\frac{\text{days}}{365})$, and the **effective annual yield** is $\left(\frac{100}{P}\right)^{365/\text{days}} - 1$.
+4. **Distinguish nominal, monetary, and real cashflows under inflation** (`Ch4Slides`, `Sep 2020`):
+   - *Look out for:* Distinguish base/unindexed cashflow $c_t$, inflated monetary cashflow $C_t = c_t\frac{Q_t}{Q_0}$, and deflated real cashflow $R_t = C_t\frac{Q_0}{Q_t}$, and apply the exact Fisher identity $(1+r)(1+e) = 1+i$.
+
 ## Python Lab: Nominal Convergence & Time-Varying Accumulation
 
 ```{python}

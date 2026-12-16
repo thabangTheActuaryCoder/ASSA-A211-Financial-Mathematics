@@ -139,6 +139,91 @@ A home buyer borrows $L_0 = \text{R}1\,200\,000$ over **20 years**, repaid by le
    $$M' = \frac{1\,083\,822.17}{a_{\overline{180}|\,1\%}} = \frac{1\,083\,822.17}{83.321664} = \text{R}13\,007.69.$$
 :::
 
+## Cashflow Number Line: Retrospective vs. Prospective & Mid-Term Rate Reset
+
+Drawing the loan number line (@fig-timeline-ch5) makes it unmistakable **which rate** applies to **which segment** (`May 2024 Q5/Q6`, `Apr 2026 Q6`, and UCT `CHAP9`):
+
+```{python}
+#| label: fig-timeline-ch5
+#| fig-cap: "Loan number line for Example 5.1: showing the R1.2m advance at t = 0, retrospective accumulation (0 → 60) vs. prospective discounting (240 → 60) at the original rate (10.5%), and the mid-term rate reset to 12% for months 61–240."
+#| echo: false
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+
+fig, ax = plt.subplots(figsize=(10.5, 3.3), dpi=130)
+ax.set_xlim(-0.8, 11.2)
+ax.set_ylim(-1.65, 1.95)
+ax.axis("off")
+
+# Regime shading
+ax.axvspan(0, 3.8, ymin=0.40, ymax=0.56, color=SLATE, alpha=0.13)
+ax.axvspan(3.8, 10.0, ymin=0.40, ymax=0.56, color=CRIMSON, alpha=0.10)
+
+# Main timeline
+ax.annotate("", xy=(10.7, 0), xytext=(-0.3, 0),
+            arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=2.0))
+
+ticks = [(0, "Month 0\n($t=0$)"), (1.2, "1"), (2.4, "2"), (3.8, "Month 60\n(Year 5)"), (5.2, "61"), (8.8, "239"), (10.0, "Month 240\n(Year 20)")]
+for x, lbl in ticks:
+    ax.plot([x, x], [-0.10, 0.10], color=SLATE_DEEP, lw=1.4)
+    ax.text(x, -0.22, lbl, ha="center", va="top", fontsize=8.3,
+            fontweight="bold" if x in (0, 3.8, 10.0) else "normal", color=SLATE_DEEP)
+ax.text(3.1, -0.22, r"$\cdots$", ha="center", va="top", fontsize=11, color=SLATE)
+ax.text(7.0, -0.22, r"$\cdots$", ha="center", va="top", fontsize=11, color=SLATE)
+
+# Loan advance at t=0 (inflow to borrower, up arrow)
+ax.annotate("", xy=(0, 1.25), xytext=(0, 0.06),
+            arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.6))
+ax.text(0.1, 1.35, r"Loan $+L_0 = \mathrm{R}1.2\mathrm{m}$", ha="left", va="bottom",
+        fontsize=9, color=TEAL, fontweight="bold")
+
+# Repayments (outflows from borrower, down arrows)
+for x in (1.2, 2.4, 3.8):
+    ax.annotate("", xy=(x, -0.92), xytext=(x, -0.06),
+                arrowprops=dict(arrowstyle="-|>", color=SLATE, lw=1.8))
+ax.text(2.4, -1.05, r"Old $M = \mathrm{R}11\,980.56$", ha="center", va="top", fontsize=8.4, color=SLATE, fontweight="bold")
+
+for x in (5.2, 8.8, 10.0):
+    ax.annotate("", xy=(x, -1.05), xytext=(x, -0.06),
+                arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=1.8))
+ax.text(7.6, -1.16, r"New $M' = \mathrm{R}13\,007.69$ (at $12\%$)", ha="center", va="top", fontsize=8.5, color=CRIMSON, fontweight="bold")
+
+# Reset line at month 60
+ax.plot([3.8, 3.8], [-0.55, 1.15], color=GOLD, ls="--", lw=1.8)
+ax.text(3.8, 1.22, r"Rate reset at $k=60$" + "\n" + r"$L_{60} = \mathrm{R}1\,083\,822.17$",
+        ha="center", va="bottom", fontsize=8.4, color=GOLD, fontweight="bold")
+
+# Retrospective & Prospective arcs meeting at k=60
+arc_r = FancyArrowPatch((0.15, 0.22), (3.65, 0.22), connectionstyle="arc3,rad=-0.26",
+                        arrowstyle="-|>", mutation_scale=13, color=SLATE, lw=1.7)
+arc_p = FancyArrowPatch((9.85, 0.22), (3.95, 0.22), connectionstyle="arc3,rad=0.20",
+                        arrowstyle="-|>", mutation_scale=13, color=TEAL, lw=1.7)
+ax.add_patch(arc_r); ax.add_patch(arc_p)
+ax.text(1.9, 0.92, r"Retrospective ($10.5\%$)", ha="center", fontsize=8.2, color=SLATE, fontweight="bold")
+ax.text(7.0, 1.10, r"Prospective ($10.5\%$ before reset; $12\%$ after)", ha="center", fontsize=8.2, color=TEAL, fontweight="bold")
+
+ax.set_title("Loan Number Line: Compute $L_{60}$ at the OLD Rate, Then Re-Solve $M'$ at the NEW Rate",
+             fontsize=10.0, fontweight="bold", color=SLATE_DEEP, pad=4)
+plt.tight_layout()
+plt.show()
+```
+
+## Recurring Questions to Look Out For (ASSA & UCT `CHAP9` Patterns)
+
+1. **Deferred-repayment study or construction loan** (`Apr 2026 Q6`, `May 2024 Q5`):
+   - *Look out for:* Interest **keeps compounding during the deferral (grace) period**! Write $L_0(1+i)^m = X\,a_{\overline{n}|}$ (or equivalently $L_0 = X\,{}_{m|}a_{\overline{n}|}$) on your timeline.
+2. **Mid-term interest-rate change or lump-sum extra repayment** (`May 2024 Q2 & Q5`, `Nov 2024 Q5`):
+   - *Look out for:* Two-step rule: (1) find $L_k$ immediately before the change using the **old** rate (subtract any lump-sum extra repayment); (2) solve for the new instalment $M'$ or shortened remaining term $n'$ using the **new** rate!
+3. **Sketch the capital $C_k$ vs. interest $I_k$ graph & explain drop-payment errors** (`Oct 2026 Q6`):
+   - *Look out for:* $C_k = X v^{n-k+1}$ rises convexly while $I_k = X - C_k$ falls concavely; whenever the final instalment is smaller ("drop payment") or instalments are rounded, use the **retrospective method** $L_k = L_0(1+i)^k - X s_{\overline{k}|}$ to avoid prospective error!
+4. **Escalating (arithmetic or geometric) loan schedules** (UCT `CHAP9`):
+   - *Look out for:* If repayments increase arithmetically ($X, 2X, \dots, nX$), then $L_0 = X(Ia)_{\overline{n}|}$ and prospective balance after $k$ payments is $L_k = k X\,a_{\overline{n-k}|} + X\,(Ia)_{\overline{n-k}|}$! If repayments grow geometrically ($P_k = X(1+\alpha)^{k-1}$), use $L_k = X(1+\alpha)^{k-1} a_{\overline{n-k}|\,j}$ with $j = \frac{i-\alpha}{1+\alpha}$.
+5. **Flat rate vs. statutory APR** (UCT `CHAP9`):
+   - *Look out for:* Total charge for credit $= mnX - L_0$, flat rate $= \frac{mnX - L_0}{n L_0}$, and statutory APR is the effective annual rate rounded down to the nearest $0.1\%$ (or to 2 d.p. unless stated otherwise in ASSA).
+
 ## Python Lab: Loan Amortisation Engine & Flat Rate vs. APR Solver
 
 ```{python}

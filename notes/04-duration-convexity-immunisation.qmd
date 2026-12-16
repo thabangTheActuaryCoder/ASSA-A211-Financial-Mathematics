@@ -120,6 +120,80 @@ An insurer must pay a single liability of R$1\,000\,000$ in exactly **8 years**.
    Because the asset cashflows (times 3 and 12) straddle the liability (time 8), $C_A > C_L$ holds strictly—in fact this portfolio is **full-immunised** (surplus $\ge 0$ for *all* $i > -1$!).
 :::
 
+## Cashflow Number Line: Visualising Redington's Balance-Point & Straddle Principle
+
+Think of **Macaulay Duration (DMT)** $\tau$ as the **centre of gravity (fulcrum)** of a beam loaded with the present values of cashflows, and **Convexity** as the **moment of inertia (spread)** around that fulcrum (@fig-timeline-ch4). To immunise a liability at $t = 8$, asset cashflows must balance on the **same fulcrum ($\tau_A = \tau_L = 8$)** while being **more widely spread ($C_A > C_L$)**!
+
+```{python}
+#| label: fig-timeline-ch4
+#| fig-cap: "Cashflow number line for Example 4.1 (Redington Immunisation): asset inflows at t = 3 and t = 12 straddle the liability outflow at t = 8 around the shared fulcrum τ_A = τ_L = 8, visually guaranteeing greater asset spread (C_A > C_L)."
+#| echo: false
+
+import matplotlib.pyplot as plt
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+
+fig, ax = plt.subplots(figsize=(10.5, 3.3), dpi=130)
+ax.set_xlim(-0.5, 13.5)
+ax.set_ylim(-1.65, 1.85)
+ax.axis("off")
+
+# Number line
+ax.annotate("", xy=(13.1, 0), xytext=(-0.2, 0),
+            arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=2.0))
+for t_val in range(0, 13):
+    ax.plot([t_val, t_val], [-0.08, 0.08], color=SLATE_DEEP, lw=1.2)
+    if t_val in (0, 3, 6, 8, 12):
+        ax.text(t_val, -0.20, f"$t={t_val}$", ha="center", va="top", fontsize=9,
+                fontweight="bold" if t_val in (3, 8, 12) else "normal", color=SLATE_DEEP)
+
+# Fulcrum triangle at t = 8 (DMT)
+ax.scatter([8.0], [-0.08], marker="^", s=180, color=GOLD, edgecolor=SLATE_DEEP, zorder=6)
+ax.text(8.0, 0.25, r"Fulcrum: $\tau_A = \tau_L = 8$", ha="center", va="bottom",
+        fontsize=9, color=GOLD, fontweight="bold")
+
+# Asset inflows (up arrows) at t=3 and t=12
+ax.annotate("", xy=(3, 1.15), xytext=(3, 0.06),
+            arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.5))
+ax.text(3, 1.25, r"Asset 1: $+F_3 = \mathrm{R}302.5\mathrm{k}$" + "\n" + r"(PV weight $w_3 = 4/9$)",
+        ha="center", va="bottom", fontsize=8.5, color=TEAL, fontweight="bold")
+
+ax.annotate("", xy=(12, 1.32), xytext=(12, 0.06),
+            arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.5))
+ax.text(12, 1.40, r"Asset 2: $+F_{12} = \mathrm{R}755.8\mathrm{k}$" + "\n" + r"(PV weight $w_{12} = 5/9$)",
+        ha="center", va="bottom", fontsize=8.5, color=TEAL, fontweight="bold")
+
+# Liability outflow (down arrow) at t=8
+ax.annotate("", xy=(8, -1.25), xytext=(8, -0.14),
+            arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.8))
+ax.text(8, -1.33, r"Liability: $-\mathrm{R}1\,000\,000$ ($V_L = \mathrm{R}540.3\mathrm{k}$)",
+        ha="center", va="top", fontsize=9, color=CRIMSON, fontweight="bold")
+
+# Lever arm annotations
+ax.annotate("", xy=(3.1, 0.55), xytext=(7.9, 0.55),
+            arrowprops=dict(arrowstyle="<->", color=SLATE, lw=1.3, ls="--"))
+ax.text(5.5, 0.63, r"arm $= 5$ yrs ($4/9 \times 5 = 20/9$)", ha="center", fontsize=8.2, color=SLATE)
+ax.annotate("", xy=(8.1, 0.55), xytext=(11.9, 0.55),
+            arrowprops=dict(arrowstyle="<->", color=SLATE, lw=1.3, ls="--"))
+ax.text(10.0, 0.63, r"arm $= 4$ yrs ($5/9 \times 4 = 20/9$)", ha="center", fontsize=8.2, color=SLATE)
+
+ax.set_title("Redington Balance-Point Intuition: Equal Fulcrum ($\\tau_A=\\tau_L$) & Wider Asset Spread ($C_A > C_L$)",
+             fontsize=10.2, fontweight="bold", color=SLATE_DEEP, pad=4)
+plt.tight_layout()
+plt.show()
+```
+
+## Recurring Questions to Look Out For (ASSA & UCT Patterns)
+
+1. **Immunise a single liability or an annuity of liabilities using two zero-coupon bonds** (`May 2024 Q4`, `Nov 2024 Q4`, `Sep 2025 Q4/Q5`, `Ch14Slides`):
+   - *Look out for:* Set up (1) $V_A = V_L$, (2) $\sum t_j A_j v^{t_j} = \sum t_k L_k v^{t_k}$, solve simultaneously for the two unknowns (amounts OR one amount + one term $m$), **and ALWAYS verify Condition 3** ($V_A''(i_0) > V_L''(i_0)$ or $C_A > C_L$)!
+2. **Recover corrupted/missing asset or liability cashflows from given PV, DMT, and Volatility** (`Oct 2026 Q5`):
+   - *Look out for:* Remember $\nu = v\,\tau \implies 1 + i = \tau / \nu$, which immediately recovers the hidden valuation interest rate $i$ from $\tau$ and $\nu$!
+3. **Estimate price change $\Delta P$ under a yield shift $\Delta i$ using first-order vs. second-order Taylor approximations** (`Ch14Slides`, `Apr 2026 Q5`):
+   - *Look out for:* Watch the sign! A **rise** in yield ($\Delta i > 0$) lowers price ($-\nu \Delta i < 0$), while convexity ($+\frac{1}{2}C(\Delta i)^2 > 0$) is **always positive** regardless of whether yields rise or fall!
+4. **Critically discuss why Redington immunisation fails or is costly in practice** (`May 2024 Q4`, `Nov 2024 Q4`):
+   - *Look out for:* Always list at least 4 distinct points: (1) non-parallel shifts/twists, (2) large yield shocks, (3) continuous rebalancing & transaction costs, (4) unavailability of matching long-dated bonds / uncertain or defaultable cashflows.
+
 ## Python Lab: Price–Yield Convexity & Redington Surplus Profile
 
 ```{python}

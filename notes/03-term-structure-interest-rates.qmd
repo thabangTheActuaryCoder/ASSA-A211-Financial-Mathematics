@@ -139,6 +139,68 @@ Bootstrap the 1-, 2-, and 3-year discrete spot rates $y_1, y_2, y_3$, compute th
 Note that because the spot curve is upward-sloping, $yc_3 < y_3 < f_{2,1}$!
 :::
 
+## Number Line: Spot Rates vs. Forward Rates (No-Arbitrage Chaining)
+
+Most term-structure mistakes in ASSA exams (`May 2023 Q6`, `May 2024 Q3`, `Apr 2026 Q4`) vanish the moment you draw the **two-path no-arbitrage number line** (@fig-timeline-ch3):
+
+```{python}
+#| label: fig-timeline-ch3
+#| fig-cap: "Two-path no-arbitrage number line illustrating spot–forward equivalence: investing R1 directly for (t+r) years at spot y_{t+r} must equal investing for t years at spot y_t and rolling over at forward rate f_{t,r} over [t, t+r]."
+#| echo: false
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+
+fig, ax = plt.subplots(figsize=(10.5, 3.1), dpi=130)
+ax.set_xlim(-0.5, 6.2)
+ax.set_ylim(-1.45, 2.05)
+ax.axis("off")
+
+# Number line
+ax.annotate("", xy=(5.8, 0), xytext=(-0.2, 0),
+            arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=2.0))
+pts = [(0, "$0$\n(Today)"), (2, "$t=2$\n(Rollover)"), (5, "$t+r=5$\n(Maturity)")]
+for x, lbl in pts:
+    ax.plot([x, x], [-0.12, 0.12], color=SLATE_DEEP, lw=1.8)
+    ax.text(x, -0.22, lbl, ha="center", va="top", fontsize=9, fontweight="bold", color=SLATE_DEEP)
+
+# Path A (top arc): Direct 5-year spot
+arc_direct = FancyArrowPatch((0.06, 0.16), (4.94, 0.16), connectionstyle="arc3,rad=-0.25",
+                             arrowstyle="-|>", mutation_scale=14, color=CRIMSON, lw=2.2)
+ax.add_patch(arc_direct)
+ax.text(2.5, 1.32, r"Path A (Direct spot): $\times\,(1 + y_5)^5$",
+        ha="center", fontsize=9.5, color=CRIMSON, fontweight="bold")
+
+# Path B (bottom arcs): 2-yr spot then 3-yr forward
+arc_b1 = FancyArrowPatch((0.06, -0.16), (1.94, -0.16), connectionstyle="arc3,rad=0.35",
+                         arrowstyle="-|>", mutation_scale=13, color=SLATE, lw=2.0)
+arc_b2 = FancyArrowPatch((2.06, -0.16), (4.94, -0.16), connectionstyle="arc3,rad=0.28",
+                         arrowstyle="-|>", mutation_scale=13, color=TEAL, lw=2.2)
+ax.add_patch(arc_b1); ax.add_patch(arc_b2)
+ax.text(1.0, -0.98, r"Spot: $\times\,(1+y_2)^2$", ha="center", fontsize=8.8, color=SLATE, fontweight="bold")
+ax.text(3.5, -1.05, r"Forward: $\times\,(1+f_{2,3})^3$  or  $\times\,e^{3 F_{2,3}}$",
+        ha="center", fontsize=8.8, color=TEAL, fontweight="bold")
+
+ax.text(2.5, 1.76, r"No-Arbitrage Law: $(1+y_5)^5 = (1+y_2)^2(1+f_{2,3})^3 = (1+y_2)^2 e^{3 F_{2,3}}$",
+        ha="center", fontsize=10, fontweight="bold", color=SLATE_DEEP)
+
+plt.tight_layout()
+plt.show()
+```
+
+## Recurring Questions to Look Out For (ASSA & UCT Patterns)
+
+1. **Bootstrap spot rates $y_1, y_2, y_3$, then compute forward rates $f_{t,r}$ and par yields $yc_n$** (`Nov 2024 Q3`, `Example 3.1`, `Ch14Slides`):
+   - *Look out for:* Always solve recursively from shortest maturity ($t=1$) upward, carry full calculator precision on $v(1), v(2), v(3)$, and check the ordering ($yc_n < y_n < f_{n-1,1}$ on an upward-sloping curve).
+2. **Accumulate or discount a future cashflow starting at $t > 0$ using a given spot curve** (`May 2023 Q6`, `May 2024 Q3`):
+   - *Look out for:* An investment made at $t = 4$ for $8$ years earns the **forward rate $f_{4,8}$** (via $\frac{(1+y_{12})^{12}}{(1+y_4)^4}$), NEVER the 8-year spot rate $y_8$!
+3. **Define par yield and spot rate in words, and prove when $yc_n = y_n$** (`Oct 2026 Q4`):
+   - *Look out for:* Always write $yc_n = \frac{1 - v(n)}{\sum_{k=1}^n v(k)}$ first, then show $yc_n = y_n \iff n = 1$ or the spot curve is flat.
+4. **Compare Expectations, Liquidity Preference, and Market Segmentation theories in a real-world scenario** (`May 2024 Q3`, `Ch14Slides`):
+   - *Look out for:* Explain how **each** theory accounts for a **downward-sloping (inverted)** or **humped** curve (e.g., Liquidity Preference alone predicts upward sloping, so an inverted curve requires expected sharp short-rate cuts large enough to outweigh the positive liquidity premium!).
+
 ## Python Lab: Yield Curve Bootstrapping & Nelson–Siegel Term Structure
 
 ```{python}

@@ -9,6 +9,13 @@
 
 Life insurers and pension funds hold assets to back long-term liabilities. Because present values move inversely with interest rates, a mismatch between asset and liability cashflow timings exposes the fund to insolvency when yields shift. **Duration**, **convexity**, and **Redington's theory of immunisation** provide the mathematical toolkit to measure and neutralise this risk [@assa2027a211; @redington1952review].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why is Macaulay Duration ($\text{DMT}$) both a "centre of gravity" AND a price sensitivity?** Think of placing weights equal to the *present value* of each cashflow along a timeline seesaw — the exact balance point is the Macaulay duration $\tau = \frac{\sum t_k c_k v^{t_k}}{\sum c_k v^{t_k}}$. Differentiating $P(i)$ shows that dividing by $(1+i)$ gives **Modified Duration (volatility)** $\nu = -P'(i)/P(i) = v\,\tau$, the approximate percentage price drop for a $1\%$ rise in yields!
+- **Why does Redington's Immunisation need THREE conditions — and why must Asset Convexity EXCEED Liability Convexity?** Think of the surplus function $S(i) = V_A(i) - V_L(i)$ as a curve sitting at height $0$ at the current yield $i_0$. To make sure *small* parallel shifts in $i$ (either up OR down!) turn your surplus **positive** (a local minimum at $i_0$), basic calculus requires: (1) $S(i_0) = 0$ ($V_A = V_L$), (2) $S'(i_0) = 0$ (matched durations: $\tau_A = \tau_L$), and (3) $S''(i_0) > 0$ (higher asset convexity: $C_A > C_L$, meaning your asset cashflows are more spread out than your liability cashflows, bending the curve upward like a smile!).
+- **Why is Full Immunisation stronger than Redington's Immunisation?** Redington only protects against *small* parallel yield shifts (Taylor's theorem is local). **Full immunisation** surrounds a single liability at time $T$ with one shorter asset ($t_1 < T$) and one longer asset ($t_2 > T$) with $V_A = V_L$ and $\tau_A = T$ — guaranteeing $V_A(i) \ge V_L(i)$ for **ANY** size parallel shift in yields!
+:::
+
 ## Duration and Convexity (Syllabus 1.8.1 & 1.8.2)
 
 Consider a cashflow sequence $\{(t_k, c_k)\}_{k=1}^m$ with present value $P(i) = \sum_{k=1}^m c_k (1+i)^{-t_k} = \sum_{k=1}^m c_k e^{-\delta t_k}$ (where $\delta = \ln(1+i)$ and $v = (1+i)^{-1}$).

@@ -9,6 +9,13 @@
 
 Actuarial valuations rely on compact closed-form expressions for the present value (PV) and accumulated value (AV) of regular, deferred, continuous, and varying streams of cashflows [@assa2027a211; @ifoa2002tables].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why does $a_{\overline{n}|} = \frac{1 - v^n}{i}$ work — and why do you NEVER have to memorise all 8 annuity formulas?** Think of a bank loan of R1! You receive R1 today ($t=0$), pay interest of $i$ at the end of every year for $n$ years, and repay the R1 principal at $t = n$ (whose present value today is $v^n$). By equating value at $t = 0$: $1 = i\,a_{\overline{n}|} + v^n \implies a_{\overline{n}|} = \frac{1 - v^n}{i}$! Change the denominator to match **how** the interest is paid: in advance $\to d$ ($\ddot{a}_{\overline{n}|}$); $p$-thly in arrears $\to i^{(p)}$ ($a_{\overline{n}|}^{(p)}$); continuously $\to \delta$ ($\bar{a}_{\overline{n}|}$)! The numerator is *always* $1 - v^n$!
+- **Why does $(Ia)_{\overline{n}|} = \frac{\ddot{a}_{\overline{n}|} - n v^n}{i}$ work?** Imagine stacking $n$ level annuities on top of each other like a staircase — one starting at $t=1$, one at $t=2$, ..., up to $t=n$. Summing them gives a neat telescoping difference between an annuity-due and $n$ final payments!
+- **Why does every deferred annuity boil down to "value one step before the first payment, then discount"?** Standard $a_{\overline{n}|}$ values payments $1, 2, \dots, n$ one period *before* the first payment ($t=0$). If payments start at $t = m + 1$, then $a_{\overline{n}|}$ lands at $t = m$, so multiplying by $v^m$ brings it straight back to $t = 0$!
+:::
+
 ## Valuation of General Cashflow Streams (Syllabus 1.5)
 
 Under a general accumulation function $A(0, t)$ with discount factor $v(t) = A(0, t)^{-1} = \exp\!\left(-\int_0^t \delta(s)\,ds\right)$:

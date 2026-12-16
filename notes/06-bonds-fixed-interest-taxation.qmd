@@ -7,7 +7,14 @@
 [[Lecture Slides (PDF)](slides-pdf/L06_Bonds_Fixed_Interest_Taxation.pdf)]{.assa-pill .assa-pill-slate}
 :::
 
-Fixed-interest securities (government bonds, corporate debentures) and inflation-linked bonds (such as South Africa's I-series SAGBs) are among the most heavily examined applications in ASSA Subject A211—particularly when **income tax**, **capital gains tax (CGT)**, **optional redemption dates**, and **indexation lags** are combined [@assa2027a211; @garrett2013introduction].
+Fixed-interest securities (government bonds, corporate debentures) and inflation-linked bonds (such as South Africa's I-series SAGBs) are among the most heavily examined applications in ASSA Subject A211—particularly when **income tax**, **capital gains tax (CGT)**, **optional redemption dates**, and **indexation lags** are combined [@assa2027a211; @garrett2013introduction; @mccutcheon1986introduction].
+
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why does comparing the interest rate $i^{(p)}$ against the net modified coupon $(1 - t_1)g_0$ instantly tell you whether there is a Capital Gain or Capital Loss?** Think in plain English! Suppose a bond redeems for R105 and pays a net coupon of $5.33\%$ per year *per Rand of redemption value* ($(1-t_1)g_0 = 5.33\%$). Now suppose **you demand a higher yield of $i^{(2)} = 6.88\%$**. Because the bond's coupons alone only pay $5.33\%$, they fall short of your $6.88\%$ target! The **only** way the bond can deliver $6.88\%$ is if you buy it **cheap** ($P < \text{R}105$) so you earn a **capital gain** $(105 - P > 0)$ at redemption. Conversely, if $i^{(p)} < (1 - t_1)g_0$, the coupons are *more* generous than you need, so you pay a **premium** ($P > R$) and absorb a **capital loss** at maturity!
+- **Why MUST you run the $i^{(p)} > (1 - t_1)g_0$ test BEFORE writing a CGT formula?** Capital Gains Tax applies **only** when there is a positive capital gain ($P < R$). If you blindly plug numbers into the CGT formula when $i^{(p)} < (1 - t_1)g_0$ (a capital loss), the term $-t_2(R - P)v^n$ turns **positive**, accidentally inventing a fake tax refund that does not exist!
+- **Why does Makeham's formula exist?** Instead of summing 30 individual coupons or pricing 5 separate redemption tranches one by one, Makeham separates every fixed-interest security into just **two numbers**: total redemption value $C$ and total present value of redemption $K = \sum C_r v^{n_r}$. Once you know $K$, both the non-CGT price and the Garrett CGT price drop out in one line!
+:::
 
 ## Pricing Fixed-Interest Securities & Makeham's Formula (Syllabus 2.2.2)
 
@@ -41,23 +48,162 @@ $$
 
 Makeham's formula is extraordinarily powerful when a loan is repaid in tranches or serial instalments with varying redemption dates: because $P$ is linear in $K = \sum_r C_r v^{n_r}$, you simply compute the total present value of capital $K$ once and substitute!
 
-### Allowing for Income Tax ($t_1$) AND Capital Gains Tax ($t_2$)
+### Allowing for Income Tax ($t_1$) AND Capital Gains Tax ($t_2$) — The Garrett (2013) Capital Gain Framework
 
-Suppose the investor pays income tax at rate $t_1$ on each coupon and **capital gains tax (CGT)** at rate $t_2$ on any **positive** capital gain $(R - P) > 0$ realized at redemption $t = n$ (no CGT relief if $P \ge R$ unless stated otherwise):
+Following **Stephen J. Garrett (*An Introduction to the Mathematics of Finance: A Deterministic Approach*, Ch. 7)** and **McCutcheon & Scott** [@garrett2013introduction; @mccutcheon1986introduction], this is the single most important algebraic test in bond pricing under taxation. Define the **gross modified coupon rate** (coupon per unit of redemption value $C = R$) and the **net modified coupon rate**:
+$$
+g_0 := \frac{D N}{C}, \qquad g_{\text{net}} := (1 - t_1) g_0 = \frac{(1 - t_1) D N}{C}.
+$$
 
-1. **First test whether a capital gain arises** by comparing the net coupon rate $g = \frac{(1 - t_1) D N}{R}$ against $i^{(p)}$:
-   - If $g < i^{(p)}$: the bond trades **below redemption** ($P < R$), so there **is** a capital gain $(R - P) > 0$ and CGT is payable!
-   - If $g \ge i^{(p)}$: the bond trades **at or above redemption** ($P \ge R$), so there is **no capital gain** and CGT $= 0$.
-2. **When CGT applies ($P < R$):**
+::: {#thm-garrett-capital-gain}
+## The Capital Gain Test: When Does Interest Rate $>$ Net Modified Coupon Guarantee a Capital Gain? (Garrett Ch. 7)
+Consider a fixed-interest security redeemed at $C = R$ after $n > 0$ years, paying $p$-thly coupons taxed at rate $t_1 \in [0, 1)$, valued at net effective annual yield $i > 0$ (nominal rate $i^{(p)}$). Then:
+1. **Interest rate $>$ net modified coupon ($i^{(p)} > (1 - t_1)g_0$):** The bond trades at a **discount to redemption** ($P < C$), so there **is a positive capital gain** $(C - P > 0)$, and **CGT at rate $t_2$ is payable**!
+2. **Interest rate $=$ net modified coupon ($i^{(p)} = (1 - t_1)g_0$):** The bond trades **at redemption price** ($P = C$), so there is **no capital gain or loss** and CGT $= 0$.
+3. **Interest rate $<$ net modified coupon ($i^{(p)} < (1 - t_1)g_0$):** The bond trades at a **premium to redemption** ($P > C$), so there is a **capital loss** ($C - P < 0$), and **CGT $= 0$** (unless CGT loss relief is explicitly specified).
+4. **CGT Invariance:** Introducing CGT at any rate $t_2 \in (0, 1)$ **never flips** a capital gain into a capital loss — it only pushes the purchase price $P$ *even further below $C$*!
+:::
+
+::: {.proof}
+**Step 1 (Start from Makeham's formula without CGT).** From @thm-makeham, writing $K = C v^n$:
+$$
+P_{\text{no-CGT}} = K + \frac{(1 - t_1)g_0}{i^{(p)}}(C - K).
+$$
+**Step 2 (Subtract $C$ from both sides to isolate the sign of $P_{\text{no-CGT}} - C$ — zero skipped steps!).**
+$$
+\begin{aligned}
+P_{\text{no-CGT}} - C
+  &= (K - C) + \frac{(1 - t_1)g_0}{i^{(p)}}(C - K) \\
+  &= -(C - K) + \frac{(1 - t_1)g_0}{i^{(p)}}(C - K) \\
+  &= \left(\frac{(1 - t_1)g_0}{i^{(p)}} - 1\right)(C - K).
+\end{aligned}
+$$
+**Step 3 (Check the sign of every factor).** Because $i > 0$ and $n > 0$, we have $0 < v^n < 1$, which strictly forces $C - K = C(1 - v^n) > 0$. Therefore, the sign of $(P_{\text{no-CGT}} - C)$ is determined **100% by the bracket**:
+$$
+P_{\text{no-CGT}} < C
+\iff \frac{(1 - t_1)g_0}{i^{(p)}} - 1 < 0
+\iff \frac{(1 - t_1)g_0}{i^{(p)}} < 1
+\iff \mathbf{i^{(p)} > (1 - t_1)g_0}.
+$$
+**Step 4 (Prove CGT invariance when $i^{(p)} > (1 - t_1)g_0$).** Now include CGT at rate $t_2 \in (0, 1)$ payable at $t = n$ on the gain $(C - P)$:
+$$
+P = K + \frac{(1 - t_1)g_0}{i^{(p)}}(C - K) - t_2(C - P)v^n.
+$$
+Subtract $C$ from both sides and recognise $-(C - P) = +(P - C)$:
+$$
+P - C = \left(\frac{(1 - t_1)g_0}{i^{(p)}} - 1\right)(C - K) + t_2 v^n (P - C).
+$$
+Move the $t_2 v^n(P - C)$ term to the left-hand side and factor out $(P - C)$:
+$$
+\big(1 - t_2 v^n\big)(P - C) = \left(\frac{(1 - t_1)g_0}{i^{(p)}} - 1\right)(C - K)
+\implies
+P - C = \frac{\left(\dfrac{(1 - t_1)g_0}{i^{(p)}} - 1\right)(C - K)}{1 - t_2 v^n}.
+$$
+Because $0 < t_2 < 1$ and $0 < v^n < 1$, we have $0 < 1 - t_2 v^n < 1$ strictly! Dividing by a positive fraction less than $1$ **preserves the negative sign** ($P < C$ still holds!) and makes $|P - C|$ strictly **larger** — confirming that CGT lowers the maximum purchase price $P$ below $P_{\text{no-CGT}}$! $\blacksquare$
+:::
+
+#### Step-by-Step Derivation of the Single-Bond CGT Formula (When $i^{(p)} > (1 - t_1)g_0$)
+
+Once the Capital Gain Test confirms $i^{(p)} > (1 - t_1)g_0$, we know $P < R$ and CGT at rate $t_2$ is due at $t = n$:
+
+1. **Write the full equation of value** (present value of net coupons + redemption $-$ CGT):
    $$
    P = (1 - t_1) D N\,a_{\overline{n}|}^{(p)} + R\,v^n - t_2(R - P)\,v^n.
    $$
-   Solving explicitly for $P$:
+2. **Expand the CGT term** $-t_2(R - P)v^n = -t_2 R v^n + t_2 P v^n$:
    $$
-   P\big(1 - t_2 v^n\big) = (1 - t_1) D N\,a_{\overline{n}|}^{(p)} + (1 - t_2) R\,v^n
-   \quad \Longrightarrow \quad
+   P = (1 - t_1) D N\,a_{\overline{n}|}^{(p)} + R v^n - t_2 R v^n + t_2 P v^n.
+   $$
+3. **Collect all $P$ terms on the left-hand side** and factor $(1 - t_2)R v^n$ on the right:
+   $$
+   P - t_2 v^n P = (1 - t_1) D N\,a_{\overline{n}|}^{(p)} + (1 - t_2) R v^n
+   \implies
+   P\big(1 - t_2 v^n\big) = (1 - t_1) D N\,a_{\overline{n}|}^{(p)} + (1 - t_2) R v^n.
+   $$
+4. **Divide through by $(1 - t_2 v^n)$** to solve explicitly for $P$:
+   $$
    P = \frac{(1 - t_1) D N\,a_{\overline{n}|}^{(p)} + (1 - t_2) R\,v^n}{1 - t_2 v^n}.
    $$
+
+#### Garrett's Makeham's Formula WITH CGT for Serial / Tranche-Redeemed Loans
+
+Suppose a loan of total redemption value $C = \sum_{r=1}^m C_r$ is redeemed in multiple tranches $C_r$ at times $n_1, \dots, n_m$, and **one investor purchases the entire issue for total price $P$** (so the proportional purchase price allocated to tranche $r$ is $\frac{C_r}{C} P$, giving capital gain $C_r - \frac{C_r}{C}P = \frac{C_r}{C}(C - P)$ when $i^{(p)} > (1 - t_1)g_0$).
+
+1. **Compute total redemption PV once:** $K := \sum_{r=1}^m C_r v^{n_r}$.
+2. **Sum the PV of CGT across all tranches:**
+   $$
+   \text{PV(CGT)} = \sum_{r=1}^m t_2\,\frac{C_r}{C}(C - P)\,v^{n_r}
+   = t_2\,\frac{C - P}{C} \underbrace{\sum_{r=1}^m C_r v^{n_r}}_{= K}
+   = t_2\,\frac{K}{C}(C - P).
+   $$
+3. **Substitute into Makeham's equation of value and solve for $P$ (no skipped steps!):**
+   $$
+   \begin{aligned}
+   P &= K + \frac{(1 - t_1)g_0}{i^{(p)}}(C - K) - t_2\frac{K}{C}(C - P) \\
+     &= K + \frac{(1 - t_1)g_0}{i^{(p)}}(C - K) - t_2 K + t_2\frac{K}{C} P \\
+   P\left(1 - t_2\frac{K}{C}\right) &= (1 - t_2)K + \frac{(1 - t_1)g_0}{i^{(p)}}(C - K)
+   \end{aligned}
+   $$
+   $$
+   \boxed{P = \frac{(1 - t_2)K + \dfrac{(1 - t_1)g_0}{i^{(p)}}(C - K)}{1 - t_2\,(K / C)}} \qquad \Big(\text{valid when } i^{(p)} > (1 - t_1)g_0\Big).
+   $$
+
+::: {.callout-note}
+## Two Subtle CGT Variants Highlighted by Garrett (2013, Ch. 7.4)
+1. **Capital Loss Relief (Offsetting Losses):** Normally, if $i^{(p)} < (1 - t_1)g_0$, $P > C$ and **CGT $= 0$**. However, if a question explicitly states that *the investor can immediately offset capital losses against other capital gains*, then the term $-t_2(C - P)v^n$ becomes a **tax credit** ($+t_2(P - C)v^n$) and the CGT formula *does* apply even when $P > C$!
+2. **Indexed Capital Gains Tax:** If tax law indexes the original cost $P$ by inflation $(1 + e)^n$ before charging CGT on the *real* gain $C - P(1 + e)^n$:
+   - First compute the no-CGT price $P_0$ and test whether a **real gain** exists: $C > P_0(1 + e)^n$.
+   - If yes, the equation of value gives $P = \frac{(1 - t_1)DN\,a_{\overline{n}|}^{(p)} + (1 - t_2)C\,v^n}{1 - t_2(1 + e)^n v^n}$.
+   - **Exam Trap on Optional Dates with Indexed CGT:** Unlike unindexed CGT (where $i^{(p)} > (1-t_1)g_0$ guarantees $n_2$ is worst), under *indexed* CGT a later redemption date $n_2$ increases the inflation allowance $P(1+e)^n$ and can shrink the tax bill — so **always evaluate both $n_1$ and $n_2$**!
+:::
+
+::: {.exam-box}
+**Worked Exam Example 6.0 (Garrett Ch. 7 Archetype — Serial Loan with Income Tax & CGT: Both $i^{(2)} > (1-t_1)g_0$ and $i^{(2)} < (1-t_1)g_0$).**
+A loan stock of nominal value **R1,000,000** pays coupons of **6% p.a. payable half-yearly in arrears** and is redeemed at **105%** in **5 equal annual tranches** at the end of years $6, 7, 8, 9, 10$. An investor who buys the entire issue as a single holding pays **25% income tax** ($t_1 = 0.25$) and **30% CGT** ($t_2 = 0.30$, with no relief for capital losses).
+
+1. Calculate the price $P$ to achieve a net effective yield of **$i = 8\%$ p.a.**
+2. Calculate the price $P$ if instead the investor requires only **$i = 4\%$ p.a.**
+
+**Solution (Zero Skipped Steps).**
+
+*Common bond parameters:* Total redemption value $C = 1.05 \times \text{R}1{,}000{,}000 = \text{R}1{,}050{,}000$ (each of the 5 tranches redeems for $C_r = \text{R}210{,}000$). Annual gross coupon $DN = 0.06 \times 1{,}000{,}000 = \text{R}60{,}000$. Therefore:
+$$
+g_0 = \frac{60{,}000}{1{,}050{,}000} = 0.0571429 \; (5.71429\%), \qquad
+(1 - t_1)g_0 = 0.75 \times 0.0571429 = \mathbf{0.0428571 \; (4.28571\%)}.
+$$
+
+**Part 1 ($i = 8\%$ p.a.):**
+- **Step 1 (Capital Gain Test — ALWAYS FIRST!):** Convert $i = 8\%$ to the semi-annual nominal rate matching the coupon frequency ($p = 2$):
+  $$
+  i^{(2)} = 2\big(1.08^{1/2} - 1\big) = \mathbf{0.0784610 \; (7.84610\%)}.
+  $$
+  Compare: **$i^{(2)} = 7.84610\% > (1 - t_1)g_0 = 4.28571\%$** $\implies$ the required interest rate exceeds the net modified coupon, so there **IS a capital gain ($P < C$)** and **30% CGT applies!**
+- **Step 2 (Why use Makeham's formula?):** Because all 5 tranches share the same coupon rate and redemption percentage, computing $K = \sum_{r=6}^{10} 210{,}000\,v^r$ once replaces 5 separate bond valuations! At $i = 8\%$:
+  $$
+  v^5 = 1.08^{-5} = 0.6805832, \qquad a_{\overline{5}|0.08} = \frac{1 - 1.08^{-5}}{0.08} = 3.9927100,
+  $$
+  $$
+  K = 210{,}000 \times v^5 a_{\overline{5}|0.08} = 210{,}000 \times 0.6805832 \times 3.9927100 = \mathbf{\text{R}570{,}647.99}, \qquad \frac{K}{C} = \frac{570{,}647.99}{1{,}050{,}000} = 0.5434743.
+  $$
+- **Step 3 (Apply Garrett's Makeham Formula with CGT):**
+  $$
+  P = \frac{(1 - 0.30)(570{,}647.99) + \dfrac{0.0428571}{0.0784610}(1{,}050{,}000 - 570{,}647.99)}{1 - 0.30 \times 0.5434743}
+    = \frac{399{,}453.59 + 261{,}848.87}{0.8369577}
+    = \mathbf{\text{R}790{,}107.32}.
+  $$
+  *Sanity check:* $P = \text{R}790{,}107.32 < C = \text{R}1{,}050{,}000$, confirming a positive capital gain of R259,892.68!
+
+**Part 2 ($i = 4\%$ p.a.):**
+- **Step 1 (Re-run Capital Gain Test!):** At $i = 4\%$, $i^{(2)} = 2(1.04^{1/2} - 1) = \mathbf{3.96078\%}$.
+  Compare: **$i^{(2)} = 3.96078\% < (1 - t_1)g_0 = 4.28571\%$** $\implies$ **Capital Loss ($P > C$)**, so **NO CGT is payable!**
+- **Step 2 (Use standard Makeham WITHOUT CGT):** At $i = 4\%$, $K = 210{,}000\,v_{0.04}^5 a_{\overline{5}|0.04} = \text{R}768{,}405.42$, and:
+  $$
+  P = K + \frac{(1 - t_1)g_0}{i^{(2)}}(C - K)
+    = 768{,}405.42 + \frac{0.0428571}{0.0396078}(1{,}050{,}000 - 768{,}405.42)
+    = \mathbf{\text{R}1{,}073{,}101.40}.
+  $$
+  *Sanity check:* $P = \text{R}1{,}073{,}101.40 > C = \text{R}1{,}050{,}000$, confirming a capital loss (and zero CGT)!
+:::
 
 ## Running Yield vs. Redemption Yield (Syllabus 2.2.3)
 
@@ -262,6 +408,21 @@ def taxed_bond_price(n, D, R, i, p=2, t1=0.30, t2=0.20):
         return ((1 - t1) * D * a_np + (1 - t2) * R * v_n) / (1 - t2 * v_n)
     else:        # Capital loss or par -> No CGT
         return (1 - t1) * D * a_np + R * v_n
+
+# Verify Example 6.0 (Garrett Ch. 7 Serial Loan with Income Tax & CGT)
+N_ser, D_ser, C_ser, t1_ser, t2_ser = 1_000_000.0, 0.06, 1_050_000.0, 0.25, 0.30
+g_net_ser = (1 - t1_ser) * (D_ser * N_ser) / C_ser
+
+for label, i_val in [("Part 1 (i=8%, Capital Gain -> CGT applies)", 0.08),
+                     ("Part 2 (i=4%, Capital Loss -> NO CGT)", 0.04)]:
+    i2_val = 2 * ((1 + i_val)**0.5 - 1)
+    v_val = 1 / (1 + i_val)
+    K_val = (C_ser / 5.0) * (v_val**5) * ((1 - v_val**5) / i_val)
+    if i2_val > g_net_ser:
+        P_val = ((1 - t2_ser) * K_val + (g_net_ser / i2_val) * (C_ser - K_val)) / (1 - t2_ser * (K_val / C_ser))
+    else:
+        P_val = K_val + (g_net_ser / i2_val) * (C_ser - K_val)
+    print(f"Example 6.0 {label}: i^(2)={i2_val*100:.5f}%, (1-t1)g0={g_net_ser*100:.5f}%, K=R{K_val:,.2f}, P=R{P_val:,.2f}")
 
 # Verify Example 6.1
 P15 = taxed_bond_price(15, D=8.0, R=105.0, i=0.07)

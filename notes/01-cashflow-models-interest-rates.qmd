@@ -9,6 +9,13 @@
 
 Financial mathematics models every contract—whether a bank deposit, a South African government bond, a home loan, or a life assurance policy—as a sequence of dated cashflows valued using an interest-rate model [@assa2027a211; @garrett2013introduction].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why are there so many interest-rate symbols ($i, d, i^{(p)}, d^{(p)}, \delta$)?** They are NOT different rates — they are five different *dialects* describing the **exact same economic growth factor** $(1 + i)$ over 1 year! Discount rate $d = iv$ is simply interest paid *at the start* of the year instead of the end; nominal rate $i^{(p)}$ splits compounding into $p$ slices per year; and force of interest $\delta = \ln(1+i)$ is the continuous compounding limit ($p \to \infty$), which always satisfies $d < d^{(p)} < \delta < i^{(p)} < i$!
+- **Why do we always convert to effective rate $i$ (or force $\delta$) before valuing cashflows?** Nominal rates $i^{(p)}$ are just quoting conventions — you can never raise $(1 + i^{(p)})$ to a power directly! Always divide by $p$ first to get the rate per $1/p$-th year, or convert straight to the effective annual rate $1 + i = (1 + i^{(p)}/p)^p$.
+- **Why does the force of interest $\delta(t)$ matter when interest rates vary over time?** Compounding with a changing rate turns multiplication into an exponential integral: $A(t_1, t_2) = \exp\!\left(\int_{t_1}^{t_2} \delta(s)\,ds\right)$. Whenever $\delta(t)$ is piecewise (e.g. constant up to $t=3$, linear after $t=3$), you simply split the integral at the boundary $t=3$ and multiply the two accumulation factors!
+:::
+
 ## The Generalised Cashflow Model (Syllabus 1.1)
 
 A financial transaction is represented by a set of cashflows $\{(t_k, c_{t_k})\}_{k \ge 1}$ (discrete) or a cashflow rate $\rho(t)$ over $t \ge 0$ (continuous), where by convention **inflows** (receipts) are positive ($c_t > 0$) and **outflows** (payments) are negative ($c_t < 0$) from a stated perspective (investor, lender, or insurer).

@@ -9,6 +9,13 @@
 
 Every pricing, yield-solving, and loan-amortisation problem in actuarial science reduces to a single unifying principle: the **equation of value** [@assa2027a211; @garrett2013introduction].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why do the Prospective and Retrospective Loan Outstanding formulas ALWAYS give the exact same number?** At time $t$, a fair loan must be in perfect balance: the value of what you *still owe* (Prospective = PV of remaining instalments) MUST equal the value of the original loan accumulated to time $t$ minus all instalments you already paid (Retrospective). **Exam shortcut:** Use **Prospective** when the remaining instalments are clean and level (or after an interest-rate/instalment change!), and use **Retrospective** when early instalments are known but the final balloon payment is unknown!
+- **Why does the Capital Repaid in each level instalment grow geometrically by $(1 + i)$?** Every period, your total instalment $X = I_k + C_k$ stays constant, while your loan balance drops by $C_k$. That means next period's interest drops by $i C_k$, freeing up an extra $i C_k$ of the fixed instalment to repay even more principal: $C_{k+1} = C_k + i C_k = (1 + i) C_k$!
+- **Why is the Flat Rate of Interest so much lower than the true APR?** A flat rate quotes total interest as a fraction of the *initial* loan $L_0$ every year — pretending you still owe $100\%$ of the loan right up to the final month, even though your average balance is roughly half of $L_0$! That is why true APR is typically nearly **double** the quoted flat rate!
+:::
+
 ## Equations of Value (Syllabus 2.1)
 
 ### Certain Cashflows & Valuation Date Invariance (Syllabus 2.1.1)

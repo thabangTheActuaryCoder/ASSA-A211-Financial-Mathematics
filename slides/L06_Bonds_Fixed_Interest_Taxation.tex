@@ -46,6 +46,37 @@
 \end{frame}
 
 % -------------------------------------------------------------------------
+\begin{frame}[t]{Garrett's Capital Gain Test \& Makeham with CGT \hfill \sylref{Syl 2.2.2 \& 2.2.4}}
+  \small
+  Define gross modified coupon $g_0 = \frac{DN}{C}$ and net modified coupon $g_{\mathrm{net}} = (1 - t_1)g_0$. Subtracting $C$ from Makeham's formula $P = K + \frac{(1-t_1)g_0}{\ip}(C - K)$ gives:
+  \[
+    P - C = \left(\frac{(1 - t_1)g_0}{\ip} - 1\right)(C - K), \qquad C - K = C(1 - v^n) > 0.
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Capital Gain Criterion (Garrett Ch.\ 7)}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Interest rate $>$ net coupon} ($\ip > (1-t_1)g_0$) $\iff P < C$ $\implies$ \textbf{Capital Gain} (CGT applies; latest $n_2$ worst).
+          \item \textbf{Interest rate $<$ net coupon} ($\ip < (1-t_1)g_0$) $\iff P > C$ $\implies$ \textbf{Capital Loss} (CGT $= 0$; earliest $n_1$ worst).
+          \item Introducing CGT ($0 < t_2 < 1$) \textbf{never flips} the sign of $(P - C)$!
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Makeham's Formula WITH CGT (Serial Loans)}
+        \footnotesize
+        For total redemption $C = \sum C_r$ and $K = \sum C_r v^{n_r}$ (bought as one holding, when $\ip > (1-t_1)g_0$):
+        \[
+          P = \frac{(1 - t_2)K + \dfrac{(1 - t_1)g_0}{\ip}(C - K)}{1 - t_2 (K / C)}.
+        \]
+        \textit{Caveat (Indexed CGT):} under inflation-indexed CGT, check \textbf{both} $n_1$ and $n_2$!
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
 \begin{frame}[t]{Optional redemption bounds \& index-linked bonds \hfill \sylref{Syl 2.2.4 \& 2.2.2}}
   \begin{columns}[T]
     \begin{column}{0.50\textwidth}

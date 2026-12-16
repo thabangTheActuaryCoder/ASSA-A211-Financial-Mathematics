@@ -9,6 +9,13 @@
 
 Unlike fixed-interest bonds, **ordinary shares (equities)** and **freehold property** have no fixed maturity date and deliver cashflows (dividends or rental income) that are expected to grow over time—providing a long-term hedge against inflation [@assa2027a211; @garrett2013introduction].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why does the Gordon Growth Model $P_0 = \frac{D_1}{i - g}$ work — and why MUST $g < i$?** Every future dividend grows by $(1 + g)$ while discounting shrinks it by $(1 + i)^{-1}$. That is just a geometric series with common ratio $r = \frac{1+g}{1+i}$! Whenever $g < i$, the ratio $r < 1$ converges cleanly to $\frac{D_1}{i - g}$ (whereas if $g \ge i$, dividends outgrow discounting forever and the sum diverges to $\infty$!).
+- **Why do we use Fisher's Equation $(1 + i_{\text{nom}}) = (1 + r_{\text{real}})(1 + e)$ instead of just subtracting $i - e$?** Suppose you earn $10\%$ nominal interest while inflation is $10\%$: $1.10 / 1.10 = 1.00$ ($0\%$ real return). More generally, both your principal AND your interest lose purchasing power to inflation, giving the exact multiplicative product $(1 + r)(1 + e) = 1 + r + e + re$. The cross-term $re$ is why $r \approx i - e$ is only an approximation — NEVER use it in exact A211 calculations!
+- **Why can you value a growing perpetuity of rents reviewed every $k$ years in ONE step?** Bundle each $k$-year block of level rent into a single equivalent value at the start of the $k$-year review cycle, then discount those growing $k$-year blocks at the effective $k$-year discount factor $v^k(1 + g)^k$!
+:::
+
 ## Valuation of Ordinary Shares (Syllabus 2.2.5)
 
 ### The Dividend Discount Model (DDM) & Gordon Growth Model

@@ -9,6 +9,13 @@
 
 In practice, interest rates are not flat across maturities: a 1-year South African Treasury bill and a 20-year SAGB rarely offer the same yield. The **term structure of interest rates** captures how zero-coupon yields vary with term to maturity [@assa2027a211; @garrett2013introduction].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why do Spot Rates ($y_n$), Forward Rates ($f_{t,r}$), and Par Yields all carry the exact same information?** By **No Arbitrage**, investing for 2 years at the 2-year spot rate $(1 + y_2)^2$ MUST produce the exact same terminal Rand amount as investing for 1 year at $y_1$ and rolling over at the locked-in 1-year forward rate $f_{1,1}$: $(1 + y_2)^2 = (1 + y_1)(1 + f_{1,1})$! If either side were higher, you could borrow on the cheap side and invest on the rich side for free riskless profit.
+- **Why is bootstrapping coupon bonds like peeling an onion from year 1 outward?** A 1-year bond has only one cashflow, so it gives you $y_1$ directly. A 2-year coupon bond has two cashflows — you already know how to discount the year-1 coupon using $y_1$, leaving ONLY $y_2$ as the single unknown! Repeating year by year extracts the entire zero-coupon curve without solving any simultaneous equations.
+- **Why is a Par Yield always pulled slightly toward shorter spot rates compared to the maturity spot rate $y_n$?** A par bond pays coupons along the way at $t = 1, 2, \dots, n-1$, so its yield is a weighted average of $y_1, y_2, \dots, y_n$. On an upward-sloping curve ($y_1 < \dots < y_n$), those earlier lower spot rates pull the par yield strictly *below* $y_n$!
+:::
+
 ## Economic Theories of the Term Structure (Syllabus 1.7.1)
 
 Three classical theories explain the shape of the yield curve (normal/upward-sloping, inverted/downward-sloping, flat, or humped):

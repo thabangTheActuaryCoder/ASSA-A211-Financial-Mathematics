@@ -9,6 +9,13 @@
 
 Actuaries and corporate finance teams evaluate capital investments—such as launching a new insurance product, constructing infrastructure, or acquiring a portfolio—using discounted cashflow (DCF) criteria: **Net Present Value (NPV)**, **Accumulated Profit**, **Internal Rate of Return (IRR)**, **Payback Period (PP)**, and **Discounted Payback Period (DPP)** [@assa2027a211; @garrett2013introduction].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why does NPV beat IRR when choosing between two mutually exclusive projects?** **IRR** measures *percentage* return per Rand invested, completely ignoring project **scale** and **timing** — a R100 project earning $50\%$ IRR creates only R50 of wealth, whereas a R10 million project earning $20\%$ IRR creates R2 million! **NPV** measures actual Rand wealth created today above your cost of capital, so maximising NPV always maximises shareholder value.
+- **Why can a project have MULTIPLE IRRs (or NO IRR at all)?** Solving $\text{NPV}(i) = 0$ is finding the roots of a polynomial in $v = (1+i)^{-1}$. Whenever cashflows switch sign more than once (e.g., negative construction cost $\to$ positive revenues $\to$ negative mine-rehabilitation cost at the end!), Descartes' Rule of Signs allows multiple positive roots!
+- **Why does the Two-Rate Model ($i_1 > i_2$) use the borrowing rate $i_1$ ONLY while the fund balance is negative?** Think of a project bank account! While your balance is overdrawn ($B(t) < 0$), the bank charges you the expensive overdraft rate $i_1$. The exact moment cumulative inflows pay off the overdraft ($B(t^*) = 0$, the **Discounted Payback Period**!), your account flips positive and every Rand after $t^*$ earns only the lower deposit rate $i_2$!
+:::
+
 ## Net Present Value & Accumulated Profit (Syllabus 2.3.1)
 
 For a project with discrete net cashflows $\{(t_k, c_k)\}_{k=0}^m$ (and/or continuous cashflow rate $\rho(t)$ over $[0, T]$) valued at a single constant effective interest rate $i$:

@@ -146,6 +146,119 @@ Bootstrap the 1-, 2-, and 3-year discrete spot rates $y_1, y_2, y_3$, compute th
 Note that because the spot curve is upward-sloping, $yc_3 < y_3 < f_{2,1}$!
 :::
 
+::: {.exam-box}
+**Worked Exam+ Example 3.2 (Continuous Forward Rate, 6-Year Par Yield, Bond Pricing & Discount-Bond GRY Comparison — Derived from `ASSA Apr 2026 Q4`).**
+
+**Question.** The current annual effective spot-rate curve is:
+$$
+\{y_1, y_2, y_3, y_4, y_5, y_6\} = \{5.2\%, \; 5.6\%, \; 6.0\%, \; 6.3\%, \; 6.6\%, \; 6.8\%\}.
+$$
+
+1. Calculate the **4-year continuous-time forward rate** $F_{2, 4}$ applicable at time $t = 2$. *(4 marks)*
+2. Calculate the **6-year par yield** $yc_6$. *(4 marks)*
+3. Calculate the fair price per R100 nominal of a 6-year fixed-interest bond paying annual coupons of **7% in arrears** and redeemable at **104%**. *(3 marks)*
+4. A separate 6-year bond redeemable **at par** pays annual coupons of **6.8%** in arrears and trades at **R96 per R100 nominal**. Without further calculation, explain whether its Gross Redemption Yield (GRY) is higher or lower than the 6-year par yield $yc_6$ from Part 2. *(3 marks)*
+
+---
+
+**Solution (Zero Skipped Steps):**
+
+1. **4-year continuous-time forward rate $F_{2, 4}$ (over $[2, 6]$):**
+   By no-arbitrage chaining, investing R1 for $6$ years at spot rate $y_6$ must equal investing for $2$ years at $y_2$ and rolling over continuously at rate $F_{2, 4}$ for $4$ years:
+   $$
+   (1 + y_2)^2\,e^{4 F_{2, 4}} = (1 + y_6)^6
+   \implies e^{4 F_{2, 4}} = \frac{(1.068)^6}{(1.056)^2} = \frac{1.4839767}{1.1151360} = 1.3307585.
+   $$
+   Take natural logarithms and divide by $4$:
+   $$
+   F_{2, 4} = \frac{\ln(1.3307585)}{4} = \frac{0.2857491}{4} = \mathbf{7.1438\%}\text{ p.a.}
+   $$
+   *(Why check the sign/size? Since the spot curve is upward-sloping, forward rates over later years must sit ABOVE $y_6 = 6.8\%$ — and $7.1438\% > 6.8\%$ passes!)*
+
+2. **6-year par yield $yc_6$:**
+   First compute every zero-coupon discount factor $v(k) = (1 + y_k)^{-k}$:
+   - $v(1) = 1.052^{-1} = 0.950570$,
+   - $v(2) = 1.056^{-2} = 0.896752$,
+   - $v(3) = 1.060^{-3} = 0.839619$,
+   - $v(4) = 1.063^{-4} = 0.783135$,
+   - $v(5) = 1.066^{-5} = 0.726519$,
+   - $v(6) = 1.068^{-6} = 0.673864$.
+   Sum all six discount factors: $\sum_{k=1}^6 v(k) = 4.870459$. Now substitute into the exact par-yield identity:
+   $$
+   yc_6 = \frac{1 - v(6)}{\sum_{k=1}^6 v(k)} = \frac{1 - 0.673864}{4.870459} = \frac{0.326136}{4.870459} = \mathbf{6.6962\%}\text{ p.a.}
+   $$
+   *(Sanity check: on an upward-sloping curve, $yc_6 = 6.6962\% < y_6 = 6.80\%$ because the earlier coupons are discounted at lower spot rates!)*
+
+3. **Fair price of 6-year 7% bond redeeming at 104%:**
+   Discount every cashflow at its matching spot rate (using $\sum_{k=1}^6 v(k)$ already computed!):
+   $$
+   P = 7\sum_{k=1}^6 v(k) + 104\,v(6) = 7(4.870459) + 104(0.673864) = 34.0932 + 70.0819 = \mathbf{\text{R}104.18}.
+   $$
+
+4. **Comparing GRY of the R96 discount bond against $yc_6$ (Zero Calculation!):**
+   - Because the bond trades **below par** ($P = \text{R}96 < \text{R}100$), the investor earns a **capital gain** on top of the $6.8\%$ coupon — therefore $\text{GRY} > \text{coupon rate} = 6.80\%$.
+   - From Part 2, the 6-year par yield is $yc_6 = 6.6962\% < 6.80\%$.
+   - Combining both inequalities: $\text{GRY} > 6.80\% > 6.6962\% = yc_6$ $\implies$ the bond's **GRY is strictly HIGHER** than the 6-year par yield!
+:::
+
+::: {.exam-box}
+**Worked Exam+ Example 3.3 (Reverse-Bootstrapping a Full 5-Year Curve From Mixed Bonds & Forward Rates — Derived from `ASSA May 2025 Q2`).**
+
+**Question.** You are given the following market data:
+- A **5-year zero-coupon bond** trades at **R72 per R100 nominal**.
+- A **3-year annual coupon bond** paying **5% coupons** in arrears and redeemable at **105%** trades at **R101.23 per R100 nominal**.
+- The 3-year effective forward rate starting at $t = 2$ is $f_{2, 3} = 6.8\%$.
+- The 3-year effective spot rate is $y_3 = 6.1\%$.
+- The 1-year effective forward rate starting at $t = 3$ is $f_{3, 1} = 6.9\%$.
+
+1. Determine the exact logical order and calculate all missing spot rates: $y_5, y_2, y_1,$ and $y_4$. *(7 marks)*
+2. Calculate all five 1-year effective forward rates: $f_{0,1}, f_{1,1}, f_{2,1}, f_{3,1},$ and $f_{4,1}$. *(5 marks)*
+
+---
+
+**Solution (Zero Skipped Steps — Why Order Matters!):**
+
+You **cannot** solve $y_1$ first because the 3-year bond equation contains *both* $y_1$ and $y_2$! Always unlock the single-unknown equations in strict dependency order: **$y_5 \to y_2 \to y_1 \to y_4$**!
+
+1. **Spot rates in dependency order:**
+   - **Step A (Unlock $y_5$ from the 5-year ZCB):**
+     $$
+     72 = 100(1 + y_5)^{-5}
+     \implies (1 + y_5)^5 = \frac{100}{72} = 1.3888889
+     \implies y_5 = (1.3888889)^{1/5} - 1 = \mathbf{6.7907\%}.
+     $$
+   - **Step B (Unlock $y_2$ from $y_5$ and $f_{2, 3} = 6.8\%$):**
+     Use $(1 + y_2)^2(1 + f_{2, 3})^3 = (1 + y_5)^5$:
+     $$
+     (1 + y_2)^2 = \frac{(1 + y_5)^5}{(1.068)^3} = \frac{1.3888889}{1.2181984} = 1.1401171
+     \implies y_2 = \sqrt{1.1401171} - 1 = \mathbf{6.7768\%}.
+     $$
+   - **Step C (Unlock $y_1$ from the 3-year 5% bond redeeming at 105% — watch the 110 final cashflow!):**
+     $$
+     101.23 = \frac{5}{1 + y_1} + \frac{5}{(1 + y_2)^2} + \frac{105 + 5}{(1 + y_3)^3}
+     = \frac{5}{1 + y_1} + \frac{5}{1.1401171} + \frac{110}{(1.061)^3}.
+     $$
+     Compute the two known terms: $\frac{5}{1.1401171} = 4.385514$ and $\frac{110}{1.19438998} = 92.097223$. Subtract both from $101.23$:
+     $$
+     \frac{5}{1 + y_1} = 101.23 - 4.385514 - 92.097223 = 4.747263
+     \implies 1 + y_1 = \frac{5}{4.747263} = 1.053238
+     \implies y_1 = \mathbf{5.3229\%}.
+     $$
+   - **Step D (Unlock $y_4$ from $y_3 = 6.1\%$ and $f_{3, 1} = 6.9\%$):**
+     $$
+     (1 + y_4)^4 = (1 + y_3)^3(1 + f_{3, 1}) = (1.061)^3(1.069) = 1.2768029
+     \implies y_4 = (1.2768029)^{1/4} - 1 = \mathbf{6.2994\%}.
+     $$
+
+2. **All five 1-year effective forward rates using $1 + f_{k, 1} = \dfrac{(1 + y_{k+1})^{k+1}}{(1 + y_k)^k}$:**
+   - $f_{0, 1} = y_1 = \mathbf{5.3229\%}$;
+   - $f_{1, 1} = \dfrac{(1 + y_2)^2}{1 + y_1} - 1 = \dfrac{1.1401171}{1.053229} - 1 = \mathbf{8.2508\%}$;
+   - $f_{2, 1} = \dfrac{(1 + y_3)^3}{(1 + y_2)^2} - 1 = \dfrac{1.1943900}{1.1401171} - 1 = \mathbf{4.7593\%}$;
+   - $f_{3, 1} = \mathbf{6.9000\%}$ (given directly!);
+   - $f_{4, 1} = \dfrac{(1 + y_5)^5}{(1 + y_4)^4} - 1 = \dfrac{1.3888889}{1.2768029} - 1 = \mathbf{8.7786\%}$.
+   *(Golden sanity check: $(1+f_{2,1})(1+f_{3,1})(1+f_{4,1}) = 1.047593 \times 1.069 \times 1.087786 = 1.218198 = (1.068)^3 = (1 + f_{2,3})^3$ — 100% consistent!)*
+:::
+
 ## Number Line: Spot Rates vs. Forward Rates (No-Arbitrage Chaining)
 
 Most term-structure mistakes in ASSA exams (`May 2023 Q6`, `May 2024 Q3`, `Apr 2026 Q4`) vanish the moment you draw the **two-path no-arbitrage number line** (@fig-timeline-ch3):
@@ -238,6 +351,20 @@ print("Example 3.1 Bootstrapped Term Structure:")
 for n in (1, 2, 3):
     print(f"  t={n}: v({n})={v[n]:.6f} | Spot y_{n}={y_spot[n]*100:.4f}% | "
           f"1y Fwd f_{{{n-1},1}}={f_1yr[n-1]*100:.4f}% | Par yc_{n}={par_y[n]*100:.4f}%")
+
+# --- Verify Example 3.2 & 3.3 ---
+ys32 = [0.052, 0.056, 0.060, 0.063, 0.066, 0.068]
+vs32 = [(1 + y)**(-(k + 1)) for k, y in enumerate(ys32)]
+F24_32 = np.log((1 + ys32[5])**6 / (1 + ys32[1])**2) / 4.0
+c6_32 = (1 - vs32[5]) / sum(vs32)
+P32 = 7 * sum(vs32) + 104 * vs32[5]
+print(f"\nExample 3.2 Verification: F_(2,4)={F24_32*100:.4f}%, yc_6={c6_32*100:.4f}%, P=R{P32:.2f}")
+
+y5_33 = (100/72)**0.2 - 1
+y2_33 = ((1 + y5_33)**5 / (1.068**3))**0.5 - 1
+y1_33 = 5 / (101.23 - 5/(1+y2_33)**2 - 110/(1.061**3)) - 1
+y4_33 = ((1.061**3) * 1.069)**0.25 - 1
+print(f"Example 3.3 Verification: y1={y1_33*100:.4f}%, y2={y2_33*100:.4f}%, y4={y4_33*100:.4f}%, y5={y5_33*100:.4f}%")
 
 # --- Smooth Continuous Term Structure (Nelson-Siegel) ---
 # Instantaneous forward curve: F(t) = b0 + b1*exp(-t/tau) + b2*(t/tau)*exp(-t/tau)

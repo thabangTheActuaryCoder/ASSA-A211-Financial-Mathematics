@@ -174,6 +174,139 @@ A home buyer borrows $L_0 = \text{R}1\,200\,000$ over **20 years**, repaid by le
    $$M' = \frac{1\,083\,822.17}{a_{\overline{180}|\,1\%}} = \frac{1\,083\,822.17}{83.321664} = \text{R}13\,007.69.$$
 :::
 
+::: {.exam-box}
+**Worked Exam+ Example 5.2 (Roll-Up Grace Period + Stepped Repayments + Interest-Rate Switch + Retrospective Split — Derived from `ASSA Apr 2026 Q6`).**
+
+**Question.** A bank grants a business loan of **R4,500,000** under the following three-phase agreement:
+- **Grace period (Years 1–2):** No repayments are made; interest accrues at **$i^{(4)} = 6\%$ p.a.** compounded quarterly and is capitalised (added to the loan).
+- **Phase 1 (Years 3–6 — 16 quarterly instalments):** Repaid by level quarterly instalments in arrears of **R$X$** at **$i^{(4)} = 9\%$ p.a.** compounded quarterly.
+- **Phase 2 (Years 7–12 — 24 quarterly instalments):** Instalments step up to **R$(X + 8\,000)$** per quarter in arrears, and the interest rate drops to **$i^{(4)} = 8\%$ p.a.** compounded quarterly.
+
+1. Calculate $X$. *(10 marks)*
+2. Calculate the **interest** and **capital** portions of the **20th loan repayment** (which occurs during Phase 2!), showing both the **retrospective** and **prospective** balance calculations. *(6 marks)*
+
+---
+
+**Solution (Zero Skipped Steps):**
+
+**Part 1 (Solving $X$ — Why Evaluate the Equation of Value at $t = 2$!):**
+Because quarterly compounding matches quarterly payments directly, work in **quarters** using the exact quarterly effective rates: $j_0 = \frac{6\%}{4} = 1.5\%$, $j_1 = \frac{9\%}{4} = 2.25\%$, and $j_2 = \frac{8\%}{4} = 2.0\%$.
+
+- **Step 1 (Roll the loan balance forward across the 2-year = 8-quarter grace period to $t = 2$):**
+  $$
+  L_{t=2} = 4\,500\,000\,(1.015)^8 = 4\,500\,000 \times 1.12649259 = \mathbf{\text{R}5\,069\,216.64}.
+  $$
+- **Step 2 (Write the PV of both repayment phases at $t = 2$):**
+  - Phase 1 (16 quarters at $j_1 = 2.25\%$): $a_{\overline{16}|\,2.25\%} = \frac{1 - 1.0225^{-16}}{0.0225} = 13.312631$, and discount factor across Phase 1 is $v_{2.25\%}^{16} = 1.0225^{-16} = 0.7004658$.
+  - Phase 2 (24 quarters at $j_2 = 2.0\%$, discounted back from $t = 6$ to $t = 2$ at Phase 1's rate $j_1 = 2.25\%$ — *never discount Phase 2 back across Phase 1 using $j_2$!*):
+    $$
+    a_{\overline{24}|\,2\%} = \frac{1 - 1.02^{-24}}{0.02} = 18.913926.
+    $$
+- **Step 3 (Equate $L_{t=2}$ to total PV of repayments and solve linearly for $X$):**
+  $$
+  \begin{aligned}
+  5\,069\,216.64 &= X\,a_{\overline{16}|\,2.25\%} + v_{2.25\%}^{16}\,(X + 8\,000)\,a_{\overline{24}|\,2\%} \\
+                 &= X\Big(13.312631 + 0.7004658 \times 18.913926\Big) + 0.7004658 \times 8\,000 \times 18.913926 \\
+                 &= 26.561188\,X + 105\,988.45.
+  \end{aligned}
+  $$
+  Subtract $105\,988.45$ and divide by $26.561188$:
+  $$
+  X = \frac{5\,069\,216.64 - 105\,988.45}{26.561188} = \mathbf{\text{R}186\,860.16}
+  \quad \Longrightarrow \quad
+  X + 8\,000 = \mathbf{\text{R}194\,860.16}.
+  $$
+
+**Part 2 (Interest & Capital Portions of the 20th Repayment):**
+The 20th repayment is the **4th payment in Phase 2** (after 16 Phase-1 payments + 3 Phase-2 payments). Its interest equals $j_2 \times B_{19}$, where $B_{19}$ is the loan balance immediately *after* the 19th payment!
+
+- **Retrospective calculation of $B_{19}$ (two clean steps across the rate switch!):**
+  1. Balance at the end of Phase 1 (after 16 payments at $j_1 = 2.25\%$):
+     $$
+     B_{16} = L_{t=2}\,(1.0225)^{16} - X\,s_{\overline{16}|\,2.25\%}
+            = 5\,069\,216.64(1.42762146) - 186\,860.16(19.005398)
+            = \text{R}3\,685\,570.64.
+     $$
+  2. Roll $B_{16}$ forward 3 quarters at Phase 2's rate $j_2 = 2.0\%$, minus the 3 Phase-2 instalments of R$194\,860.16$:
+     $$
+     B_{19}^{\text{retro}} = 3\,685\,570.64(1.02)^3 - 194\,860.16\,s_{\overline{3}|\,2\%}
+                           = 3\,911\,155.34 - 596\,348.34 = \mathbf{\text{R}3\,314\,807.00}.
+     $$
+- **Instant Prospective Sanity Check:** After payment 19, there are $40 - 19 = 21$ remaining level Phase-2 payments of R$194\,860.16$ at $j_2 = 2.0\%$:
+  $$
+  B_{19}^{\text{prosp}} = 194\,860.16\,a_{\overline{21}|\,2\%} = 194\,860.16(17.011209) = \mathbf{\text{R}3\,314\,807.00}\quad (\text{exact match!}).
+  $$
+- **Split the 20th repayment (R$194\,860.16$):**
+  $$
+  \begin{aligned}
+  I_{20} &= 0.02 \times 3\,314\,807.00 = \mathbf{\text{R}66\,296.14}, \\
+  C_{20} &= 194\,860.16 - 66\,296.14 = \mathbf{\text{R}128\,564.02}.
+  \end{aligned}
+  $$
+:::
+
+::: {.exam-box}
+**Worked Exam+ Example 5.3 (Decreasing Monthly Instalments + Final Balloon Settlement + Flat Rate vs. APR — Derived from `ASSA Oct 2026 Q6` & `May 2025 Q5`).**
+
+**Question.** A borrower takes out a **R600,000** loan over **5 years (60 months)** at $i^{(12)} = 12\%$ p.a. compounded monthly. Monthly instalments are paid in arrears: the **first instalment is R14,000**, and each subsequent monthly instalment **decreases by R80** ($P_1 = 14\,000, P_2 = 13\,920, \dots, P_{60} = 9\,280$). At month 60, the borrower settles the remaining balance with a **single balloon lump sum $B$** in addition to the 60th instalment.
+
+1. Calculate the balloon settlement $B$. *(8 marks)*
+2. Calculate the **interest** and **capital** portions of the **25th instalment**. *(6 marks)*
+3. Calculate the **flat rate of interest** on this loan and compare it against the true annual effective rate (APR). *(3 marks)*
+
+---
+
+**Solution (Zero Skipped Steps):**
+
+Monthly effective rate: $j = \frac{12\%}{12} = 1\%$ exact ($v = 1.01^{-1}$). Notice that the $k$-th monthly instalment is:
+$$
+P_k = 14\,000 - 80(k - 1) = \mathbf{14\,080 - 80k} \qquad (k = 1, 2, \dots, 60).
+$$
+*(Always verify $k = 1$: $14\,080 - 80(1) = 14\,000$ ✓; $k = 2$: $14\,080 - 160 = 13\,920$ ✓!)*
+
+1. **Solving the Balloon Payment $B$:**
+   Decompose the decreasing instalments into a level annuity minus an increasing annuity at $j = 1\%$:
+   $$
+   \begin{aligned}
+   a_{\overline{60}|\,1\%} &= \frac{1 - 1.01^{-60}}{0.01} = 44.955038, \qquad \ddot{a}_{\overline{60}|\,1\%} = 1.01 \times 44.955038 = 45.404589, \\
+   (Ia)_{\overline{60}|\,1\%} &= \frac{\ddot{a}_{\overline{60}|\,1\%} - 60(1.01)^{-60}}{0.01} = \frac{45.404589 - 60(0.5504496)}{0.01} = 1\,237.761183.
+   \end{aligned}
+   $$
+   Present value of all 60 monthly instalments at $t = 0$:
+   $$
+   \text{PV}_{\text{inst}} = 14\,080\,a_{\overline{60}|} - 80\,(Ia)_{\overline{60}|}
+   = 14\,080(44.955038) - 80(1\,237.761183)
+   = 632\,966.94 - 99\,020.89 = \text{R}533\,946.05.
+   $$
+   Equate loan principal to $\text{PV}_{\text{inst}} + B\,v^{60}$ and accumulate the shortfall $(600\,000 - 533\,946.05)$ by $(1.01)^{60}$:
+   $$
+   B = (600\,000 - 533\,946.05)\,(1.01)^{60} = 66\,053.95 \times 1.8166967 = \mathbf{\text{R}120\,000.00}!
+   $$
+
+2. **Interest & Capital Portions of the 25th Instalment ($P_{25} = 14\,080 - 80(25) = \text{R}12\,080.00$):**
+   Compute balance $B_{24}$ right after the 24th payment **retrospectively** (using $a_{\overline{24}|\,1\%} = 21.243387$, $(Ia)_{\overline{24}|\,1\%} = 250.320496$):
+   $$
+   \text{PV}_{\text{first } 24} = 14\,080(21.243387) - 80(250.320496) = 299\,106.89 - 20\,025.64 = \text{R}279\,081.25,
+   $$
+   $$
+   B_{24} = (600\,000 - 279\,081.25)\,(1.01)^{24} = 320\,918.75 \times 1.2697346 = \mathbf{\text{R}408\,000.00}.
+   $$
+   Therefore:
+   $$
+   I_{25} = 0.01 \times 408\,000.00 = \mathbf{\text{R}4\,080.00}, \qquad
+   C_{25} = 12\,080.00 - 4\,080.00 = \mathbf{\text{R}8\,000.00}.
+   $$
+   *(Mind-blowing structural insight: $C_k = \text{R}8\,000$ is **constant every single month**! Why? Because repaying R8,000 principal each month shrinks next month's interest by exactly $1\% \times 8\,000 = \text{R}80$ — which is why each total instalment drops by R80/month, leaving $600\,000 - 60(8\,000) = \text{R}120\,000$ as the exact balloon!)*
+
+3. **Flat Rate of Interest vs. True APR:**
+   Total instalments paid (arithmetic sum): $\frac{60}{2}(14\,000 + 9\,280) = \text{R}698\,400$, plus balloon R120,000 $=$ **R818,400** total repaid:
+   $$
+   i_{\text{flat}} = \frac{\text{Total Repaid} - L_0}{L_0 \times \text{years}}
+   = \frac{818\,400 - 600\,000}{600\,000 \times 5} = \frac{218\,400}{3\,000\,000} = \mathbf{7.2800\%}\text{ p.a.},
+   $$
+   compared to the true effective annual rate $\text{APR} = (1.01)^{12} - 1 = \mathbf{12.6825\%}\text{ p.a.}$ — nearly **double** the quoted flat rate!
+:::
+
 ## Cashflow Number Line: Retrospective vs. Prospective & Mid-Term Rate Reset
 
 Drawing the loan number line (@fig-timeline-ch5) makes it unmistakable **which rate** applies to **which segment** (`May 2024 Q5/Q6`, `Apr 2026 Q6`, and UCT `CHAP9`):
@@ -298,6 +431,19 @@ M_new = L60_prosp / ((1 - (1 + j_new)**(-180)) / j_new)
 
 print(f"Example 5.1 Verification:")
 print(f"  Monthly instalment M  = R{M:,.2f}")
+
+# --- Verify Example 5.2 & 5.3 ---
+L2_52 = 4_500_000 * (1.015**8)
+a16_52 = (1 - 1.0225**(-16)) / 0.0225; v16_52 = 1.0225**(-16); a24_52 = (1 - 1.02**(-24)) / 0.02
+X_52 = (L2_52 - v16_52 * 8000 * a24_52) / (a16_52 + v16_52 * a24_52)
+B19_52 = (X_52 + 8000) * (1 - 1.02**(-21)) / 0.02
+print(f"Example 5.2 Verification: X=R{X_52:,.2f}, B19=R{B19_52:,.2f}, I20=R{0.02*B19_52:,.2f}, C20=R{X_52+8000-0.02*B19_52:,.2f}")
+
+a60_53 = (1 - 1.01**(-60))/0.01; Ia60_53 = (1.01*a60_53 - 60*1.01**(-60))/0.01
+B_53 = (600_000 - (14080*a60_53 - 80*Ia60_53)) * (1.01**60)
+a24_53 = (1 - 1.01**(-24))/0.01; Ia24_53 = (1.01*a24_53 - 24*1.01**(-24))/0.01
+B24_53 = (600_000 - (14080*a24_53 - 80*Ia24_53)) * (1.01**24)
+print(f"Example 5.3 Verification: Balloon=R{B_53:,.2f}, B24=R{B24_53:,.2f}, I25=R{0.01*B24_53:,.2f}, C25=R{12080-0.01*B24_53:,.2f}")
 print(f"  L_60 (prospective)    = R{L60_prosp:,.2f}")
 print(f"  L_60 (retrospective)  = R{L60_retro:,.2f}")
 print(f"  61st payment split    = Interest R{interest[60]:,.2f} | Capital R{capital[60]:,.2f}")

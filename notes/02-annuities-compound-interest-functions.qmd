@@ -194,6 +194,133 @@ At an effective rate of $i = 7\%$ p.a., find the present value at $t = 0$ of:
    $$\text{PV}_3 = 200 \times (\bar{I}\bar{a})_{\overline{8}|} = 200 \times \frac{\bar{a}_{\overline{8}|} - 8v^8}{\delta} = \text{R}4\,498.65.$$
 :::
 
+::: {.exam-box}
+**Worked Exam+ Example 2.2 (The Two Hardest First-Principles Annuity Proofs — Derived from `ASSA Apr 2026 Q3` & `Oct 2026 Q3(ii)`).**
+
+**Question.** Let $i > 0$ be the annual effective interest rate, $v = (1+i)^{-1}$, $d = 1 - v$, $\delta = \ln(1+i)$, and $p$ be a positive integer.
+
+1. Starting from an integral expression, derive from first principles:
+   $$
+   (I\bar{a})_{\overline{n}|} = \frac{\ddot{a}_{\overline{n}|} - n\,v^n}{\delta}. \qquad (6\text{ marks})
+   $$
+2. Show algebraically, clearly displaying every step, that:
+   $$
+   \ddot{a}_{\overline{n}|} = p^2 \times a_{\overline{n}|}^{(p)} \times \ddot{a}_{\overline{1/p}|} \times \ddot{s}_{\overline{1/p}|}^{(p)}. \qquad (4\text{ marks})
+   $$
+
+---
+
+**Solution (Zero Skipped Steps):**
+
+**Part 1 (First-principles integral proof of $(I\bar{a})_{\overline{n}|}$ — `Apr 2026 Q3`):**
+
+- **Step 1 (Define the cashflow rate carefully!):**
+  In $(I\bar{a})_{\overline{n}|}$, payments are made **continuously**, stepping up **once a year**: rate $1$ p.a. during year 1 ($t \in [0, 1]$), rate $2$ p.a. during year 2 ($t \in [1, 2]$), $\dots$, rate $k$ p.a. during year $k$ ($t \in [k-1, k]$), up to rate $n$ p.a. during year $n$ ($t \in [n-1, n]$).
+- **Step 2 (Write the exact sum of integrals):**
+  $$
+  (I\bar{a})_{\overline{n}|} = \sum_{k=1}^{n} \int_{k-1}^{k} k\,e^{-\delta t}\,dt.
+  $$
+- **Step 3 (Evaluate the $k$-th integral explicitly):**
+  $$
+  \int_{k-1}^{k} e^{-\delta t}\,dt
+  = \left[-\frac{e^{-\delta t}}{\delta}\right]_{k-1}^{k}
+  = \frac{e^{-\delta(k-1)} - e^{-\delta k}}{\delta}
+  = \frac{v^{k-1} - v^k}{\delta}.
+  $$
+- **Step 4 (Substitute back and telescope the sum — watch the magic cancellation!):**
+  $$
+  \begin{aligned}
+  \delta\,(I\bar{a})_{\overline{n}|}
+  &= \sum_{k=1}^{n} k\big(v^{k-1} - v^k\big) \\
+  &= 1(1 - v) + 2(v - v^2) + 3(v^2 - v^3) + \dots + n(v^{n-1} - v^n) \\
+  &= 1 + (2 - 1)v + (3 - 2)v^2 + \dots + \big(n - (n-1)\big)v^{n-1} - n v^n \\
+  &= \underbrace{\big(1 + v + v^2 + \dots + v^{n-1}\big)}_{= \ddot{a}_{\overline{n}|}} - n v^n.
+  \end{aligned}
+  $$
+- **Step 5 (Divide both sides by $\delta$):**
+  $$
+  (I\bar{a})_{\overline{n}|} = \frac{\ddot{a}_{\overline{n}|} - n\,v^n}{\delta}. \qquad \blacksquare
+  $$
+  *(Why is this proof so easy once you write step 4? Writing out the first three terms makes the $(2-1)v, (3-2)v^2$ cancellation completely obvious — zero integration by parts needed!)*
+
+**Part 2 (Algebraic identity for $\ddot{a}_{\overline{n}|}$ — `Oct 2026 Q3(ii)`):**
+
+Start from the Right-Hand Side (RHS) and substitute the exact closed-form definition of **every single annuity symbol**:
+- $a_{\overline{n}|}^{(p)} = \dfrac{1 - v^n}{i^{(p)}}$;
+- $\ddot{a}_{\overline{1/p}|}$: a **single** payment of $1/p$? Careful! Standard notation $\ddot{a}_{\overline{1/p}|}$ means $\dfrac{1 - v^{1/p}}{d}$ (an annual-rate formula evaluated at term $1/p$), while $\ddot{s}_{\overline{1/p}|}^{(p)}$ is a single advance payment of $\frac{1}{p}$ accumulated for $\frac{1}{p}$ year, i.e. $\dfrac{(1+i)^{1/p} - 1}{d^{(p)}} = \dfrac{1}{p}(1+i)^{1/p}$!
+- Multiply all four factors cleanly:
+  $$
+  \begin{aligned}
+  \text{RHS}
+  &= p^2 \times \frac{1 - v^n}{i^{(p)}} \times \frac{1 - v^{1/p}}{d} \times \frac{(1+i)^{1/p} - 1}{d^{(p)}} \\
+  &= \frac{1 - v^n}{d} \times \frac{p\big((1+i)^{1/p} - 1\big)}{i^{(p)}} \times \frac{p\big(1 - v^{1/p}\big)}{d^{(p)}}.
+  \end{aligned}
+  $$
+- Now recall the exact definitions $i^{(p)} = p\big((1+i)^{1/p} - 1\big)$ and $d^{(p)} = p\big(1 - v^{1/p}\big)$! Both fractions equal **$1$ identically**:
+  $$
+  \text{RHS} = \frac{1 - v^n}{d} \times 1 \times 1 = \ddot{a}_{\overline{n}|} = \text{LHS}. \qquad \blacksquare
+  $$
+:::
+
+::: {.exam-box}
+**Worked Exam+ Example 2.3 (Deferred Continuously Decreasing Annuity + $p$-thly In-Advance Savings With Rate Switch — Derived from `ASSA May 2025 Q3` & `Oct 2026 Q3(i)`).**
+
+**Question.**
+1. Under a constant force of interest $\delta = 0.05$ p.a., a **12-year** continuous annuity is **deferred for 3 years** (payments run from $t = 3$ to $t = 15$). The annual payment rate starts at **R240 p.a.** at $t = 3$ and decreases linearly by R15 per year down to **R60 p.a.** at $t = 15$. Calculate the exact present value at $t = 0$. *(7 marks)*
+2. Separately, an investor deposits **R850 per quarter in advance** for **10 years** into an account earning $i^{(2)} = 7.2\%$ p.a. At $t = 10$, deposits cease and the accumulated balance remains invested for **5 more years** at $d^{(12)} = 6.0\%$ p.a. Calculate the final accumulated balance at $t = 15$. *(6 marks)*
+
+---
+
+**Solution (Zero Skipped Steps):**
+
+**Part 1 (Deferred Continuously Decreasing Annuity):**
+
+- **Step 1 (Shift the clock to $t = 3$ so the annuity starts at $s = 0$!):**
+  Let $s = t - 3 \in [0, 12]$. At local time $s$, the payment rate is $\rho(s) = 240 - 15s$.
+  *(Check endpoints: at $s = 0 \implies \rho = 240$; at $s = 12 \implies \rho = 240 - 180 = 60$ ✓!)*
+- **Step 2 (Decompose $\rho(s) = 240 - 15s$ into standard continuous annuities at $t = 3$):**
+  $$
+  \text{PV}_3 = \int_0^{12} (240 - 15s)\,e^{-0.05s}\,ds = 240\,\bar{a}_{\overline{12}|} - 15\,(\bar{I}\bar{a})_{\overline{12}|}.
+  $$
+- **Step 3 (Compute $\bar{a}_{\overline{12}|}$ and $(\bar{I}\bar{a})_{\overline{12}|}$ at $\delta = 0.05$):**
+  With $v^{12} = e^{-0.05 \times 12} = e^{-0.60} = 0.5488116$:
+  $$
+  \begin{aligned}
+  \bar{a}_{\overline{12}|} &= \frac{1 - e^{-0.60}}{0.05} = \frac{0.4511884}{0.05} = 9.023767, \\
+  (\bar{I}\bar{a})_{\overline{12}|} &= \frac{\bar{a}_{\overline{12}|} - 12\,e^{-0.60}}{0.05} = \frac{9.023767 - 12(0.5488116)}{0.05} = 48.760553.
+  \end{aligned}
+  $$
+- **Step 4 (Compute $\text{PV}_3$, then discount back 3 years to $t = 0$!):**
+  $$
+  \begin{aligned}
+  \text{PV}_3 &= 240(9.023767) - 15(48.760553) = 2\,165.704 - 731.408 = \text{R}1\,434.30, \\
+  \text{PV}_0 &= e^{-0.05 \times 3}\,\text{PV}_3 = e^{-0.15} \times 1\,434.30 = \mathbf{\text{R}1\,234.51}.
+  \end{aligned}
+  $$
+
+**Part 2 ($p$-thly Advance Savings With Interest-Rate Switch):**
+
+- **Step 1 (Convert Phase 1 rate $i^{(2)} = 7.2\%$ to annual effective $i_1$ and $d^{(4)}$):**
+  $$
+  1 + i_1 = \left(1 + \frac{0.072}{2}\right)^2 = (1.036)^2 = 1.073296 \implies i_1 = 7.3296\%,
+  $$
+  $$
+  d^{(4)} = 4\Big(1 - (1.073296)^{-1/4}\Big) = 4\Big(1 - (1.036)^{-1/2}\Big) = 0.0701129.
+  $$
+- **Step 2 (Accumulate 10 years of quarterly-in-advance deposits to $t = 10$):**
+  *Don't fall for the `May 2023 Q5` trap!* R850 per quarter equals an **annual payment rate** of $4 \times 850 = \text{R}3\,400$ p.a.:
+  $$
+  \text{FV}_{10} = 3\,400\,\ddot{s}_{\overline{10}|}^{(4)}
+  = 3\,400 \times \frac{(1.073296)^{10} - 1}{0.0701129}
+  = 3\,400 \times 14.67061 = \text{R}49\,880.08.
+  $$
+- **Step 3 (Roll $\text{FV}_{10}$ forward 5 years at $d^{(12)} = 6.0\%$):**
+  Under nominal monthly discount $d^{(12)} = 0.06$, the 5-year ($60$-month) accumulation factor is $\left(1 - \frac{0.06}{12}\right)^{-60} = (0.995)^{-60} = 1.3508754$:
+  $$
+  \text{FV}_{15} = 49\,880.08 \times 1.3508754 = \mathbf{\text{R}67\,381.75}.
+  $$
+:::
+
 ## Cashflow Number Lines: Deferred Immediate vs. Deferred Due vs. Increasing
 
 The single fastest way to avoid off-by-one timing errors in ASSA annuity questions is to draw the **number line** before choosing between $a$, $\ddot{a}$, and $(Ia)$ (@fig-timeline-ch2):
@@ -308,6 +435,16 @@ pv3_quad, _ = quad(lambda t: 200 * t * np.exp(-np.log(1 + i) * t), 0, 8)
 print(f"Example 2.1 Verification (Closed-form vs Direct Sum/Integral):")
 print(f"  PV1 (deferred monthly)    : R{pv1:,.2f}  | direct sum = R{pv1_sum:,.2f}")
 print(f"  PV2 (deferred increasing) : R{pv2:,.2f} | direct sum = R{pv2_sum:,.2f}")
+
+# --- Verify Example 2.3 ---
+d23 = 0.05; v12_23 = np.exp(-d23 * 12)
+abar12_23 = (1 - v12_23) / d23
+Ibar12_23 = (abar12_23 - 12 * v12_23) / d23
+pv23_0 = np.exp(-3 * d23) * (240 * abar12_23 - 15 * Ibar12_23)
+pv23_quad, _ = quad(lambda t: (240 - 15*(t-3)) * np.exp(-d23 * t), 3, 15)
+i_b1 = 1.036**2 - 1; d4_b1 = 4*(1 - (1+i_b1)**(-1/4))
+fv23_15 = (3400 * ((1+i_b1)**10 - 1) / d4_b1) * ((1 - 0.06/12)**(-60))
+print(f"Example 2.3 Verification: Part(a) PV0 = R{pv23_0:,.2f} (quad R{pv23_quad:,.2f}) | Part(b) FV15 = R{fv23_15:,.2f}")
 print(f"  PV3 (continuous rho=200t) : R{pv3:,.2f}  | quadrature = R{pv3_quad:,.2f}")
 
 # --- Plots ---

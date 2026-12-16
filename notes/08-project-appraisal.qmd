@@ -131,6 +131,125 @@ A South African solar project requires an initial capital outlay of **R$5\,000\,
 3. **IRR:** Solving $1.1\,\bar{a}_{\overline{8}|\,i^*} = 5.0$ numerically gives $i^* = 17.0805\%$ p.a. effective.
 :::
 
+::: {.exam-box}
+**Worked Exam+ Example 8.3 (Two-Rate DPP + Escalating Advance Marketing Costs vs. Fixed Interest-Only Loan — Derived from `ASSA Sep 2025 Q8`).**
+
+**Question.** An investor borrows **R1,200,000** at $t = 0$ to acquire a franchise expected to run for **10 years**:
+- **Continuous inflows & running costs:** Revenue of **R620,000 p.a.** and operating costs of **R340,000 p.a.** (so **net continuous inflow = R280,000 p.a.**) over $[0, 10]$.
+- **Escalating marketing costs (Years 1–3 only):** **R12,000 per month in advance** during Year 1 (R144,000 p.a.), increasing by **$5\%$** at the start of Year 2 and again by **$5\%$** at the start of Year 3.
+- **Financing (Option A — Flexible Overdraft):** Borrow at **$i_b = 8.5\%$ p.a. effective**, repay the loan as quickly as possible from excess net cashflow, and once repaid, invest surplus cash at **$i_l = 6.0\%$ p.a. effective**.
+
+1. Calculate the **Discounted Payback Period (DPP)** $t^*$ (hint: $t^* > 3$). *(7 marks)*
+2. Calculate the **accumulated profit at $t = 10$** under Option A. *(4 marks)*
+3. **Option B (Fixed 10-Year Interest-Only Loan):** Instead of repaying early, the investor borrows R1,200,000 on a fixed 10-year interest-only loan at **$8.5\%$ p.a.** (paying annual interest in arrears at $t = 1, \dots, 10$ and repaying R1,200,000 principal at $t = 10$), while investing all net operating cashflows at **$6.0\%$ p.a.** Calculate the accumulated profit at $t = 10$ under Option B and explain why Option A beats Option B! *(8 marks)*
+
+---
+
+**Solution (Zero Skipped Steps):**
+
+1. **Discounted Payback Period $t^*$ at the Borrowing Rate $i_b = 8.5\%$:**
+   Compute the three helper rates at $i_b = 8.5\%$: $\delta_b = \ln(1.085) = 0.0815800$, $v_b = 1.085^{-1}$, and $d_b^{(12)} = 12(1 - 1.085^{-1/12}) = 0.0813040$, so a 1-year unit monthly-in-advance annuity is $\ddot{a}_{\overline{1}|}^{(12)} = \frac{1 - v_b}{d_b^{(12)}} = 0.963565$.
+   - **Step A (PV at $t = 0$ of the 3 escalating years of marketing costs):**
+     $$
+     \text{PV}_{\text{mkt}, 0} = 144\,000\,\ddot{a}_{\overline{1}|}^{(12)}\Big[1 + 1.05\,v_b + (1.05)^2 v_b^2\Big]
+     = 138\,753.39 \times 2.904265 = \text{R}402\,976.67.
+     $$
+   - **Step B (Exact debt balance $B(3)$ at $t = 3$, right after marketing ends!):**
+     Accumulate total outflows $(1\,200\,000 + 402\,976.67)$ to $t = 3$, minus continuous inflows $280\,000\,\bar{s}_{\overline{3}|8.5\%}$ (with $\bar{s}_{\overline{3}|8.5\%} = \frac{1.085^3 - 1}{0.0815800} = 3.398982$):
+     $$
+     B(3) = (1\,200\,000 + 402\,976.67)(1.085)^3 - 280\,000(3.398982)
+          = 2\,047\,464.00 - 951\,715.04 = \mathbf{\text{R}1\,095\,748.96}.
+     $$
+   - **Step C (Solve for remaining payoff time $\tau = t^* - 3$ using continuous inflows of R280,000 p.a.):**
+     Equate remaining debt $B(3)$ to $280\,000\,\bar{a}_{\overline{\tau}|8.5\%} = 280\,000\,\frac{1 - e^{-\delta_b \tau}}{\delta_b}$:
+     $$
+     1 - e^{-\delta_b \tau} = \frac{1\,095\,748.96 \times 0.0815800}{280\,000} = 0.3192543
+     \implies e^{-\delta_b \tau} = 0.6807457,
+     $$
+     $$
+     \tau = -\frac{\ln(0.6807457)}{0.0815800} = 4.7140\text{ years}
+     \implies \text{DPP } t^* = 3 + 4.7140 = \mathbf{7.7140\text{ years}}.
+     $$
+
+2. **Accumulated Profit at $t = 10$ Under Option A (Overdraft):**
+   From $t^* = 7.7140$ to $t = 10$ (remaining $2.2860$ years), debt is zero so continuous inflows of R280,000 p.a. accumulate at the **lending rate** $i_l = 6.0\%$ ($\delta_l = \ln(1.06) = 0.0582689$):
+   $$
+   \text{Profit}_A(10) = 280\,000\,\frac{1.06^{2.2860} - 1}{0.0582689} = \mathbf{\text{R}684\,674.40}.
+   $$
+
+3. **Accumulated Profit at $t = 10$ Under Option B (Fixed Interest-Only Loan) & Comparison:**
+   Under Option B, every project cashflow and annual interest payment ($8.5\% \times 1\,200\,000 = \text{R}102\,000$/yr) runs through the investment account at $i_l = 6.0\%$ ($\bar{s}_{\overline{10}|6\%} = 13.57238$, $s_{\overline{10}|6\%} = 13.18079$, $\text{PV}_{\text{mkt}, 0@6\%} = \text{R}414\,260.41$), and the R1,200,000 principal is repaid at $t = 10$:
+   $$
+   \begin{aligned}
+   \text{Profit}_B(10)
+   &= 280\,000\,\bar{s}_{\overline{10}|6\%} - 414\,260.41(1.06)^{10} - 102\,000\,s_{\overline{10}|6\%} - 1\,200\,000 \\
+   &= 3\,800\,266.22 - 741\,877.12 - 1\,344\,441.09 - 1\,200\,000.00 = \mathbf{\text{R}509\,545.81}\;(\text{exact: R}509\,545.81).
+   \end{aligned}
+   $$
+   *(Wait — why does Option A beat Option B by **R175,128.59**? Because borrowing costs $8.5\%$ while surplus cash only earns $6.0\%$! Paying off an $8.5\%$ debt early gives a guaranteed **$8.5\%$ effective return**, whereas locking yourself into an interest-only loan forces you to keep paying $8.5\%$ while earning only $6.0\%$ — losing the $2.5\%$ spread every year!)*
+:::
+
+::: {.exam-box}
+**Worked Exam+ Example 8.4 (Property Renovation + Arithmetically Increasing Monthly-in-Advance Rents Given Exact DPP — Derived from `ASSA Oct 2026 Q8`).**
+
+**Question.** A property developer borrows funds at **$i^{(4)} = 9.2\%$ p.a. compounded quarterly** to buy and renovate an apartment complex of **25 apartments**:
+- Purchase price at $t = 0$: **R15,000,000**.
+- Renovation costs: **R1,800,000 p.a. incurred continuously** for the first **2 years** ($t \in [0, 2]$).
+- Rental phase (starting immediately at $t = 2$): Each of the 25 apartments rents for **R12,000 per month payable in advance** during the first rental year ($t \in [2, 3]$ — i.e. R144,000/yr per apartment), with each apartment's **annual** rent increasing by **R$Y$** at the start of each subsequent year (so Year 2 of renting pays $144\,000 + Y$ per apartment in monthly advance instalments, Year 3 pays $144\,000 + 2Y$, etc.).
+- The **Discounted Payback Period (DPP)** of the project is exactly **7 years** (meaning exactly 5 rental years from $t = 2$ to $t = 7$ pay off all accumulated debt!).
+
+Calculate **$Y$** (the required annual rent escalation per apartment). *(13 marks)*
+
+---
+
+**Solution (Zero Skipped Steps):**
+
+- **Step 1 (Convert $i^{(4)} = 9.2\%$ to all three needed rates — exact precision!):**
+  $$
+  \begin{aligned}
+  i &= \left(1 + \frac{0.092}{4}\right)^4 - 1 = (1.023)^4 - 1 = 0.09522295 \;\;(9.5223\%), \\
+  \delta &= \ln(1 + i) = 0.0909579, \qquad
+  d^{(12)} = 12\big(1 - (1 + i)^{-1/12}\big) = 0.0906144, \qquad v = (1 + i)^{-1}.
+  \end{aligned}
+  $$
+
+- **Step 2 (Accumulate ALL costs to the rental start date $t = 2$):**
+  *Why choose $t = 2$ as our equation-of-value date?* Because the 5-year rental stream starts cleanly at $t = 2$, avoiding extra deferral factors!
+  With $\bar{a}_{\overline{2}|} = \frac{1 - v^2}{\delta} = 1.829094$:
+  $$
+  \text{Debt at } t = 2 = \big(15\,000\,000 + 1\,800\,000\,\bar{a}_{\overline{2}|}\big)(1 + i)^2
+  = 18\,292\,369.92 \times 1.1995133 = \mathbf{\text{R}21\,940\,941.14}.
+  $$
+
+- **Step 3 (Value the 5 years of BASE rent at $t = 2$):**
+  Total base rent across all 25 apartments is $25 \times 144\,000 = \text{R}3\,600\,000$ p.a., payable monthly in advance for 5 years:
+  $$
+  \ddot{a}_{\overline{5}|}^{(12)} = \frac{1 - v^5}{d^{(12)}} = \frac{1 - 0.6345724}{0.0906144} = 4.032774,
+  $$
+  $$
+  \text{PV}_{\text{base}, 2} = 3\,600\,000 \times 4.032774 = \mathbf{\text{R}14\,517\,686.64}.
+  $$
+
+- **Step 4 (Value the 5 years of ESCALATION increments at $t = 2$ — watch the off-by-one trap!):**
+  In Year 1 of renting ($[2, 3]$), the extra rent above base is **$0$**! In Years 2, 3, 4, 5 of renting ($[3,4], [4,5], [5,6], [6,7]$), total extra annual rent across the 25 apartments is $1(25Y), 2(25Y), 3(25Y), 4(25Y)$ payable monthly in advance!
+  - One year of unit monthly-in-advance rent has PV at the *start of that year* equal to $\ddot{a}_{\overline{1}|}^{(12)} = \frac{1 - v}{d^{(12)}} = 0.959496$.
+  - Discounting those 4 stepped yearly blocks from $t = 3, 4, 5, 6$ back to $t = 2$ multiplies by $1v + 2v^2 + 3v^3 + 4v^4 = \mathbf{(Ia)_{\overline{4}|}}$!
+  - Compute $(Ia)_{\overline{4}|}$ at $i = 9.522295\%$: $a_{\overline{4}|} = 3.199476$, $\ddot{a}_{\overline{4}|} = 3.504139$, so:
+    $$
+    (Ia)_{\overline{4}|} = \frac{3.504139 - 4\,v^4}{i} = \frac{3.504139 - 4(0.695337)}{0.09522295} = 7.643998.
+    $$
+  - Total PV at $t = 2$ of the escalations:
+    $$
+    \text{PV}_{\text{esc}, 2} = 25\,Y \times \ddot{a}_{\overline{1}|}^{(12)} \times (Ia)_{\overline{4}|} = 25\,Y \times 0.959496 \times 7.643998 = 183.3595\,Y.
+    $$
+
+- **Step 5 (Equate $\text{PV}_{\text{base}, 2} + \text{PV}_{\text{esc}, 2} = \text{Debt at } t = 2$ and solve for $Y$):**
+  $$
+  14\,517\,686.64 + 183.3595\,Y = 21\,940\,941.14
+  \implies Y = \frac{7\,423\,254.50}{183.3595} = \mathbf{\text{R}40\,484.66\text{ per apartment per year}}!
+  $$
+:::
+
 ## Cashflow Number Line: Overdraft vs. Surplus Regimes ($i_{\text{borrow}} \neq i_{\text{lend}}$)
 
 Whenever a project has **different borrowing ($i_1$) and lending ($i_2$) rates**, draw the **two-regime project number line** (@fig-timeline-ch8) so you see immediately why $t^* = \text{DPP}$ is the exact switching boundary between $i_1$ and $i_2$:
@@ -241,6 +360,27 @@ print(f"  Payback Period (PP)            = {t_pp:.4f} years")
 print(f"  Discounted Payback Period (DPP)= {t_dpp:.4f} years")
 print(f"  Accumulated Profit at t = 8    = R{acc_profit:,.2f}")
 print(f"  Project IRR                    = {irr_ex*100:.4f}% p.a.")
+
+# --- Verify Example 8.3 & 8.4 ---
+ib83, il83 = 0.085, 0.060
+db83, dl83 = np.log(1+ib83), np.log(1+il83)
+vb83, vl83 = 1/(1+ib83), 1/(1+il83)
+adue1_b = (1 - vb83) / (12*(1 - vb83**(1/12)))
+pv_mkt_b = 144_000 * adue1_b * (1 + 1.05*vb83 + (1.05**2)*(vb83**2))
+B3_83 = (1_200_000 + pv_mkt_b)*(1+ib83)**3 - 280_000*((1+ib83)**3 - 1)/db83
+t_star83 = 3.0 - np.log(1 - B3_83*db83/280_000)/db83
+prof_A83 = 280_000*((1+il83)**(10 - t_star83) - 1)/dl83
+adue1_l = (1 - vl83) / (12*(1 - vl83**(1/12)))
+pv_mkt_l = 144_000 * adue1_l * (1 + 1.05*vl83 + (1.05**2)*(vl83**2))
+prof_B83 = 280_000*((1+il83)**10 - 1)/dl83 - pv_mkt_l*(1+il83)**10 - 102_000*((1+il83)**10 - 1)/il83 - 1_200_000
+print(f"\nExample 8.3 Verification: B(3)=R{B3_83:,.2f}, DPP={t_star83:.4f} yrs, Profit_A=R{prof_A83:,.2f}, Profit_B=R{prof_B83:,.2f}")
+
+i84 = (1 + 0.092/4)**4 - 1; d84 = np.log(1+i84); v84 = 1/(1+i84); d12_84 = 12*(1 - v84**(1/12))
+Cost2_84 = (15_000_000 + 1_800_000*(1 - v84**2)/d84)*(1+i84)**2
+PVb2_84 = 3_600_000*(1 - v84**5)/d12_84
+adue1_84 = (1 - v84)/d12_84; a4_84 = (1 - v84**4)/i84; Ia4_84 = ((1+i84)*a4_84 - 4*v84**4)/i84
+Y84 = (Cost2_84 - PVb2_84) / (25 * adue1_84 * Ia4_84)
+print(f"Example 8.4 Verification: Debt@t=2=R{Cost2_84:,.2f}, Y=R{Y84:,.2f}/apt/yr")
 
 # Running balance trajectory B(t)
 t_grid = np.linspace(0, T, 300)

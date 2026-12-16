@@ -291,6 +291,119 @@ A South African bond pays **semi-annual coupons of 8% p.a.** ($D = 8\%$, $p = 2$
    - **Upper bound (best case for investor, $n = 10$):** $P(10) = \text{R}92.07$ per R100 nominal.
 :::
 
+::: {.exam-box}
+**Worked Exam+ Example 6.2 (Secondary Bond Sale Flipping Capital Loss $\to$ Capital Gain + Real Yield Interpolation — Derived from `ASSA Oct 2026 Q7` & `May 2025 Q6`).**
+
+**Question.** **Investor A** (income tax $t_1 = 20\%$, CGT $t_2 = 30\%$, no CGT loss relief) buys **R100,000 nominal** at issue of a bond paying **7% annual coupons in arrears**, redeemable at **104% of par** at the borrower's option on any coupon date between **6 and 10 years** after issue.
+
+1. Investor A requires a net effective yield of at least **$4.8\%$ p.a.** Calculate the maximum price $P_A$ Investor A should pay. *(6 marks)*
+2. After holding the bond for **4 years** (immediately after receiving the 4th coupon), Investor A sells the bond to **Investor B**, who pays **$t_1 = 35\%$ income tax** and **$t_2 = 25\%$ CGT** and requires a minimum net effective yield of **$6.0\%$ p.a.** Calculate the sale price $P_B$. *(6 marks)*
+3. Calculate Investor A's **actual nominal effective yield** earned over the 4-year holding period (using linear interpolation between $2\%$ and $3\%$) and, given inflation of **$4.5\%$ p.a.** over those 4 years, Investor A's **exact real effective yield**. *(7 marks)*
+
+---
+
+**Solution (Zero Skipped Steps):**
+
+1. **Investor A's Purchase Price $P_A$ (ALWAYS run Garrett's Capital Gain Test FIRST!):**
+   Redemption value $C = 104\% \times 100\,000 = \text{R}104\,000$; annual gross coupon $DN = \text{R}7\,000$; net coupon $= 0.80 \times 7\,000 = \text{R}5\,600$.
+   $$
+   (1 - t_1)g_0 = \frac{5\,600}{104\,000} = 5.3846\% > i_A = 4.8000\%.
+   $$
+   Because **$i_A < (1 - t_1)g_0$**, Investor A faces a **Capital Loss ($P_A > \text{R}104\,000$)** $\implies$ **CGT $= 0$**, and the **earliest** redemption date **$n = 6$** is worst!
+   At $i = 4.8\%$, $v^6 = 1.048^{-6} = 0.7547914$ and $a_{\overline{6}|4.8\%} = \frac{1 - v^6}{0.048} = 5.108512$:
+   $$
+   P_A = 5\,600\,a_{\overline{6}|4.8\%} + 104\,000\,v^6 = 28\,607.67 + 78\,498.19 = \mathbf{\text{R}107\,105.86}.
+   $$
+
+2. **Investor B's Purchase Price $P_B$ at $t = 4$ (Re-run Garrett's Test — IT FLIPS!):**
+   Remaining optional redemption window is now **$[6 - 4, 10 - 4] = [2, 6]$ years**. Investor B's net coupon is $0.65 \times 7\,000 = \text{R}4\,550$:
+   $$
+   (1 - t_{1,B})g_0 = \frac{4\,550}{104\,000} = 4.3750\% < i_B = 6.0000\%!
+   $$
+   Now **$i_B > (1 - t_{1,B})g_0$** $\implies$ **Capital Gain ($P_B < \text{R}104\,000$)**! Therefore **25% CGT applies**, and the **latest** remaining date **$n = 6$** is worst for Investor B!
+   At $i = 6.0\%$, $v^6 = 1.06^{-6} = 0.7049605$ and $a_{\overline{6}|6\%} = 4.917324$:
+   $$
+   P_B = \frac{4\,550(4.917324) + (1 - 0.25)(104\,000)(0.7049605)}{1 - 0.25(0.7049605)}
+       = \frac{22\,373.83 + 54\,986.92}{0.8237599}
+       = \mathbf{\text{R}93\,911.77}.
+   $$
+
+3. **Investor A's Actual Nominal & Real Yield Over the 4 Years:**
+   - **Check CGT on sale for Investor A:** $P_B = \text{R}93\,911.77 < P_A = \text{R}107\,105.86 \implies$ Investor A suffered a **capital loss** on sale, so **CGT $= \text{R}0$**!
+   - **Equation of value for Investor A's 4-year holding:**
+     $$
+     \text{NPV}(i) = 5\,600\,a_{\overline{4}|\,i} + 93\,911.77\,(1 + i)^{-4} - 107\,105.86 = 0.
+     $$
+   - **Linear interpolation at $i = 2\%$ and $i = 3\%$:**
+     - At $i = 2\%$: $\text{NPV}(2\%) = 5\,600(3.807729) + 93\,911.77(0.923845) - 107\,105.86 = \mathbf{+\text{R}977.38}$.
+     - At $i = 3\%$: $\text{NPV}(3\%) = 5\,600(3.717098) + 93\,911.77(0.888487) - 107\,105.86 = \mathbf{-\text{R}2\,850.71}$.
+     $$
+     i_{\text{nom}} \approx 2\% + \frac{977.38}{977.38 - (-2\,850.71)} \times (3\% - 2\%) = 2\% + 0.2553\% = \mathbf{2.2553\%}\text{ p.a.} \quad (\text{exact: } 2.2508\%).
+     $$
+   - **Exact Real Yield (Fisher Equation at $e = 4.5\%$):**
+     $$
+     r_{\text{real}} = \frac{1 + 0.022508}{1.045} - 1 = \mathbf{-2.1523\%}\text{ p.a.} \quad (\text{negative real return!}).
+     $$
+:::
+
+::: {.exam-box}
+**Worked Exam+ Example 6.3 (8-Year Index-Linked Bond with 3-Year CPI Lag & Falling-Then-Rising Historical CPI — Derived from `ASSA Apr 2026 Q7`).**
+
+**Question.** An **8-year index-linked bond** (per R100 nominal) is issued on **1 January 2026**, paying **6% annual coupons in arrears** and redeemable at **105% of par**, with a **3-year CPI lag** ($L = 3$). Known historical CPI values on 1 January are:
+
+| Date | 1 Jan 2023 ($t=-3$) | 1 Jan 2024 ($t=-2$) | 1 Jan 2025 ($t=-1$) | 1 Jan 2026 ($t=0$) |
+| :--- | :---: | :---: | :---: | :---: |
+| **CPI $Q(t)$** | **120** (base) | **118** | **121** | **124** |
+
+From 1 January 2026 onward, inflation is projected at **$e = 4\%$ p.a. effective**.
+
+1. Calculate the issue price $P$ on 1 January 2026 to give a **real effective yield of $r = 4.5\%$ p.a.** *(12 marks)*
+2. Without further calculation, explain whether a matching 8-year **fixed-interest** bond (6% coupons, redeemable at 105%) priced to yield a **money rate of $4.5\%$ p.a.** would cost more or less than the index-linked bond in Part 1. *(3 marks)*
+
+---
+
+**Solution (Zero Skipped Steps — Why You MUST Split $t = 1, 2, 3$ From $t = 4, \dots, 8$!):**
+
+1. **Step A (Compute the Nominal Valuation Rate via Fisher):**
+   $$
+   1 + i_{\text{nom}} = (1 + r)(1 + e) = (1.045)(1.04) = 1.0868 \implies i_{\text{nom}} = \mathbf{8.68\%}\text{ p.a.}
+   $$
+   Base index is $Q(-3) = 120$. Every nominal cashflow at time $t$ uses reference index $Q(t - 3)$!
+
+   **Step B (Head Cashflows $t = 1, 2, 3$ — Reference Dates $t - 3 \in \{-2, -1, 0\}$ Are ALREADY KNOWN Historical CPI!):**
+   - $t = 1$: uses $Q(-2) = 118 \implies C_1 = 6 \times \frac{118}{120} = \text{R}5.90000 \implies \text{PV}_1 = \frac{5.90000}{1.0868} = \text{R}5.42878$.
+   - $t = 2$: uses $Q(-1) = 121 \implies C_2 = 6 \times \frac{121}{120} = \text{R}6.05000 \implies \text{PV}_2 = \frac{6.05000}{1.0868^2} = \text{R}5.12220$.
+   - $t = 3$: uses $Q(0) = 124 \implies C_3 = 6 \times \frac{124}{120} = \text{R}6.20000 \implies \text{PV}_3 = \frac{6.20000}{1.0868^3} = \text{R}4.82995$.
+   $$
+   \text{PV}_{\text{head } (t=1..3)} = 5.42878 + 5.12220 + 4.82995 = \mathbf{\text{R}15.3809}.
+   $$
+
+   **Step C (Tail Cashflows $t = 4, \dots, 8$ — Reference Dates $t - 3 > 0$ Grow at $e = 4\%$):**
+   For every $t \in \{4, 5, 6, 7, 8\}$, $Q(t - 3) = Q(0)(1.04)^{t - 3} = 124(1.04)^{t - 3}$. When we discount by $(1 + i_{\text{nom}})^t = (1.045)^t(1.04)^t$, watch the $(1.04)^t$ cancel **EXCEPT FOR THE LAG FACTOR**:
+   $$
+   \frac{Q(t - 3)}{Q(-3)\,(1.0868)^t}
+   = \frac{124(1.04)^{t - 3}}{120\,(1.045)^t(1.04)^t}
+   = \underbrace{\frac{124}{120}\,(1.04)^{-3}}_{\text{Lag factor } = 0.918630 \neq 1!}\cdot (1.045)^{-t}!
+   $$
+   *(Notice why the `Apr 2026 Q7` trap destroys candidates: the 3-year lag erodes real tail values by $(1 - 0.9186) \approx 8.14\%$ because historical 3-year inflation was only $\frac{124}{120} - 1 = 3.33\%$ while future 3-year inflation is $1.04^3 - 1 = 12.49\%$!)*
+
+   Evaluate the real annuity at $r = 4.5\%$ ($v_r = 1.045^{-1}$, $v_r^3 = 0.8762966$, $a_{\overline{5}|4.5\%} = 4.389977$, $v_r^8 = 0.7031851$):
+   $$
+   \begin{aligned}
+   \text{PV}_{\text{tail } (t=4..8)}
+   &= 0.918630\Big[6\,v_r^3\,a_{\overline{5}|4.5\%} + 105\,v_r^8\Big] \\
+   &= 0.918630\big(23.08152 + 73.83444\big) = \mathbf{\text{R}89.0299}.
+   \end{aligned}
+   $$
+   **Step D (Sum Head + Tail):**
+   $$
+   P_{\text{ILB}} = 15.3809 + 89.0299 = \mathbf{\text{R}104.41}.
+   $$
+
+2. **Comparison With the Matching Fixed-Interest Bond at 4.5% Money Yield:**
+   In real terms, every single cashflow of the ILB is **eroded by the 3-year lag** (historically CPI even fell from $120 \to 118$, and from $t = 4$ onward every real cashflow is scaled down by $0.91863 < 1$!). By contrast, the fixed-interest bond pays $100\%$ of the unscaled base cashflows ($6$ and $105$) discounted at the exact same rate $4.5\%$ ($P_{\text{fixed}} = 6\,a_{\overline{8}|4.5\%} + 105\,v_{4.5\%}^8 = \text{R}113.41$). Therefore, the fixed-interest bond is priced **strictly HIGHER** than the index-linked bond!
+:::
+
 ## Cashflow Number Lines: Optional Redemption Window & CPI Indexation Lag
 
 Two bond timelines save more marks than any other diagram in ASSA A211 (@fig-timeline-ch6): (1) mapping the **borrower's optional redemption window** $[n_1, n_2]$ with income tax & CGT, and (2) mapping the **CPI reference dates $t - L$** for an index-linked bond (`Apr 2026 Q7`)!
@@ -437,6 +550,17 @@ P10 = taxed_bond_price(10, D=8.0, R=105.0, i=0.07)
 print(f"Example 6.1 Verification:")
 print(f"  P(15) [Lower bound / Max safe price] = R{P15:.2f}")
 print(f"  P(10) [Upper bound]                  = R{P10:.2f}")
+
+# --- Verify Example 6.2 & 6.3 ---
+PA_62 = 5600*(1 - 1.048**(-6))/0.048 + 104000*(1.048**(-6))
+PB_62 = (4550*(1 - 1.06**(-6))/0.06 + 0.75*104000*(1.06**(-6))) / (1 - 0.25*(1.06**(-6)))
+print(f"Example 6.2 Verification: PA=R{PA_62:,.2f}, PB=R{PB_62:,.2f}")
+
+i_n63 = 1.045 * 1.04 - 1
+pv_h63 = (6*118/120)/(1+i_n63) + (6*121/120)/(1+i_n63)**2 + (6*124/120)/(1+i_n63)**3
+lf63 = (124/120)*(1.04**(-3)); vr63 = 1/1.045
+pv_t63 = lf63 * (6*(vr63**3)*(1 - vr63**5)/0.045 + 105*(vr63**8))
+print(f"Example 6.3 Verification: PV_head=R{pv_h63:.4f}, PV_tail=R{pv_t63:.4f}, P_ILB=R{pv_h63+pv_t63:.2f}")
 
 n_grid = np.linspace(5, 20, 150)
 P_gain = [taxed_bond_price(n, D=8.0, R=105.0, i=0.07) for n in n_grid]

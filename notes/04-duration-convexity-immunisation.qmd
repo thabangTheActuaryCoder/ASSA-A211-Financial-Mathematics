@@ -170,6 +170,134 @@ A pension fund must pay R$100\,000$ at the end of each of the next **5 years** a
    Asset spread: $\text{Spread}_A = 0.52437(1 - 2.90252)^2 + 0.47563(5 - 2.90252)^2 = 3.9905 > 1.9938 = \text{Spread}_L$, giving $C_A = 13.8936 > 12.0825 = C_L$ — **immunised!**
 :::
 
+::: {.exam-box}
+**Worked Exam+ Example 4.3 (Reverse Immunisation "Data Recovery" + Full Redington Convexity Verification — Derived from `ASSA Oct 2026 Q5`).**
+
+**Question.** Following a system crash, an insurer lost two numbers from its Redington-immunised portfolio, but retained the following records:
+- Valuation interest rate: **$i = 8\%$ p.a. effective**.
+- **Liabilities:** unknown amount $L_1$ due at $t = 8$, and **R250,000** due at $t = 14$.
+- **Assets:** **R71,464.14** due at $t = 5$, and **R269,938.29** due at unknown time **$Y > 5$**.
+- Both portfolios are immunised and share an identical Discounted Mean Term (Macaulay Duration) of **$\tau_A = \tau_L = 12.20$ years**.
+
+1. Calculate the missing liability $L_1$ and the missing asset maturity $Y$. *(12 marks)*
+2. Explicitly verify **Redington's third condition** ($C_A > C_L$) to prove the portfolio is genuinely immunised (and state the two quickest checks an actuary performs to validate recovered data). *(5 marks)*
+
+---
+
+**Solution (Zero Skipped Steps):**
+
+1. **Step A (Recover $L_1$ from the liability DMT equation):**
+   Let $v = 1.08^{-1}$. Write the definition of $\tau_L = 12.20$:
+   $$
+   \frac{8\,L_1\,v^8 + 14(250\,000)\,v^{14}}{L_1\,v^8 + 250\,000\,v^{14}} = 12.20.
+   $$
+   Multiply both sides by the denominator and divide every term by $v^8$ (cancelling $v^8$ leaves $v^{14 - 8} = v^6 = 0.6301696$!):
+   $$
+   8\,L_1 + 14(250\,000)v^6 = 12.20\,L_1 + 12.20(250\,000)v^6.
+   $$
+   Collect $L_1$ terms on the right and known terms on the left:
+   $$
+   (14 - 12.20)(250\,000)v^6 = (12.20 - 8)\,L_1
+   \implies 1.80(250\,000)(0.6301696) = 4.20\,L_1
+   \implies L_1 = \frac{283\,576.33}{4.20} = \mathbf{\text{R}67\,518.17}.
+   $$
+
+   **Step B (Compute $V_L$ and use $V_A = V_L$ to solve $Y$):**
+   $$
+   V_L = 67\,518.17\,v^8 + 250\,000\,v^{14} = 36\,477.97 + 85\,115.26 = \text{R}121\,593.23.
+   $$
+   By Redington Condition (1), $V_A = V_L$:
+   $$
+   71\,464.14\,v^5 + 269\,938.29\,v^Y = 121\,593.23.
+   $$
+   Compute $71\,464.14\,v^5 = 71\,464.14(0.6805832) = 48\,637.29$, subtract from $V_L$:
+   $$
+   269\,938.29\,v^Y = 121\,593.23 - 48\,637.29 = 72\,955.94
+   \implies v^Y = \frac{72\,955.94}{269\,938.29} = 0.2702690.
+   $$
+   Take natural logarithms (remember $v = 1.08^{-1} \implies \ln v = -\ln(1.08)$):
+   $$
+   Y = \frac{\ln(0.2702690)}{\ln(1.08^{-1})} = \frac{-1.308337}{-0.076961} = \mathbf{17.00\text{ years}}.
+   $$
+
+2. **Step C (Verify Redington Condition 3 — $C_A > C_L$ — and Two Quick Validation Checks):**
+   Using $C = \frac{1}{V}\sum t_k(t_k + 1)c_k v^{t_k + 2}$ at $i = 8\%$ ($v^2 = 0.8573388$):
+   $$
+   \begin{aligned}
+   C_L &= \frac{8(9)(67\,518.17)v^{10} + 14(15)(250\,000)v^{16}}{121\,593.23} = \mathbf{144.55}, \\
+   C_A &= \frac{5(6)(71\,464.14)v^{7} + 17(18)(269\,938.29)v^{19}}{121\,593.23} = \mathbf{167.70}.
+   \end{aligned}
+   $$
+   Since **$C_A = 167.70 > C_L = 144.55$**, Redington's third condition holds strictly!  
+   *Two quick validation checks (`Oct 2026 Q5(ii)`):*
+   1. Plug $Y = 17$ back into the **asset DMT formula** to confirm $\tau_A = \frac{5(48\,637.29) + 17(72\,955.94)}{121\,593.23} = 12.20$ years identically;
+   2. Verify **asset cashflow straddling / convexity** ($5 < 8 < 14 < 17 \implies C_A > C_L$).
+:::
+
+::: {.exam-box}
+**Worked Exam+ Example 4.4 (Full Immunisation Under Two-Way Yield Shocks + Escalating Annuity DMT Shortcut — Derived from `ASSA Sep 2025 Q2` & `Sep 2025 Q7`).**
+
+**Question.**
+1. An investor has a single liability of **R500,000** due in **12 years** and **fully immunises** it at $i = 7\%$ p.a. effective using two zero-coupon bonds: one of face value **R204,074.47** maturing at time $(12 - m)$, and another of face value **R306,260.75** maturing at time $(12 + m)$.
+   - (a) Calculate $m$. *(6 marks)*
+   - (b) Calculate the investor's exact profit or loss if yields immediately drop to **$4.5\%$**, AND if yields immediately jump to **$9.5\%$**. *(4 marks)*
+2. Separately, at $i = 6\%$ p.a. effective, calculate the Discounted Mean Term (DMT) of a **15-year annual-in-arrears annuity** when:
+   - (a) payments are level at R1,000 p.a.; *(4 marks)*
+   - (b) the first payment is R1,000 and each subsequent payment **increases by $6\%$ p.a. compound** (matching the interest rate!). *(3 marks)*
+
+---
+
+**Solution (Zero Skipped Steps):**
+
+**Part 1 (Full Immunisation & Symmetric Profit Under Both Yield Shocks):**
+
+- **(a) Solving $m$ cleanly at the liability date $t = 12$!**
+  *Why work at $t = 12$ instead of $t = 0$?* Multiplying every cashflow by $(1.07)^{12}$ turns the liability into R500,000 at $t = 12$, Asset 1 into $204\,074.47(1.07)^m$, and Asset 2 into $306\,260.75(1.07)^{-m}$!
+  - Matched DMT around $t = 12$ requires zero net torque around the fulcrum $t = 12$:
+    $$
+    (-m)\Big[204\,074.47(1.07)^m\Big] + (+m)\Big[306\,260.75(1.07)^{-m}\Big] = 0.
+    $$
+    Divide by $m > 0$ and move the first term across:
+    $$
+    204\,074.47(1.07)^m = 306\,260.75(1.07)^{-m}
+    \implies (1.07)^{2m} = \frac{306\,260.75}{204\,074.47} = 1.5007304.
+    $$
+    Take logarithms and divide by $2\ln(1.07)$:
+    $$
+    m = \frac{\ln(1.5007304)}{2\ln(1.07)} = \frac{0.4059520}{0.1353173} = \mathbf{3.00\text{ years}}.
+    $$
+    *(Quick PV check at $t = 12$: $204\,074.47(1.07)^3 + 306\,260.75(1.07)^{-3} = 250\,000 + 250\,000 = \text{R}500\,000$ ✓! Asset maturities are $9$ years and $15$ years.)*
+
+- **(b) Exact Surplus $S(i) = V_A(i) - V_L(i)$ under BOTH yield shocks:**
+  - At **$i = 4.5\%$** (drop of 250 bps):
+    $$
+    S(4.5\%) = 204\,074.47(1.045)^{-9} + 306\,260.75(1.045)^{-15} - 500\,000(1.045)^{-12} = \mathbf{+\text{R}741.87\text{ (Profit!)}}.
+    $$
+  - At **$i = 9.5\%$** (jump of 250 bps):
+    $$
+    S(9.5\%) = 204\,074.47(1.095)^{-9} + 306\,260.75(1.095)^{-15} - 500\,000(1.095)^{-12} = \mathbf{+\text{R}404.06\text{ (Profit!)}}.
+    $$
+  *(Because a single liability is straddled by two ZCBs at $9 < 12 < 15$, **Full Immunisation** guarantees a positive profit for **ANY** parallel shift up OR down!)*
+
+**Part 2 (Level vs. $g = i$ Escalating Annuity DMT — `Sep 2025 Q7` Shortcut!):**
+
+- **(a) Level 15-year annuity at $i = 6\%$:**
+  $v = 1.06^{-1}$, $a_{\overline{15}|} = \frac{1 - 1.06^{-15}}{0.06} = 9.712249$, $\ddot{a}_{\overline{15}|} = 1.06\,a_{\overline{15}|} = 10.294984$, and $(Ia)_{\overline{15}|} = \frac{10.294984 - 15(1.06)^{-15}}{0.06} = 67.26735$:
+  $$
+  \tau_{\text{level}} = \frac{(Ia)_{\overline{15}|}}{a_{\overline{15}|}} = \frac{67.26735}{9.712249} = \mathbf{6.9260\text{ years}}.
+  $$
+- **(b) Escalating annuity where growth rate $g = 6\%$ EQUALS interest rate $i = 6\%$:**
+  Payment at time $k$ is $c_k = 1\,000(1.06)^{k-1}$. Look at its discounted present value $c_k v^k$:
+  $$
+  c_k v^k = 1\,000(1.06)^{k-1}(1.06)^{-k} = 1\,000\,v \quad (\text{IDENTICAL for every } k = 1, 2, \dots, 15!).
+  $$
+  Because every year carries the **exact same** present-value weight, the DMT collapses straight to the unweighted average of $\{1, 2, \dots, 15\}$:
+  $$
+  \tau_{\text{grow}} = \frac{\sum_{k=1}^{15} k\,(1\,000\,v)}{\sum_{k=1}^{15} (1\,000\,v)} = \frac{\frac{15 \times 16}{2}}{15} = \frac{15 + 1}{2} = \mathbf{8.00\text{ years}}!
+  $$
+  *(Intuition: escalating payments shift more value into later years, pulling the centre of gravity rightward from $6.93$ to $8.00$ years!)*
+:::
+
 ## Cashflow Number Line: Visualising Redington's Balance-Point & Straddle Principle
 
 Think of **Macaulay Duration (DMT)** $\tau$ as the **centre of gravity (fulcrum)** of a beam loaded with the present values of cashflows, and **Convexity** as the **moment of inertia (spread)** around that fulcrum (@fig-timeline-ch4). To immunise a liability at $t = 8$, asset cashflows must balance on the **same fulcrum ($\tau_A = \tau_L = 8$)** while being **more widely spread ($C_A > C_L$)**!
@@ -296,6 +424,21 @@ print(f"Example 4.1 Surplus Checks:")
 print(f"  At i =  6%: S = +R{surplus(0.06):,.2f}")
 print(f"  At i =  8%: S =  R{surplus(0.08):,.2f}")
 print(f"  At i = 10%: S = +R{surplus(0.10):,.2f}")
+
+# --- Verify Example 4.3 & 4.4 ---
+v43 = 1 / 1.08
+L1_43 = 250000 * (v43**6) * (14 - 12.20) / (12.20 - 8)
+VL_43 = L1_43 * v43**8 + 250000 * v43**14
+Y_43 = np.log((VL_43 - 71464.14 * v43**5) / 269938.29) / np.log(v43)
+CA_43 = (5*6*71464.14*v43**7 + Y_43*(Y_43+1)*269938.29*v43**(Y_43+2)) / VL_43
+CL_43 = (8*9*L1_43*v43**10 + 14*15*250000*v43**16) / VL_43
+print(f"\nExample 4.3 Verification: L1=R{L1_43:,.2f}, Y={Y_43:.2f} yrs, C_A={CA_43:.2f} > C_L={CL_43:.2f}")
+
+m_44 = np.log(306260.75 / 204074.47) / (2 * np.log(1.07))
+s_dn = 204074.47*1.045**(-(12-m_44)) + 306260.75*1.045**(-(12+m_44)) - 500000*1.045**(-12)
+s_up = 204074.47*1.095**(-(12-m_44)) + 306260.75*1.095**(-(12+m_44)) - 500000*1.095**(-12)
+a15_6 = (1 - 1.06**(-15)) / 0.06; Ia15_6 = (1.06*a15_6 - 15*1.06**(-15)) / 0.06
+print(f"Example 4.4 Verification: m={m_44:.2f} yrs, Profit@4.5%=+R{s_dn:,.2f}, Profit@9.5%=+R{s_up:,.2f}, DMT_level={Ia15_6/a15_6:.4f} yrs")
 
 i_red = np.linspace(0.03, 0.14, 200)
 S_vals = np.array([surplus(r) for r in i_red])

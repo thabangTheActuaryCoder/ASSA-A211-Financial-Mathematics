@@ -167,6 +167,29 @@ $$
 
 In continuous time, if $\delta_m$ is the money force of interest and $\delta_e = \ln(1+e)$ is the force of inflation, then the **real force of interest** is exact without approximation: $\delta_r = \delta_m - \delta_e$.
 
+### Nominal, Monetary & Real Cashflow Equivalence (UCT BUS2016H)
+
+When an investment's cashflows are indexed to a price index $Q(t)$ with **zero lag**, distinguish three parallel cashflow streams:
+
+1. **Nominal (unindexed base) cashflow** $c_t$;
+2. **Monetary (actual Rand) cashflow** $C_t = c_t \cdot \frac{Q(t)}{Q(0)}$ (paid/received in future currency);
+3. **Real (time-$0$ purchasing-power) cashflow** $R_t = C_t \cdot \frac{Q(0)}{Q(t)} = c_t$.
+
+::: {.exam-box}
+**Worked Example 1.2 (Nominal vs. Monetary vs. Real Yields).**
+A 3-year zero-lag index-linked security has base cashflows $c_0 = -100$, $c_1 = 4$, $c_2 = 4$, $c_3 = 104$, with CPI values $Q_0 = 112$, $Q_1 = 116$, $Q_2 = 119$, $Q_3 = 125$.
+
+| Time $t$ | Base Cashflow $c_t$ | CPI $Q_t$ | Monetary Cashflow $C_t = c_t \frac{Q_t}{Q_0}$ | Real Cashflow $R_t = C_t \frac{Q_0}{Q_t}$ |
+| :---: | :---: | :---: | :---: | :---: |
+| $0$ | $-100$ | $112$ | $-100.00000$ | $-100$ |
+| $1$ | $+4$ | $116$ | $+4.14286$ | $+4$ |
+| $2$ | $+4$ | $119$ | $+4.25000$ | $+4$ |
+| $3$ | $+104$ | $125$ | $+116.07143$ | $+104$ |
+
+- Solving $\sum c_t(1+r)^{-t} = 0$ gives **real yield $r = 4.0000\%$ p.a.** (identical to the unindexed base IRR because zero-lag CPI cancels identically!).
+- Solving $\sum C_t(1+i)^{-t} = 0$ gives **monetary (nominal) yield $i = 7.8580\%$ p.a.** (reflecting both the $4\%$ real return and cumulative CPI inflation from $112$ to $125$).
+:::
+
 ::: {.exam-box}
 **Worked Exam Example 1.1 (Piecewise Force of Interest — Syllabus 1.2.3).**
 Suppose the force of interest $\delta(t)$ (per annum) is:

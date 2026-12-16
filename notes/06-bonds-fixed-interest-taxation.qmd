@@ -93,6 +93,13 @@ $$
 - If $g > i^{(p)}$, then $1 - \frac{g}{i^{(p)}} < 0 \implies P'(n) > 0$, so $P(n)$ is strictly increasing in $n$.
 :::
 
+::: {.callout-note}
+## Dual Optional-Redemption Rule: Minimum Guaranteed Yield Given Fixed Price $P$ (UCT `Ch12Slides`)
+When the **purchase price $P$ is fixed** and you must find the **minimum yield** guaranteed across the borrower's option window $[n_1, n_2]$, compare $P$ directly against the redemption price $R$:
+- **Capital gain ($P < R$):** Early redemption realises the gain sooner (higher yield), so **latest redemption ($n = n_2$)** produces the **minimum guaranteed yield** (and $n = n_1$ gives the maximum yield).
+- **Capital loss ($P > R$):** Early redemption triggers the capital loss sooner (lower yield), so **earliest redemption ($n = n_1$)** produces the **minimum guaranteed yield** (and $n = n_2$ gives the maximum yield).
+:::
+
 ## Index-Linked Bonds & Indexation Lag (Syllabus 2.2.2)
 
 For an index-linked bond of nominal $N$, real coupon rate $D$ payable $p$-thly, and redemption $R$, each payment at time $t$ is scaled by the ratio of a reference CPI value $Q(t - L)$ to the base index $Q(-L)$, where $L \ge 0$ is the **indexation lag** (commonly 3 or 8 months):

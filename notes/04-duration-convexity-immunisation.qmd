@@ -48,13 +48,41 @@ $$
 - **First-order (duration) approximation** $-\nu\,\Delta i$ uses the tangent line and always **underestimates** the true new price for positive-cashflow portfolios (since $P''(i) > 0$, i.e., $P(i)$ is strictly convex).
 - **Adding the convexity term** $+\frac{1}{2}C\,(\Delta i)^2 > 0$ dramatically improves accuracy for larger yield shifts and shows why **higher convexity is desirable** for an investor: prices rise *more* when yields fall and fall *less* when yields rise.
 
-### Key Properties of Duration
+### Key Properties of Duration & the Spread–Convexity Theorem
 
 - **Zero-coupon bond of term $n$:** $\tau = n$, $\nu = n v$, $C = n(n+1)v^2$.
+- **Level $n$-year annuity immediate ($a_{\overline{n}|}$):** Since $\sum_{k=1}^n k v^k = (Ia)_{\overline{n}|}$:
+  $$\tau(a_{\overline{n}|}) = \frac{(Ia)_{\overline{n}|}}{a_{\overline{n}|}}, \qquad \nu(a_{\overline{n}|}) = v\,\frac{(Ia)_{\overline{n}|}}{a_{\overline{n}|}}.$$
 - **Level perpetuity immediate:** $P(i) = 1/i \implies \nu = 1/i$, $\tau = (1+i)/i = 1/d$, $C = 2/i^2$.
 - **Portfolio duration:** the duration of a portfolio of assets is the **market-value-weighted average** of the individual asset durations:
   $$\tau_{\text{port}} = \sum_j w_j\,\tau_j, \qquad w_j = \frac{P_j}{\sum_r P_r}.$$
 - **Monotonicity:** For standard coupon bonds, duration **increases** as maturity increases (typically), **decreases** as coupon rate increases, and **decreases** as yield $i$ increases.
+
+::: {#thm-spread-convexity}
+## Spread–Convexity Decomposition Theorem (UCT BUS2016H)
+Let $w_k := \frac{c_k v^{t_k}}{P(i)}$ denote the present-value weight of cashflow $c_k$ (so $\sum_k w_k = 1$ and $\sum_k w_k t_k = \tau$), and define the **spread** (PV-weighted variance of payment times around the Macaulay duration $\tau$) by:
+$$
+\text{Spread} := \sum_{k=1}^m w_k (t_k - \tau)^2.
+$$
+Then the convexity $C(i) = P''(i)/P(i)$ decomposes exactly as:
+$$
+C(i) = \Big(\text{Spread} + \tau^2 + \tau\Big)v^2.
+$$
+Consequently, for any asset and liability portfolios satisfying Redington's first two conditions ($V_A = V_L$ and $\tau_A = \tau_L$), Redington's third condition holds **if and only if the assets have strictly greater spread about DMT**:
+$$
+C_A(i_0) > C_L(i_0) \quad \Longleftrightarrow \quad \text{Spread}_A > \text{Spread}_L.
+$$
+:::
+
+::: {.proof}
+Using the identity $\sum_k w_k (t_k - \tau)^2 = \sum_k w_k t_k^2 - 2\tau\sum_k w_k t_k + \tau^2\sum_k w_k = \sum_k w_k t_k^2 - \tau^2$, we have $\sum_k w_k t_k^2 = \text{Spread} + \tau^2$. Substituting into the definition of convexity:
+$$
+C(i) = v^2 \sum_{k=1}^m w_k\,t_k(t_k + 1)
+     = v^2\left(\sum_{k=1}^m w_k t_k^2 + \sum_{k=1}^m w_k t_k\right)
+     = \big(\text{Spread} + \tau^2 + \tau\big)v^2.
+$$
+When $\tau_A = \tau_L = \tau$ and $v > 0$, $(\tau^2 + \tau)v^2$ is identical for assets and liabilities, leaving $C_A - C_L = (\text{Spread}_A - \text{Spread}_L)v^2$, which is positive if and only if $\text{Spread}_A > \text{Spread}_L$.
+:::
 
 ## Redington's Theory of Immunisation (Syllabus 1.8.3)
 
@@ -118,6 +146,21 @@ An insurer must pay a single liability of R$1\,000\,000$ in exactly **8 years**.
    $$C_L = 8(9)\,v^2 = 72\,v^2 = 61.7284,$$
    $$C_A = \frac{4}{9}\cdot 3(4)v^2 + \frac{5}{9}\cdot 12(13)v^2 = \left(\frac{48}{9} + \frac{780}{9}\right)v^2 = 92\,v^2 = 78.8752 > C_L.$$
    Because the asset cashflows (times 3 and 12) straddle the liability (time 8), $C_A > C_L$ holds strictly—in fact this portfolio is **full-immunised** (surplus $\ge 0$ for *all* $i > -1$!).
+:::
+
+::: {.exam-box}
+**Worked Exam Example 4.2 (Immunising an Annuity Liability via Spread — UCT `Ch14Slides`).**
+A pension fund must pay R$100\,000$ at the end of each of the next **5 years** at flat effective yield $i = 5\%$ p.a. It wishes to immunise this liability using a **1-year** zero-coupon bond (face value $Y$) and a **5-year** zero-coupon bond (face value $X$).
+1. Compute $V_L$, $\tau_L$, $\text{Spread}_L$, and $C_L$.
+2. Find $Y$ and $X$ satisfying Redington Conditions (1) and (2), and verify Condition (3) using @thm-spread-convexity.
+
+**Solution.**
+1. At $i = 5\%$: $a_{\overline{5}|} = 4.32948$, $(Ia)_{\overline{5}|} = 12.56639$:
+   $$V_L = 100\,000\,a_{\overline{5}|} = \text{R}432\,947.67, \qquad \tau_L = \frac{(Ia)_{\overline{5}|}}{a_{\overline{5}|}} = 2.90252\text{ years}.$$
+   Liability spread and convexity: $\text{Spread}_L = \sum_{k=1}^5 w_k(k - 2.90252)^2 = 1.9938$, so $C_L = (1.9938 + 2.90252^2 + 2.90252)\,1.05^{-2} = 12.0825$.
+2. Matching PV and DMT ($w_1 + w_5 = 1$ and $1 w_1 + 5 w_5 = 2.90252$) gives $w_5 = \frac{2.90252 - 1}{4} = 0.47563$ and $w_1 = 0.52437$:
+   $$Y = w_1 V_L (1.05) = \text{R}238\,375.99, \qquad X = w_5 V_L (1.05)^5 = \text{R}262\,815.63.$$
+   Asset spread: $\text{Spread}_A = 0.52437(1 - 2.90252)^2 + 0.47563(5 - 2.90252)^2 = 3.9905 > 1.9938 = \text{Spread}_L$, giving $C_A = 13.8936 > 12.0825 = C_L$ — **immunised!**
 :::
 
 ## Cashflow Number Line: Visualising Redington's Balance-Point & Straddle Principle

@@ -94,6 +94,34 @@ $$
 Subtracting $X\,s_{\overline{k}|}$ from both sides gives $L_0(1+i)^k - X\,s_{\overline{k}|} = X\,a_{\overline{n-k}|}$.
 :::
 
+### General Irregular-Interval, Escalating & Continuous Loans (UCT `CHAP9`)
+
+1. **Irregular payment dates $0 = t_0 < t_1 < \dots < t_n$** with intervals $u_k := t_k - t_{k-1}$ and payments $P_1, \dots, P_n$:
+   $$L_k = L_{k-1}(1 + i)^{u_k} - P_k = \sum_{j=k+1}^n P_j v^{t_j - t_k} = L_0(1+i)^{t_k} - \sum_{j=1}^k P_j(1+i)^{t_k - t_j}.$$
+2. **Continuous repayment** at constant rate $X$ p.a. over $[0, T]$ at force of interest $\delta$:
+   $$\frac{dL_t}{dt} = \delta L_t - X \quad \Longrightarrow \quad L_t = X\,\bar{a}_{\overline{T - t}|},$$
+   with instantaneous interest component $\delta L_t\,dt$ and instantaneous capital repayment $(X - \delta L_t)\,dt$.
+
+::: {#thm-escalating-loans}
+## Closed-Form Balances for Arithmetic & Geometric Escalating Loans (UCT `CHAP9`)
+1. **Arithmetic repayments ($P_k = k X$ for $k = 1, \dots, n$):**
+   $$L_0 = X\,(Ia)_{\overline{n}|}, \qquad L_k^{\text{prosp}} = k X\,a_{\overline{n-k}|} + X\,(Ia)_{\overline{n-k}|} \quad (0 \le k \le n).$$
+2. **Geometric repayments ($P_k = X(1+\alpha)^{k-1}$ with $\alpha \neq i$):** Let $j := \frac{i - \alpha}{1 + \alpha}$. Then:
+   $$L_0 = \frac{X}{1+\alpha}\,a_{\overline{n}|\,j}, \qquad L_k^{\text{prosp}} = X(1+\alpha)^{k-1}\,a_{\overline{n-k}|\,j}, \qquad L_k^{\text{retro}} = L_0(1+i)^k - X(1+\alpha)^{k-1}\,s_{\overline{k}|\,j}.$$
+:::
+
+::: {.proof}
+For (1), immediately after payment $k$, the remaining $(n-k)$ payments are $(k+1)X, (k+2)X, \dots, nX$ at relative times $1, 2, \dots, n-k$. Splitting each payment as $(k + r)X = k X + r X$ for $r = 1, \dots, n-k$ immediately yields $L_k^{\text{prosp}} = k X\sum_{r=1}^{n-k} v^r + X\sum_{r=1}^{n-k} r v^r = k X\,a_{\overline{n-k}|} + X\,(Ia)_{\overline{n-k}|}$.
+
+For (2), after payment $k$, the remaining payments are $X(1+\alpha)^k, X(1+\alpha)^{k+1}, \dots, X(1+\alpha)^{n-1}$ at relative times $r = 1, \dots, n-k$. Discounting at rate $i$ and noting $\frac{1+\alpha}{1+i} = \frac{1}{1+j}$:
+$$
+L_k^{\text{prosp}} = \sum_{r=1}^{n-k} X(1+\alpha)^{k+r-1}(1+i)^{-r}
+= X(1+\alpha)^{k-1}\sum_{r=1}^{n-k}\left(\frac{1+\alpha}{1+i}\right)^r
+= X(1+\alpha)^{k-1}\,a_{\overline{n-k}|\,j}.
+$$
+*(Example check: for $n=10$, $i=8\%$, $X = \text{R}10\,000$ arithmetic repayments, $L_0 = 10\,000(Ia)_{\overline{10}|} = \text{R}326\,869.13$, and after 4 payments $L_4 = 40\,000\,a_{\overline{6}|} + 10\,000(Ia)_{\overline{6}|} = \text{R}336\,376.72$ — notice $L_4 > L_0$ because early payments are smaller than interest, causing temporary negative amortisation!)*
+:::
+
 ::: {.callout-tip}
 ## When to Use Retrospective vs. Prospective in Exams (`Oct 2026 Q6`)
 - Use the **prospective method** when all remaining payments are known, identical, and exact (e.g., level instalments after a rate change).

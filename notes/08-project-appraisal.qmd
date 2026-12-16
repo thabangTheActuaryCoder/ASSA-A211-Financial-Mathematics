@@ -67,6 +67,36 @@ $$
 | **DPP** | Yes | **No** (ignores post-DPP cashflows) | No | Liquidity & break-even risk check; essential when $i_{\text{borrow}} \neq i_{\text{lend}}$ |
 | **PP** | **No** | **No** (ignores post-PP cashflows) | No | Crude liquidity screening only; never use as sole decision criterion |
 
+### Four-Regime Decision Map & Fund Performance Metrics (UCT `Ch10Slides`)
+
+When comparing two mutually exclusive conventional projects $A$ and $B$ with crossover rate $j$ (where $\text{NPV}_A(j) = \text{NPV}_B(j)$) and $\text{IRR}_A < \text{IRR}_B$ (with $A$ steeper at low rates), the optimal choice as cost of capital $i^*$ varies splits cleanly into **four regimes**:
+
+1. **$i^* < j$:** $\text{NPV}_A(i^*) > \text{NPV}_B(i^*) > 0 \implies$ **Choose $A$** (even though $\text{IRR}_B > \text{IRR}_A$!).
+2. **$j < i^* < \text{IRR}_A$:** $\text{NPV}_B(i^*) > \text{NPV}_A(i^*) > 0 \implies$ **Choose $B$** (NPV and IRR agree).
+3. **$\text{IRR}_A < i^* < \text{IRR}_B$:** Only $B$ has positive NPV $\implies$ **Choose $B$**.
+4. **$i^* > \text{IRR}_B$:** Both NPVs are negative $\implies$ **Reject both**.
+
+Closely connected to project IRR is measuring multi-period **investment fund performance** across cashflow dates $0 = t_0 < t_1 < \dots < t_n = T$ with external cashflows $C_{t_k}$ and fund values $F_{t_k}^-$ (just before $C_{t_k}$) and $F_{t_k}^+ = F_{t_k}^- + C_{t_k}$ (just after $C_{t_k}$):
+
+- **Money-Weighted Rate of Return (MWRR):** the IRR solving $F_T = F_0(1+i)^T + \sum_{k=1}^n C_{t_k}(1+i)^{T - t_k}$. Measures the **investor's** actual Rand-weighted experience, but is distorted by the timing and size of external inflows/outflows.
+- **Time-Weighted Rate of Return (TWRR):** the geometric chain of sub-period growth factors:
+  $$(1 + i_{\text{TWRR}})^T = \prod_{k=1}^n \frac{F_{t_k}^-}{F_{t_{k-1}}^+}.$$
+  Completely independent of external cashflows—making TWRR the fair benchmark for comparing **fund manager skill**.
+
+::: {.exam-box}
+**Worked Example 8.2 (TWRR vs. MWRR Manager Comparison — UCT `Ch10Slides`).**
+On 1 Jan 2006, Manager A receives R$120\,000$ and Manager B receives R$100\,000$. Each receives an extra R$10\,000$ on 1 Jan 2007 and R$10\,000$ on 1 Jan 2008. Pre-injection fund values are:
+- **Manager A:** R$130\text{k}$ (end 2006), R$135\text{k}$ (end 2007), R$180\text{k}$ (end 2008).
+- **Manager B:** R$140\text{k}$ (end 2006), R$145\text{k}$ (end 2007), R$150\text{k}$ (end 2008).
+
+**Solution.**
+- **TWRRs:**
+  $$(1 + \text{TWRR}_A)^3 = \frac{130}{120} \cdot \frac{135}{140} \cdot \frac{180}{145} = 1.296813 \implies \text{TWRR}_A = \mathbf{9.0496\%}\text{ p.a.}$$
+  $$(1 + \text{TWRR}_B)^3 = \frac{140}{100} \cdot \frac{145}{150} \cdot \frac{150}{155} = 1.309677 \implies \text{TWRR}_B = \mathbf{9.4094\%}\text{ p.a.}$$
+- **MWRRs:** Solving $F_0(1+i)^3 + 10(1+i)^2 + 10(1+i) = F_3$ yields $\text{MWRR}_A = \mathbf{9.3937\%}$ vs. $\text{MWRR}_B = \mathbf{8.4087\%}$!
+- **Why does $\text{MWRR}_A > \text{MWRR}_B$ even though $\text{TWRR}_B > \text{TWRR}_A$?** Manager B earned its huge $+40\%$ return in Year 1 on a *smaller* balance (R$100\text{k}$) and weak returns after the R$20\text{k}$ injections arrived, whereas Manager A earned its strongest return ($+24.1\%$) in Year 3 on its *largest* balance (R$145\text{k}$)!
+:::
+
 ::: {.callout-warning}
 ## ASSA Past-Paper & Examiner's Report Insights (2019–2026)
 - **NEVER interpolate DPP when an exact closed-form solution exists (`Sep 2025 Q8`):** Examiners gave an explicit zero-tolerance warning: *"In part (i) **interpolation is NOT an acceptable method** for calculating the discounted payback period (DPP). Interpolation should only be used when a mathematical solution does not exist."* Solve $(1+i)^{-t^*}$ or $e^{-\delta t^*}$ directly via logarithms!

@@ -1,0 +1,61 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+
+\setlecturefooter{Lecture 10: MCQ \& Directional Question Patterns}
+
+\begin{document}
+
+\assatitleframe
+  {PART III: EXAM TECHNIQUE \quad|\quad LECTURE 10 OF 10}
+  {MCQ \& Objective / Directional\\Question Patterns}
+  {8 universal distractor traps, fast elimination laws, and ASSA ``No Further Calculations'' rules}
+  {ASSA Subject A211 — Full Syllabus \& Zero-Partial-Credit Mastery}
+  {ASSA Subject A211: Financial Mathematics \quad|\quad Khalanga Actuarial Series (2027)}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{The 8 universal MCQ \& distractor patterns \hfill \exambadge{Elimination Rules}}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabularx}{\textwidth}{@{}clXX@{}}
+    \toprule
+    \textbf{\#} & \textbf{Topic} & \textbf{Engineered Distractor Trap} & \textbf{Instant Elimination Rule} \\
+    \midrule
+    1 & Interest Rates & Swapping $i^{(p)}$ / $d^{(p)}$ / $\delta$; real vs.\ money & Enforce $d < d^{(p)} < \delta < i^{(p)} < i$; lower $\delta(t) \implies$ higher PV \\
+    2 & Annuities & Off by $(1+i)$ or $v$; ${}_{m|}a$ vs.\ ${}_{m|}\ddot{a}$ & Check option ratios ($\times(1+i)$); draw 3 ticks $(0, m, m+1)$ \\
+    3 & Term Structure & Spot $y_r$ used instead of forward $f_{t,r}$ & Upward curve $\implies yc_n < y_n < f_{n-1,1}$; $P < 100 \implies \mathrm{GRY} > D$ \\
+    4 & Immunisation & Confusing $\tau$ with $\nu = v\tau$; ignoring $C_A < C_L$ & $\tau_A=\tau_L, C_A < C_L \implies$ \alert{loss on ANY small shift} \\
+    5 & Loans \& APR & $I_k = iL_k$ instead of $iL_{k-1}$; flat rate vs.\ APR & $\mathrm{APR} \approx 2\,i_{\mathrm{flat}}$ eliminates flat-rate traps instantly \\
+    6 & Bonds \& Tax & CGT on capital loss; ignoring early-exit gain/loss & Early exit at $R$: capital loss $\implies$ lower yield; gain $\implies$ higher \\
+    7 & Equities & $D_0/(i-g)$ missing $(1+g)$; wrong $h$ shift & Check ex-div vs.\ cum-div; accumulate by $(1+i)^{1-h}$ \\
+    8 & Projects / Funds & Shorter DPP $\neq$ higher NPV; TWRR vs.\ MWRR & Equal total inflows $\implies$ earlier inflows = higher IRR \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{ASSA ``No Further Calculations Required'' invariant laws \hfill \exambadge{2021--2026 Sittings}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Rates, Bonds \& Yield Curves}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Par yield vs.\ GRY (\emph{Apr 2026 Q4(iii)}):} Par-redeemed bond with $P < 100$ and $D \ge yc_n \implies \mathrm{GRY} > D \ge yc_n$.
+          \item \textbf{Early exit at $R$ (\emph{Oct 2026 Q7(ii)}):} Capital loss ($P > R$) sold early at $R \implies$ \alert{yield falls}; capital gain ($P < R$) sold early $\implies$ yield rises.
+          \item \textbf{Index-linked vs.\ Fixed (\emph{Nov 2022 Q5}):} Rising/high inflation favors index-linked; deflation/low inflation favors fixed-interest.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Immunisation, Projects \& Funds}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Immunisation loss (\emph{May 2022 Q4(iv)}):} $\tau_A = \tau_L$ with $C_A < C_L \implies$ loss for \alert{both} $+\Delta i$ and $-\Delta i$. $\tau_A > \tau_L \implies$ loss if yields rise.
+          \item \textbf{Timing dominance (\emph{May 2023 Q9(iii)}):} Equal outlay \& total inflows $\implies$ front-loaded project strictly dominates on NPV and IRR for all $i > 0$.
+          \item \textbf{MWRR vs.\ TWRR:} Big inflow before strong year $\implies \mathrm{MWRR} > \mathrm{TWRR}$; before weak year $\implies \mathrm{MWRR} < \mathrm{TWRR}$.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

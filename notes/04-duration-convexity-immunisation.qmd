@@ -2,6 +2,7 @@
 
 ::: {.chapter-meta}
 [ASSA Syllabus 1.8]{.assa-pill}
+[2019 Notes: CM1 Ch. 14]{.assa-pill .assa-pill-slate}
 [numpy · scipy · matplotlib]{.assa-pill .assa-pill-teal}
 [[Lecture Slides (PDF)](slides-pdf/L04_Duration_Convexity_Immunisation.pdf)]{.assa-pill .assa-pill-slate}
 :::
@@ -89,6 +90,14 @@ Hence for all sufficiently small $\Delta i \neq 0$, $S(i_0 + \Delta i) \approx \
 2. **Dynamic rebalancing required:** As time passes and interest rates fluctuate, asset and liability durations drift apart, requiring ongoing trading (incurring transaction costs and tax).
 3. **Asset availability:** Long-dated fixed-interest assets with sufficiently high duration/convexity may not exist in the market (especially in emerging bond markets).
 4. **Uncertain cashflows & default risk:** Redington assumes fixed, default-free cashflows; callable bonds, inflation-linked liabilities, or mortality/lapse uncertainty break deterministic matching.
+
+::: {.callout-warning}
+## ASSA Past-Paper & Examiner's Report Insights (2019–2026)
+- **Check ALL THREE Redington conditions (`Sep 2025 Q4/Q5`, `Nov 2024 Q4`, `May 2024 Q4`):** In `Sep 2025`, many candidates solved for an unknown asset term $m$ using *only* the PV equation without verifying that $m$ simultaneously satisfies **Condition 2 (Duration/DMT)** and **Condition 3 (Convexity)**! Always verify all three explicitly.
+- **Do NOT mislabel $V''(i)$ as Convexity (`May 2024 Q4/Q5`, `Apr 2026 Q5`):** Calculating $V_A''(i) > V_L''(i)$ is valid to prove Redington Condition 3 (when $V_A = V_L$), **but** examiners penalise labelling $V''(i)$ itself as "Convexity" (convexity is $C = V''(i)/V(i)$) or writing only the numerator $\sum t_k c_k v^{t_k}$ as "DMT" without dividing by $P(i)$!
+- **Reverse-engineering missing cashflows (`Oct 2026 Q5`):** ASSA loves "data corruption" problems where DMT, PV, and volatility are given and you must recover unknown asset/liability amounts or maturities algebraically.
+- **Stay strictly on-prompt (`May 2023 Q7`):** Do not volunteer immunisation commentary if a question only asks about DMT/volatility of a single stream—and when cashflows are half-yearly, work consistently in **half-years** (converting DMT back to years by dividing by 2 at the end) to avoid fractional-exponent mistakes!
+:::
 
 ::: {.exam-box}
 **Worked Exam Example 4.1 (Constructing a Redington-Immunised Portfolio).**

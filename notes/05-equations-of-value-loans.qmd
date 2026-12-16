@@ -2,6 +2,7 @@
 
 ::: {.chapter-meta}
 [ASSA Syllabus 2.1 & 2.2.1]{.assa-pill}
+[2019 Notes: CM1 Ch. 10–11]{.assa-pill .assa-pill-slate}
 [numpy · scipy · pandas · matplotlib]{.assa-pill .assa-pill-teal}
 [[Lecture Slides (PDF)](slides-pdf/L05_Equations_of_Value_Loans.pdf)]{.assa-pill .assa-pill-slate}
 :::
@@ -94,9 +95,18 @@ Subtracting $X\,s_{\overline{k}|}$ from both sides gives $L_0(1+i)^k - X\,s_{\ov
 :::
 
 ::: {.callout-tip}
-## When to Use Retrospective vs. Prospective in Exams
-- Use the **prospective method** when all remaining payments are known and regular (e.g., level instalments after a rate change).
-- Use the **retrospective method** when past payments are known, especially if the final payment is irregular (a smaller "drop" payment) or if past rates changed while future payments are still unknown!
+## When to Use Retrospective vs. Prospective in Exams (`Oct 2026 Q6`)
+- Use the **prospective method** when all remaining payments are known, identical, and exact (e.g., level instalments after a rate change).
+- Use the **retrospective method** when past payments are known—especially if (1) the **final payment is irregular** (a smaller "drop" payment), or (2) instalments have been **rounded to the nearest cent**, which causes small rounding discrepancies to distort prospective valuation if you blindly assume all remaining instalments equal the rounded figure!
+- **Shape of Capital vs. Interest Curves (`Oct 2026 Q6`):** For a level-instalment loan $X$, the capital component $C_k = X v^{n-k+1}$ is **increasing and convex** (exponential growth at rate $i$), while the interest component $I_k = X(1 - v^{n-k+1})$ is **decreasing and concave**, with $I_k + C_k = X$ constant throughout.
+:::
+
+::: {.callout-warning}
+## ASSA Past-Paper & Examiner's Report Insights (2019–2026)
+- **Deferred study/development loans (`Apr 2026 Q6`, `May 2024 Q5`):** When repayments begin *after* a grace period (e.g., 3-year degree or construction period), remember that **interest still accumulates during the grace period**! Either accumulate $L_0$ forward to the start of the repayment annuity or discount the annuity back by $v^m$ — never forget the deferral factor!
+- **Rate resets & refinancing (`May 2024 Q2 & Q5/Q6`, `Nov 2024 Q5`):** A very common error in `May 2024` was using the **old** interest rate instead of the **new** rate when computing the revised repayment $M'$ from the balance $L_k$. Always compute $L_k$ at the **old** rate first, then set $L_k = M'\,a_{\overline{n-k}|\,i_{\text{new}}}$!
+- **Linear interpolation for APR/yield (`2019 Notes CM1-10`):** When solving an equation of value without a financial solver, bracket the root with two trial rates $i_1 < i_2$ where $f(i_1)$ and $f(i_2)$ have opposite signs:
+  $$i \approx i_1 + \frac{f(i_1)}{f(i_1) - f(i_2)}(i_2 - i_1).$$
 :::
 
 ### Flat Rate of Interest vs. Annual Percentage Rate (APR)

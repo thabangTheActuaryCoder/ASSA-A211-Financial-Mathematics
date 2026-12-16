@@ -2,6 +2,7 @@
 
 ::: {.chapter-meta}
 [ASSA Syllabus 2.2.5]{.assa-pill}
+[2019 Notes: CM1 Ch. 13]{.assa-pill .assa-pill-slate}
 [numpy · scipy · matplotlib]{.assa-pill .assa-pill-teal}
 [[Lecture Slides (PDF)](slides-pdf/L07_Equities_Property_Inflation.pdf)]{.assa-pill .assa-pill-slate}
 :::
@@ -55,6 +56,25 @@ If dividends are paid **$p$-thly** (e.g., semi-annually) with constant annual gr
 $$
 P_0 = \frac{D}{i - g} \cdot \frac{i}{i^{(p)}}.
 $$
+
+### Shares Purchased at a Non-Dividend Date (`Apr 2026 Q8`)
+
+When a share is bought at time $t = 0$ and the **next dividend $D_{\text{next}}$ is due in $h \in (0, 1)$ years** (e.g., 4 months from now, $h = 1/3$), with subsequent annual dividends growing at rate $g < i$:
+
+$$
+P_0 = D_{\text{next}}\,v^h + D_{\text{next}}(1+g)\,v^{h+1} + D_{\text{next}}(1+g)^2\,v^{h+2} + \dots
+    = v^h\,\frac{D_{\text{next}}}{1 - \frac{1+g}{1+i}}
+    = (1 + i)^{1 - h}\,\frac{D_{\text{next}}}{i - g}.
+$$
+
+Equivalently, value the share at the moment **one year before $D_{\text{next}}$** (giving $D_{\text{next}}/(i - g)$) and accumulate forward by $(1 - h)$ years!
+
+::: {.callout-warning}
+## ASSA Past-Paper & Examiner's Report Insights (2019–2026)
+- **Share purchased between dividend dates (`Apr 2026 Q8`):** Examiners reported that candidates understood Gordon Growth in theory, *"but struggled to construct the first-principles equation for the cashflows of a share purchased at a non-dividend date."* Always write the explicit first three terms $D_{\text{next}} v^h + D_{\text{next}}(1+g)v^{h+1} + \dots$ and factor out $D_{\text{next}} v^h$!
+- **Ex-dividend price & implied growth (`May 2024 Q7`):** Check whether a quoted share price is **ex-dividend** (just *after* $D_0$ is paid, so $P_0 = \frac{D_0(1+g)}{i - g}$) or **cum-dividend** (just *before* $D_0$ is paid, so $P_0 = D_0 + \frac{D_0(1+g)}{i - g}$).
+- **Marking with error (`Apr 2026 Q8`, `Nov 2023 Q7`):** Even if an initial timing exponent is off by 1 period, ASSA examiners award **full follow-through marks** if you solve your own equation of value consistently—never abandon a multi-part valuation question!
+:::
 
 ## Valuation of Commercial & Freehold Property (Syllabus 2.2.5)
 

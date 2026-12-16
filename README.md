@@ -35,6 +35,7 @@ Comprehensive study notes, formal derivations, worked exam-style examples, Pytho
 | `L06_Bonds_Fixed_Interest_Taxation` | Part II: Equation of Value | 2.2.2 – 2.2.4 | Makeham's formula, running & redemption yield, income tax & CGT, optional redemption bounds, index-linked bonds | [PDF](./pdf/L06_Bonds_Fixed_Interest_Taxation.pdf) |
 | `L07_Equities_Property_Inflation` | Part II: Equation of Value | 2.2.5 | Ordinary shares (Gordon & variable growth), property rent reviews, real vs. nominal valuation | [PDF](./pdf/L07_Equities_Property_Inflation.pdf) |
 | `L08_Project_Appraisal` | Part II: Equation of Value | 2.3 | NPV, accumulated profit (equal & unequal borrow/lend rates), IRR, payback & discounted payback | [PDF](./pdf/L08_Project_Appraisal.pdf) |
+| `L09_Past_Paper_Mastery_2019_2026` | Part III: Past-Paper Mastery | 2019–2026 ASSA Exams & 2019 CM1 Ch. 2–14 | Crosswalk, 10 Examiner's Report golden rules, and high-difficulty 2025–2026 ASSA walkthroughs | [PDF](./pdf/L09_Past_Paper_Mastery_2019_2026.pdf) |
 
 ## Building Locally
 

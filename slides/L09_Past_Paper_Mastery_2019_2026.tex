@@ -1,0 +1,77 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+
+\setlecturefooter{Lecture 9: ASSA Past-Paper Mastery (2019--2026)}
+
+\begin{document}
+
+\assatitleframe
+  {PART III: EXAM TECHNIQUE \quad|\quad LECTURE 9 OF 9}
+  {ASSA Past-Paper Mastery\\(2019--2026)}
+  {2019 CM1 crosswalk, top 10 ASSA Examiner's Report pitfalls, and high-difficulty 2025--2026 walkthroughs}
+  {ASSA Subject A211 — Full 2027 Syllabus \& 2019--2026 Sittings}
+  {ASSA Subject A211: Financial Mathematics \quad|\quad Khalanga Actuarial Series (2027)}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Top 10 ASSA Examiner's Report rules (2019--2026) \hfill \exambadge{Exam Technique}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \begin{enumerate}
+        \item \textbf{Never leave blanks:} examiners mark with error across multi-part questions.
+        \item \textbf{Show integration algebra:} never write only a calculator integral for $\delta(t)$.
+        \item \textbf{Never interpolate DPP} when a closed-form log solution exists (\emph{Sep 2025 Q8}).
+        \item \textbf{Re-run Capital Gains Test} whenever yield or tax changes (\emph{May 2024 Q6, Oct 2026 Q7}).
+        \item \textbf{CPI lags do NOT cancel} (\emph{Apr 2026 Q7}): separate known historical vs.\ projected CPI.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \begin{enumerate}
+        \setcounter{enumi}{5}
+        \item \textbf{Verify all 3 Redington conditions} and don't label $V''(i)$ as convexity (\emph{May 2024, Sep 2025}).
+        \item \textbf{Use forward rates $f_{t,r}$}—not spot rates—for future investments (\emph{May 2023 Q6}).
+        \item \textbf{Master all 4 increasing-annuity proofs,} especially $\Iannbar{n}$ (\emph{Apr 2026 Q3}).
+        \item \textbf{Start definitions with the formula:} e.g.\ $yc_n = (1-v(n))/\sum v(k)$ (\emph{Oct 2026 Q4}).
+        \item \textbf{Match frequency to factor:} annual rate with $\annp{n}{p}$, or sub-period rate $j = \ip/p$.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+\begin{frame}[t]{Hardest 2025--2026 ASSA question traps \hfill \exambadge{2025--2026 Sittings}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{$\rho(t) = c\,\delta(t)$ substitution (\emph{Apr 2026 Q2})}
+        \footnotesize
+        $\delta(t) = 0.07 + 0.002t$, $\rho(t) = 140 + 4t = 2\,000\,\delta(t)$ on $[0, 8]$:
+        \[
+          \mathrm{AV}_8 = 2\,000\bigl(e^{\int_0^8 \delta(s)\,ds} - 1\bigr) = 2\,000(e^{0.624} - 1) = \mathbf{R1\,732.76}.
+        \]
+      \end{block}
+      \begin{block}{Par yield = Spot rate (\emph{Oct 2026 Q4})}
+        \footnotesize
+        $yc_n = y_n \iff n = 1$ \textbf{or} the yield curve is flat ($y_1 = y_2 = \dots = y_n$).
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Index-linked lag (\emph{Apr 2026 Q7})}
+        \footnotesize
+        $6$-month lag ($Q_{-0.5}=110$, $Q_0=113.3$, $e=5\%$, $r=3\%$):
+        \[
+          \frac{Q_0}{Q_{-0.5}}(1+e)^{-0.5} = 1.005168 \neq 1 \implies P = \mathbf{R102.44}.
+        \]
+      \end{alertblock}
+      \begin{block}{Non-dividend-date equity (\emph{Apr 2026 Q8})}
+        \footnotesize
+        Next dividend $D_{\mathrm{next}}$ in $h \in (0,1)$ years, growth $g < i$:
+        \[
+          P_0 = v^h \frac{D_{\mathrm{next}}}{1 - \frac{1+g}{1+i}} = (1+i)^{1-h}\frac{D_{\mathrm{next}}}{i - g}.
+        \]
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

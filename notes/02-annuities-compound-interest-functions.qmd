@@ -2,6 +2,7 @@
 
 ::: {.chapter-meta}
 [ASSA Syllabus 1.5 – 1.6]{.assa-pill}
+[2019 Notes: CM1 Ch. 7–9]{.assa-pill .assa-pill-slate}
 [numpy · scipy · pandas · matplotlib]{.assa-pill .assa-pill-teal}
 [[Lecture Slides (PDF)](slides-pdf/L02_Annuities_Compound_Interest_Functions.pdf)]{.assa-pill .assa-pill-slate}
 :::
@@ -151,6 +152,14 @@ $$
 - **Geometric progression** $C, C(1+g), C(1+g)^2, \dots, C(1+g)^{n-1}$ at $t=1,\dots,n$:
   $$\text{PV} = \frac{C}{1+g}\sum_{k=1}^n \left(\frac{1+g}{1+i}\right)^k = \frac{C}{1+g}\,a_{\overline{n}|\,i^*}, \qquad \text{where } i^* = \frac{i - g}{1 + g}.$$
   If $i = g$, every term equals $\frac{C}{1+i}$, so $\text{PV} = \frac{n\,C}{1+i}$.
+
+::: {.callout-warning}
+## ASSA Past-Paper & Examiner's Report Insights (2019–2026)
+- **First-principles proof of $(I\bar{a})_{\overline{n}|}$ (`Apr 2026 Q3` — worst-answered question in the paper!):** Candidates were asked to derive $(I\bar{a})_{\overline{n}|} = \frac{\ddot{a}_{\overline{n}|} - n v^n}{\delta}$ from first principles by writing $\int_0^1 1\,v^t\,dt + \int_1^2 2\,v^t\,dt + \dots + \int_{n-1}^n n\,v^t\,dt$ and evaluating each sub-integral $\int_{k-1}^k v^t\,dt = v^{k-1}\bar{a}_{\overline{1}|} = v^{k-1}\frac{1-v}{\delta}$. Many candidates left it blank—master **all four** derivations in @thm-increasing-annuities!
+- **$p$-thly advance savings accounts (`Oct 2026 Q3`):** For R$103$ per quarter in advance at $i^{(2)} = 6\%$, convert directly to $d^{(4)} = 4\big(1 - (1.03)^{-1/2}\big)$ and remember that $103 \times 4 = \text{R}412$ is the **annual** payment rate feeding into $\ddot{s}_{\overline{30}|}^{(4)}$ (a classic error in `May 2023 Q5` was pairing the *per-period* payment with the *annual* annuity factor!).
+- **Escalating cashflows (`Nov 2023 Q7`, `May 2023 Q5`):** Examiners flag two recurring mistakes: (1) starting geometric growth one year too early (draw the timeline $t=0,1,2,\dots$ first!), and (2) failing to define every symbol ($v, i, d, \delta$) when a proof asks you to derive an annuity formula from first principles.
+- **Integration by parts (`Nov 2019`):** Double-check the sign of $\left[-\frac{t e^{-\delta t}}{\delta}\right]_0^n + \frac{1}{\delta}\int_0^n e^{-\delta t}\,dt$ when deriving $(\bar{I}\bar{a})_{\overline{n}|}$ or valuing continuous linear cashflows $\rho(t) = a + bt$.
+:::
 
 ::: {.exam-box}
 **Worked Exam Example 2.1 (Deferred Continuous & Increasing Cashflow Stream).**

@@ -2,6 +2,7 @@
 
 ::: {.chapter-meta}
 [ASSA Syllabus 2.3]{.assa-pill}
+[2019 Notes: CM1 Ch. 12]{.assa-pill .assa-pill-slate}
 [numpy · scipy · pandas · matplotlib]{.assa-pill .assa-pill-teal}
 [[Lecture Slides (PDF)](slides-pdf/L08_Project_Appraisal.pdf)]{.assa-pill .assa-pill-slate}
 :::
@@ -65,6 +66,16 @@ $$
 | **IRR** | Yes | Yes | No (scale & crossover conflicts) | Intuitive percentage hurdle check on conventional standalone projects |
 | **DPP** | Yes | **No** (ignores post-DPP cashflows) | No | Liquidity & break-even risk check; essential when $i_{\text{borrow}} \neq i_{\text{lend}}$ |
 | **PP** | **No** | **No** (ignores post-PP cashflows) | No | Crude liquidity screening only; never use as sole decision criterion |
+
+::: {.callout-warning}
+## ASSA Past-Paper & Examiner's Report Insights (2019–2026)
+- **NEVER interpolate DPP when an exact closed-form solution exists (`Sep 2025 Q8`):** Examiners gave an explicit zero-tolerance warning: *"In part (i) **interpolation is NOT an acceptable method** for calculating the discounted payback period (DPP). Interpolation should only be used when a mathematical solution does not exist."* Solve $(1+i)^{-t^*}$ or $e^{-\delta t^*}$ directly via logarithms!
+- **Discrete vs. continuous DPP (`May 2023 Q9`, `Sep 2025 Q8`):**
+  - For **continuous** cashflows, $t^*$ is a continuous real number solving $\text{PV}(t^*) = 0$.
+  - For **discrete** cashflows (e.g., annual lump sums), the DPP is the **first discrete cashflow time $t_k$** at which the cumulative discounted balance turns $\ge 0$ (do *not* linearly interpolate between annual lump-sum dates!).
+- **Meaning of DPP & unequal rates (`Sep 2025 Q8`, `Oct 2026 Q8`):** At $t = \text{DPP}$, the accumulated loan balance at the borrowing rate $i_1$ is **exactly zero** (or turns positive on that discrete date). From that moment onward, the project switches from paying $i_1$ to earning the reinvestment rate $i_2$.
+- **Scaling & detail discipline (`Oct 2026 Q8`):** In multi-unit commercial developments (e.g., 30 apartments + 1 common area), verify every per-unit cashflow is multiplied by the unit count before building the equation of value, and watch whether a quoted rate is **continuous** ($\delta = 3.4\%$ in `May 2023 Q9`) vs. **effective** ($i$) vs. **quarterly nominal** ($i^{(4)} = 8.9\%$ in `Oct 2026 Q8`).
+:::
 
 ::: {.exam-box}
 **Worked Exam Example 8.1 (Unequal Borrowing & Lending Rates + Crossover Comparison).**

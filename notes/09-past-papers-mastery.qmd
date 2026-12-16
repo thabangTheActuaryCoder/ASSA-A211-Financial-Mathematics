@@ -1,0 +1,152 @@
+# ASSA Past-Paper Mastery (2019–2026) {#sec-past-papers}
+
+::: {.chapter-meta}
+[2019–2026 ASSA Exams]{.assa-pill}
+[2019 Notes: CM1 Ch. 2–14]{.assa-pill .assa-pill-slate}
+[numpy · scipy · matplotlib]{.assa-pill .assa-pill-teal}
+[[Lecture Slides (PDF)](slides-pdf/L09_Past_Paper_Mastery_2019_2026.pdf)]{.assa-pill .assa-pill-slate}
+:::
+
+Passing ASSA Subject A211 on the first attempt requires pairing **core theoretical mastery** (aligned to the **2019 CM1 Financial Mathematics notes** and the **2027 ASSA A211 Syllabus**) with **surgical exam technique** tuned to how ASSA examiners actually set questions and award marks [@assa2027a211].
+
+## Crosswalk: 2019 CM1 Notes $\leftrightarrow$ 2027 ASSA Syllabus $\leftrightarrow$ Past Papers
+
+Every Financial Mathematics chapter in the **2019 CM1 Core Reading (Chapters 2–14)** maps cleanly into this book and recurs predictably across the **2019–2026 ASSA A211 exam sittings**:
+
+| Book Chapter | 2019 Notes (CM1) | 2027 ASSA Syllabus | High-Frequency ASSA Past-Paper Appearances (2019–2026) |
+| :--- | :--- | :--- | :--- |
+| **Ch. 1:** Cashflows & Interest Rates | Ch. 2, 3, 4, 5, 6 | 1.1 – 1.4 | `Oct 2026 Q1–Q2`, `Apr 2026 Q1–Q2`, `Nov 2024 Q1–Q2`, `May 2024 Q1`, `Nov 2023 Q1–Q2 & Q4`, `May 2023 Q1–Q3`, `Sep 2020`, `Nov 2019` |
+| **Ch. 2:** Annuities & Compound Interest | Ch. 7, 8, 9 | 1.5 – 1.6 | `Oct 2026 Q3`, `Apr 2026 Q3` *(proof of $(I\bar{a})_{\overline{n}|}$)*, `Nov 2023 Q7`, `May 2023 Q4–Q5`, `Nov 2019` |
+| **Ch. 3:** Term Structure of Interest Rates | Ch. 14 (Part 1) | 1.7 | `Oct 2026 Q4` *(par yield = spot rate)*, `Apr 2026 Q4`, `Nov 2024 Q3`, `May 2024 Q3`, `May 2023 Q6` |
+| **Ch. 4:** Duration, Convexity & Immunisation | Ch. 14 (Part 2) | 1.8 | `Oct 2026 Q5`, `Apr 2026 Q5`, `Sep 2025 Q4/Q5`, `Nov 2024 Q4`, `May 2024 Q4`, `Nov 2023 Q5`, `May 2023 Q7` |
+| **Ch. 5:** Equations of Value & Loans | Ch. 10, 11 | 2.1, 2.2.1 | `Oct 2026 Q6` *(capital/interest graph)*, `Apr 2026 Q6`, `Nov 2024 Q5`, `May 2024 Q2 & Q5`, `Nov 2023 Q6`, `May 2023 Q8` |
+| **Ch. 6:** Bonds, Tax & Index-Linked | Ch. 13 (Part 1) | 2.2.2 – 2.2.4 | `Oct 2026 Q7` *(capital loss)*, `Apr 2026 Q7` *(CPI lag)*, `May 2024 Q6` *(CGT switch)*, `May 2023 Q8` |
+| **Ch. 7:** Equities, Property & Inflation | Ch. 13 (Part 2) | 2.2.5 | `Apr 2026 Q8` *(non-dividend date)*, `May 2024 Q7` *(profit/dividend/growth)*, `Nov 2023 Q7` |
+| **Ch. 8:** Project Appraisal | Ch. 12 | 2.3 | `Oct 2026 Q8` *(30 apartments)*, `Sep 2025 Q8` *(exact DPP, no interpolation)*, `May 2023 Q9` *(continuous rate)* |
+
+## Ten Golden Rules from ASSA Examiner's Reports (2019–2026)
+
+Reading across 16 consecutive ASSA A211 Examiner's Reports reveals the exact same ten exam-technique rules distinguishing passes from borderline fails:
+
+1. **Follow-through ("marking with error") is generous — never leave blanks:** ASSA examiners explicitly mark consistently with your earlier figures if a multi-part question builds on part (i). Even if your initial equation of value has a timing slip, completing the algebra and numerical evaluation earns most of the remaining marks (`Apr 2026 Q7–Q8`, `Nov 2024`, `May 2024`).
+2. **Never skip algebraic integration steps:** For $\delta(t)$ questions (`Nov 2023 Q4`, `Nov 2024 Q2`, `Apr 2026 Q2`, `Oct 2026 Q2`), writing only a final numerical integral from a calculator forfeits method marks. Always show the piecewise accumulation factor $A(0, t)$ explicitly and verify continuity at every boundary!
+3. **Never interpolate DPP when a closed-form log solution exists:** Explicitly prohibited in `Sep 2025 Q8`. Reserve linear interpolation strictly for equations of value without closed-form roots (e.g., IRR of multi-cashflow projects or bond GRY).
+4. **Always re-run the Capital Gains Test $(1-t_1)D/R \lessgtr i^{(p)}$:** Whenever the yield, coupon tax rate, or investor changes between sub-parts (`May 2024 Q6`, `Oct 2026 Q7`), test again—and carry your capital-gain vs. capital-loss conclusion explicitly into optional redemption bounds.
+5. **Never assume CPI indexation lags cancel out:** In `Apr 2026 Q7` (one of the worst-answered questions), candidates wrongly cancelled the CPI lag once inflation became constant. Separate payments with *known historical* reference CPI from those with *projected future* CPI, and preserve the exact $(1+e)^{-L}$ lag factor.
+6. **Verify all three Redington conditions and label derivatives accurately:** Never stop at PV matching (`Sep 2025`), and never label $V''(i)$ as "convexity" without dividing by $V(i)$ (`May 2024`, `Apr 2026 Q5`).
+7. **Distinguish forward rates from spot rates:** Future investments starting at $t > 0$ accumulate at forward rates $f_{t,r}$, never spot rates (`May 2023 Q6`, `May 2024 Q3`).
+8. **Know the four first-principles proofs cold:** Be ready to prove $(Ia)_{\overline{n}|}$, $(I\ddot{a})_{\overline{n}|}$, $(I\bar{a})_{\overline{n}|}$ (`Apr 2026 Q3` — worst-answered question!), and $(\bar{I}\bar{a})_{\overline{n}|}$ defining every symbol ($v, i, d, \delta$).
+9. **Respect command verbs & bookwork precision:** Do not paste generic lists when a question asks to *describe in context* (`May 2024 Q1`, `May 2019`); for par-yield/spot-rate definitions (`Oct 2026 Q4`), start by writing the exact mathematical formula before explaining in words.
+10. **Match payment frequency to annuity factor:** Pair **annual** cashflow rates with $a_{\overline{n}|}^{(p)}$ (which pays $1/p$ per sub-period, totalling $1$ per year), or work directly in sub-periods using the effective $p$-thly rate $j = i^{(p)}/p$ (`Oct 2026 Q3`, `May 2023 Q5 & Q7`).
+
+## High-Difficulty Past-Paper Mastery Walkthroughs
+
+### Walkthrough A: The $\rho(t) = c\,\delta(t)$ Substitution Trick (`Apr 2026 Q2` Archetype)
+
+::: {.exam-box}
+**Problem.** Over $t \in [0, 8]$, the force of interest is $\delta(t) = 0.07 + 0.002t$ and a continuous cashflow is received at rate $\rho(t) = 140 + 4t$ per annum. Find the exact accumulated value at $t = 8$.
+
+**Solution.**
+Observe the exact proportionality: $\rho(t) = 140 + 4t = 2\,000(0.07 + 0.002t) = 2\,000\,\delta(t)$.
+First compute the cumulative force integral from $t$ to $8$:
+$$
+\int_0^8 \delta(s)\,ds = \Big[0.07s + 0.001s^2\Big]_0^8 = 0.56 + 0.064 = 0.624.
+$$
+Now compute the accumulated value at $t = 8$ directly using $\frac{d}{dt}\exp\!\left(\int_t^8 \delta(s)\,ds\right) = -\delta(t)\exp\!\left(\int_t^8 \delta(s)\,ds\right)$:
+$$
+\text{AV}_8 = \int_0^8 2\,000\,\delta(t)\exp\!\left(\int_t^8 \delta(s)\,ds\right)dt
+= 2\,000\left[-\exp\!\left(\int_t^8 \delta(s)\,ds\right)\right]_0^8
+= 2\,000\big(e^{0.624} - 1\big) = \text{R}1\,732.76.
+$$
+*(Zero integration by parts needed—spotting $\rho(t) = c\,\delta(t)$ saves 5 full minutes in the exam!)*
+:::
+
+### Walkthrough B: Index-Linked Bond with Lag (`Apr 2026 Q7` Archetype)
+
+::: {.exam-box}
+**Problem.** On 1 January 2026 ($t = 0$), an investor buys a 2-year index-linked bond of R$100$ nominal paying annual real coupons of $4\%$ in arrears and redeemed at par, with a **6-month indexation lag** ($L = 0.5$). The base CPI at issue (6 months prior to issue) was $Q(-0.5) = 110.0$, the CPI on 1 January 2026 is $Q(0) = 113.3$, and CPI is projected to grow at $e = 5\%$ p.a. effective from 1 January 2026 onward. Calculate the price $P$ to give a **real effective yield of $r = 3\%$ p.a.**
+
+**Solution.**
+Notice $t - 0.5 > 0$ for both $t = 1$ ($t - 0.5 = 0.5$) and $t = 2$ ($t - 0.5 = 1.5$), so future CPI applies to both, with exact nominal cashflows:
+- At $t = 1$: $C_1^{\text{nom}} = 4 \times \frac{Q(0.5)}{Q(-0.5)} = 4 \times \frac{113.3(1.05)^{0.5}}{110.0} = \text{R}4.22164$.
+- At $t = 2$: $C_2^{\text{nom}} = 104 \times \frac{Q(1.5)}{Q(-0.5)} = 104 \times \frac{113.3(1.05)^{1.5}}{110.0} = \text{R}115.25069$.
+
+To value in **real** terms, deflate each nominal cashflow by $Q(t)/Q(0) = (1.05)^t$ (equivalently, discount nominal cashflows at the nominal yield $1 + i = (1.03)(1.05) = 1.0815$):
+$$
+P = \frac{4.22164}{1.0815} + \frac{115.25069}{(1.0815)^2}
+  = \underbrace{\frac{113.3}{110.0}\,(1.05)^{-0.5}}_{1.005168 \neq 1!}\Big(4\,v_{3\%} + 104\,v_{3\%}^2\Big)
+  = \text{R}102.44.
+$$
+Observe that $\frac{Q(0)}{Q(-0.5)}(1+e)^{-0.5} = \frac{113.3}{110.0}(1.05)^{-0.5} = 1.005168 \neq 1$: because actual historical 6-month inflation ($3.0\%$) exceeded projected 6-month inflation ($1.05^{0.5} - 1 = 2.47\%$), the lag **does NOT cancel**!
+:::
+
+## Python Verification of Past-Paper Mastery Walkthroughs
+
+```{python}
+#| label: fig-past-paper-diagnostics
+#| fig-cap: "Left: Visual verification of Walkthrough A (Apr 2026 Q2 archetype), comparing exact substitution AV_8 = 2000*(exp(0.624)-1) against numerical quadrature. Right: Effect of indexation lag L on real bond price (Walkthrough B, Apr 2026 Q7 archetype) as future inflation e varies from 2% to 10%, demonstrating why lag erosion does not cancel."
+
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import quad
+
+CRIMSON = "#C31330"
+SLATE_DEEP = "#2B3448"
+SLATE = "#4E5A7A"
+TEAL = "#1B7A78"
+GOLD = "#C98A2B"
+
+# --- Verify Walkthrough A ---
+def delta_a(t): return 0.07 + 0.002 * t
+def rho_a(t): return 140.0 + 4.0 * t
+
+av_exact = 2000.0 * (np.exp(0.624) - 1.0)
+av_quad, _ = quad(lambda t: rho_a(t) * np.exp(quad(delta_a, t, 8.0)[0]), 0.0, 8.0)
+
+# --- Verify Walkthrough B ---
+Q_base, Q0, e_proj, r_real = 110.0, 113.3, 0.05, 0.03
+i_nom = (1 + r_real) * (1 + e_proj) - 1
+C1_nom = 4.0 * (Q0 * (1 + e_proj)**0.5) / Q_base
+C2_nom = 104.0 * (Q0 * (1 + e_proj)**1.5) / Q_base
+P_lag = C1_nom / (1 + i_nom) + C2_nom / (1 + i_nom)**2
+P_nolag = 4.0 / (1 + r_real) + 104.0 / (1 + r_real)**2
+
+print(f"Walkthrough A (Apr 2026 Q2): Exact = R{av_exact:,.2f} | Quadrature = R{av_quad:,.2f}")
+print(f"Walkthrough B (Apr 2026 Q7): Lagged Price = R{P_lag:.2f} | Naive No-Lag Price = R{P_nolag:.2f}")
+
+fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)
+
+# Panel A: Cumulative accumulated value trajectory AV(T)
+T_grid = np.linspace(0, 8, 120)
+int_delta = 0.07 * T_grid + 0.001 * T_grid**2
+AV_T = 2000.0 * (np.exp(int_delta) - 1.0)
+raw_T = 140.0 * T_grid + 2.0 * T_grid**2
+
+ax = axes[0]
+ax.plot(T_grid, AV_T, color=CRIMSON, lw=2.4, label=r"Accumulated value $\mathrm{AV}_T = 2000(e^{\int_0^T \delta}-1)$")
+ax.plot(T_grid, raw_T, "--", color=SLATE, lw=1.8, label="Undiscounted cumulative payments")
+ax.scatter([8.0], [av_exact], color=GOLD, s=60, zorder=5, edgecolor=SLATE_DEEP)
+ax.annotate(f"R{av_exact:,.2f}", (8.0, av_exact), xytext=(5.6, av_exact - 140), fontsize=8.8, color=CRIMSON, fontweight="bold")
+ax.set_xlabel("Horizon $T$ (years)")
+ax.set_ylabel("Value (R)")
+ax.set_title("Walkthrough A: $\\rho(t) = c\\,\\delta(t)$ Substitution", fontweight="bold", color=SLATE_DEEP)
+ax.grid(True, alpha=0.25)
+ax.legend(frameon=True, fontsize=8.2)
+
+# Panel B: Lagged vs Naive No-Lag Index-Linked Bond Price across Inflation e
+e_grid = np.linspace(0.02, 0.10, 120)
+P_lag_grid = [(Q0 / Q_base) * (1 + e)**(-0.5) * P_nolag for e in e_grid]
+
+ax2 = axes[1]
+ax2.plot(e_grid * 100, P_lag_grid, color=CRIMSON, lw=2.4, label=r"True 6-month lagged price ($Q_0/Q_{-0.5} = 1.03$)")
+ax2.axhline(P_nolag, color=TEAL, ls="--", lw=1.9, label=f"Naive zero-lag price (R{P_nolag:.2f})")
+ax2.scatter([5.0], [P_lag], color=GOLD, s=60, zorder=5, edgecolor=SLATE_DEEP, label=f"At $e = 5\\%$: R{P_lag:.2f}")
+ax2.set_xlabel("Projected Future Inflation $e$ (% p.a.)")
+ax2.set_ylabel("Bond Price per R100 Nominal (R)")
+ax2.set_title("Walkthrough B: Why CPI Indexation Lag Does Not Cancel", fontweight="bold", color=SLATE_DEEP)
+ax2.grid(True, alpha=0.25)
+ax2.legend(frameon=True, fontsize=8.2)
+
+plt.tight_layout()
+plt.show()
+```

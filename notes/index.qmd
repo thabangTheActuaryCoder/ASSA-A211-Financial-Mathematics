@@ -41,6 +41,7 @@ These notes follow the **ASSA Subject A211 2027 Syllabus** [@assa2027a211] along
 | **Part II (50%)** | 6. Fixed-Interest & Index-Linked Bonds | 2.2.2 – 2.2.4 | Makeham's formula, running & redemption yield, income tax & CGT, optional redemption bounds, index-linked bonds with lag | [PDF](slides-pdf/L06_Bonds_Fixed_Interest_Taxation.pdf) |
 | **Part II (50%)** | 7. Equities, Property & Inflation | 2.2.5 | Dividend discount & Gordon growth models, variable growth, commercial property rent reviews, nominal vs. real valuation | [PDF](slides-pdf/L07_Equities_Property_Inflation.pdf) |
 | **Part II (50%)** | 8. Project Appraisal | 2.3 | NPV, accumulated profit (equal & unequal borrow/lend rates), IRR, crossover rate, payback & discounted payback | [PDF](slides-pdf/L08_Project_Appraisal.pdf) |
+| **Part III** | 9. ASSA Past-Paper Mastery (2019–2026) | All (2019 CM1 Ch. 2–14) | 2019–2026 exam topic map, 10 golden rules from Examiner's Reports, hardest recent ASSA walkthroughs | [PDF](slides-pdf/L09_Past_Paper_Mastery_2019_2026.pdf) |
 
 ## Python Environment
 

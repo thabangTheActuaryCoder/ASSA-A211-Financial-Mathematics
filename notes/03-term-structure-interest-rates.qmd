@@ -2,6 +2,7 @@
 
 ::: {.chapter-meta}
 [ASSA Syllabus 1.7]{.assa-pill}
+[2019 Notes: CM1 Ch. 14]{.assa-pill .assa-pill-slate}
 [numpy · scipy · pandas · matplotlib]{.assa-pill .assa-pill-teal}
 [[Lecture Slides (PDF)](slides-pdf/L03_Term_Structure_Interest_Rates.pdf)]{.assa-pill .assa-pill-slate}
 :::
@@ -91,13 +92,32 @@ $$
 
 Thus $y_{\text{YTM}}$ is a **weighted average** of the underlying spot rates $y_1, \dots, y_n$. On an upward-sloping spot curve, a higher-coupon bond receives more cash earlier (discounted at lower spot rates), so its YTM is *lower* than a lower-coupon or zero-coupon bond of the same maturity (**coupon effect**).
 
-### Par Yield $yc_n$
+### Par Yield $yc_n$ & When Does $yc_n = y_n$?
 
-The **$n$-year par yield** $yc_n$ is the annual coupon rate on a hypothetical $n$-year bond redeemable at par ($R = 1$) whose current market price equals par ($P = 1$):
+The **$n$-year par yield** $yc_n$ is the annual coupon rate per R1 nominal on a hypothetical $n$-year bond redeemable at par ($R = 1$) whose current market price under the prevailing term structure equals par ($P = 1$):
 
 $$
 1 = yc_n \sum_{k=1}^n v(k) + v(n) \quad \Longleftrightarrow \quad yc_n = \frac{1 - v(n)}{\sum_{k=1}^n v(k)}, \qquad v(k) = (1 + y_k)^{-k}.
 $$
+
+::: {#thm-par-equals-spot}
+## Condition for the $n$-Year Par Yield to Equal the $n$-Year Spot Rate (`Oct 2026 Q4`)
+The $n$-year par yield equals the $n$-year discrete spot rate ($yc_n = y_n$) if and only if:
+1. **$n = 1$** (trivial case: $yc_1 = \frac{1 - v(1)}{v(1)} = (1+y_1) - 1 = y_1$); **or**
+2. **The term structure is flat** across $1, 2, \dots, n$ ($y_1 = y_2 = \dots = y_n = y$), in which case $v(k) = (1+y)^{-k}$ so $\sum_{k=1}^n v(k) = \frac{1 - v(n)}{y}$ and hence $yc_n = \frac{1 - v(n)}{(1 - v(n))/y} = y = y_n$.
+:::
+
+*Note on mixed discrete/continuous forward rates (`Apr 2026 Q4`):* When discrete spot rates $y_t, y_{t+r}$ are paired with a **continuous** forward rate $F_{t,r}$, simply equate the accumulation factors directly:
+$$
+(1 + y_t)^t \exp\!\big(r\,F_{t,r}\big) = (1 + y_{t+r})^{t+r}.
+$$
+
+::: {.callout-warning}
+## ASSA Past-Paper & Examiner's Report Insights (2019–2026)
+- **Definitions & $yc_n = y_n$ (`Oct 2026 Q4` — all 3 parts answered poorly!):** Examiners stressed that starting by writing the exact par-yield formula $yc_n = \frac{1 - v(n)}{\sum_{k=1}^n v(k)}$ immediately earns half the marks and makes the flat-curve condition obvious. Never confuse *par yield* (coupon on a par bond) with *spot rate* (yield on a zero-coupon bond).
+- **Forward rates vs. spot rates for future investments (`May 2023 Q6` — worst-answered question; `May 2024 Q3`, `Nov 2024 Q3`):** When cash is invested at a **future time $t > 0$** for $r$ years, you MUST accumulate at the **forward rate $f_{t,r}$**, NOT the $r$-year spot rate $y_r$! Use spot rates only to *derive* $f_{t,r}$ via $(1+y_t)^t(1+f_{t,r})^r = (1+y_{t+r})^{t+r}$.
+- **Mixed discrete/continuous rates (`Apr 2026 Q4`):** Check carefully whether the question specifies *effective* ($1+f_{t,r}$) or *continuous* ($\exp(r F_{t,r})$) forward rates.
+:::
 
 ::: {.exam-box}
 **Worked Exam Example 3.1 (Bootstrapping Spot, Forward & Par Rates).**

@@ -38,6 +38,9 @@ book:
         - 06-bonds-fixed-interest-taxation.qmd
         - 07-equities-property-inflation.qmd
         - 08-project-appraisal.qmd
+    - part: "Part III: Past-Paper Mastery (2019–2026)"
+      chapters:
+        - 09-past-papers-mastery.qmd
     - references.qmd
 
 bibliography: references.bib

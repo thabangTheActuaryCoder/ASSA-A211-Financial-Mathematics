@@ -2,6 +2,7 @@
 
 ::: {.chapter-meta}
 [ASSA Syllabus 2.2.2 – 2.2.4]{.assa-pill}
+[2019 Notes: CM1 Ch. 13]{.assa-pill .assa-pill-slate}
 [numpy · scipy · matplotlib]{.assa-pill .assa-pill-teal}
 [[Lecture Slides (PDF)](slides-pdf/L06_Bonds_Fixed_Interest_Taxation.pdf)]{.assa-pill .assa-pill-slate}
 :::
@@ -101,9 +102,18 @@ $$
 $$
 
 - **Zero lag ($L = 0$):** Deflating every money cashflow by $\frac{Q(t)}{Q(0)}$ cancels the inflation index completely! Thus real valuation simply discounts the unadjusted base cashflows at the **real yield** $r$.
-- **Positive lag ($L > 0$):** At time $t$, the coupon is indexed by $Q(t - L)/Q(-L)$, whereas purchasing power is deflated by $Q(t)/Q(0)$. Under constant annual inflation $e$:
-  $$\frac{Q(t - L)/Q(-L)}{Q(t)/Q(0)} = \frac{Q(0)}{Q(-L)} \cdot (1 + e)^{-L}.$$
-  Thus an $L$-year lag erodes real cashflows by the constant factor $(1+e)^{-L}$ relative to zero-lag indexing (after accounting for already-known historical inflation up to $t=0$).
+- **Positive lag ($L > 0$, `Apr 2026 Q7`):** At time $t$, the coupon is indexed by $Q(t - L)/Q(-L)$, whereas purchasing power is deflated by $Q(t)/Q(0)$. Under constant future annual inflation $e$:
+  $$\text{Real cashflow at } t = \text{Base} \times \frac{Q(t - L)}{Q(-L)} \cdot \frac{Q(0)}{Q(t)}.$$
+  Notice **two critical cases** (explicitly highlighted in `Apr 2026 Q7`!):
+  1. For early payments where $t - L \le 0$, $Q(t - L)$ is **already known historical CPI** (do *not* project it using future inflation $e$!), while $Q(t) = Q(0)(1+e)^t$ grows with future inflation.
+  2. For later payments where $t - L > 0$, $Q(t - L) = Q(0)(1+e)^{t - L}$, so the ratio simplifies to $\frac{Q(0)}{Q(-L)}(1 + e)^{-L}$ — which **does NOT cancel to $1$** unless historical inflation over $[-L, 0]$ happened to equal future inflation $e$!
+
+::: {.callout-warning}
+## ASSA Past-Paper & Examiner's Report Insights (2019–2026)
+- **Index-linked bond with CPI lag (`Apr 2026 Q7` — one of the worst-answered questions!):** Examiners explicitly warned: *"A common error was assuming that the effect of the lag in the index will cancel out fully due to the later constant rate of increase in the inflation index, and hence treating the problem like a fixed-interest bond."* Always write out the exact first coupon(s) using **known historical CPI** and keep the exact $(1+e)^{-L}$ lag adjustment!
+- **Always re-run the Capital Gains Test (`May 2024 Q6`, `Oct 2026 Q7`):** In `May 2024 Q6`, candidates assumed the same CGT status from part (i) still held in part (ii) after the yield/investor changed. In `Oct 2026 Q7` ($t_1 = 18\%, t_2 = 30\%, D = 6\%, R = 103, i = 4.3\%$), $g = \frac{0.82 \times 6}{103} = 4.7767\% > 4.3\% \implies$ **capital loss (no CGT, earliest date worst)**—and examiners noted many candidates forgot to carry this capital-loss conclusion into part (ii)!
+- **Ex-dividend vs. cum-dividend (`2019 Notes CM1-13`):** If a bond is purchased **ex-dividend** shortly before a coupon date, the **next coupon is excluded** from the buyer's cashflows (the seller keeps it); if **cum-dividend**, the buyer receives the next coupon in full.
+:::
 
 ::: {.exam-box}
 **Worked Exam Example 6.1 (Taxed Bond with Optional Redemption Dates — Syllabus 2.2.2 & 2.2.4).**

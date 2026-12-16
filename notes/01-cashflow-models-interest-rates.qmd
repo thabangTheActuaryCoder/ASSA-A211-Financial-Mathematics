@@ -2,6 +2,7 @@
 
 ::: {.chapter-meta}
 [ASSA Syllabus 1.1 – 1.4]{.assa-pill}
+[2019 Notes: CM1 Ch. 2–6]{.assa-pill .assa-pill-slate}
 [numpy · scipy · matplotlib]{.assa-pill .assa-pill-teal}
 [[Lecture Slides (PDF)](slides-pdf/L01_Cashflow_Models_Interest_Rates.pdf)]{.assa-pill .assa-pill-slate}
 :::
@@ -36,8 +37,18 @@ Each cashflow is classified along two axes:
 | **Car insurance / Health cash plan** | Policy premium(s) | Claims paid upon insured events | Policy expiry | Both amount & timing uncertain |
 
 ::: {.callout-tip}
-## Exam Technique (Syllabus 1.1)
-Always state **whose perspective** you adopt (e.g., *investor* vs. *borrower* or *insurer* vs. *policyholder*) before assigning signs to inflows and outflows, and explicitly comment on **both amount and timing** uncertainty—including default risk or borrower's option where relevant.
+## Exam Technique & Deterministic vs. Stochastic Models (2019 Notes CM1-02/03)
+- **Perspective & completeness:** Always state **whose perspective** you adopt (*investor* vs. *borrower*; *insurer* vs. *policyholder*) before assigning signs (`+` inflow / `-` outflow), and explicitly state **direction, relative size, amount certainty, and timing certainty** for *every* cashflow (premiums, claims, expenses, commission, interest).
+- **Deterministic vs. stochastic models:** A **deterministic model** fixes all future parameters and outputs a single point projection (the core focus of A211); a **stochastic model** assigns probability distributions to uncertain variables (e.g., claim size or future interest rates) and yields a distribution of outcomes—essential for tail-risk probabilities (such as $\mathbb{P}(\text{Claim} > \text{R}50\,000)$).
+:::
+
+::: {.callout-warning}
+## ASSA Past-Paper & Examiner's Report Insights (2019–2026)
+- **Cashflow descriptions (`Oct 2026 Q1`, `May 2024 Q1`, `Nov 2023 Q2`, `May 2023 Q2`):** Candidates repeatedly lose easy marks by omitting *either* timing or amount certainty, or by failing to describe insurance contracts (e.g., **term assurance** in `May 2023 Q2` — one of the worst-answered questions — and a **one-year car insurance policy with monthly premiums** in `Oct 2026 Q1`).
+- **Piecewise $\delta(t)$ & continuous integration (`Oct 2026 Q2`, `Apr 2026 Q2`, `Nov 2024 Q2`, `Nov 2023 Q4`):** This appears in almost **every sitting**. Common examiner criticisms: (1) getting the **boundary constants** wrong on the 2nd and 3rd pieces of $A(0, t)$ (always check continuity at the splice points $t = t_1, t_2$!); (2) writing only a calculator-evaluated integral without showing the algebraic antiderivative; (3) in `May 2023 Q3`, trying to apply one constant equivalent annual rate over the whole period instead of separate interval integrals for each individual cashflow!
+- **Smart substitution trick (`Apr 2026 Q2`, `Oct 2026 Q2`):** Whenever $\rho(t)$ is proportional to $\delta(t)$—e.g. $\rho(t) = 140 + 4t = 2\,000(0.07 + 0.002t) = 2\,000\,\delta(t)$—use the exact identity:
+  $$\int_a^b c\,\delta(t)\,\exp\!\left(-\int_0^t \delta(s)\,ds\right)dt = c\Big[-v(t)\Big]_a^b = c\big(v(a) - v(b)\big).$$
+- **Real vs. money rates (`Sep 2020`, `Nov 2019`):** Do not waste exam time converting rates to annual effective rates when a $p$-thly effective rate matches the cashflow frequency directly; always check whether a quoted yield is nominal or real before applying the Fisher equation.
 :::
 
 ## Simple Interest, Compound Interest & Simple Discount (Syllabus 1.4)

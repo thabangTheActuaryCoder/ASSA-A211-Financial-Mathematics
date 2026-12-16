@@ -93,6 +93,112 @@ Notice the unifying **denominator rule**: every level unit annuity over $n$ year
 | $p$-thly in advance | $d^{(p)}$ | $i / d^{(p)}$ | $\ddot{a}_{\overline{\infty}|}^{(p)} = 1/d^{(p)}$ |
 | Annually in advance | $d$ | $i / d = 1 + i$ | $\ddot{a}_{\overline{\infty}|} = 1/d$ |
 
+## Comparing & Equating Annuities: The Complete MCQ Cheat Sheet {#sec-comparing-annuities}
+
+Multiple-choice and short objective questions in ASSA A211 (`Sep 2025 Q1`, `Oct 2026 Q3`, `Apr 2019 Specimen`, `CT1 Apr 2018`) **constantly** ask two things:
+1. **Ordering ("Which annuity is greatest / smallest?")** — e.g., ranking $\{s_{\overline{n}|},\; \ddot{s}_{\overline{n}|}^{(12)},\; \bar{s}_{\overline{n}|},\; s_{\overline{n}|}^{(4)}\}$;
+2. **Equivalence ("Which algebraic expression is EQUAL to...?")** — e.g., disguising $(X-Y)a_{\overline{n}|} + Y(Ia)_{\overline{n}|}$ as $(X-Y)a_{\overline{n}|} + Y(Ia)_{\overline{n-1}|} + Y n v^n$.
+
+Master the **four rules below** and every single annuity comparison MCQ takes under **15 seconds**!
+
+### 1. The Master Ordering Chain (Both Present Value $a$ AND Accumulated Value $s$!)
+
+Every unit level annuity over $n$ years has the **exact same numerator** — $1 - v^n$ (for PV) or $(1+i)^n - 1$ (for AV) — and differs **only in its denominator**! Because dividing by a **smaller** positive number produces a **larger** result:
+
+::: {.assa-formula-box}
+::: {.assa-formula-title}
+Master Level-Annuity Ordering Law (Valid for ALL $i > 0$, ALL $n > 0$, and ALL $1 < p < q$)
+:::
+Start from the strict rate ordering of @thm-force-limit:
+$$
+d < d^{(2)} < d^{(4)} < d^{(12)} < \delta < i^{(12)} < i^{(4)} < i^{(2)} < i.
+$$
+**Flip every inequality when you divide** ($1/\text{smaller} = \text{larger}$) — this gives the **EXACT SAME strict ordering** for **both** Present Values and Accumulated Values:
+$$
+\begin{aligned}
+a_{\overline{n}|} &< a_{\overline{n}|}^{(2)} < a_{\overline{n}|}^{(4)} < a_{\overline{n}|}^{(12)} < \bar{a}_{\overline{n}|} < \ddot{a}_{\overline{n}|}^{(12)} < \ddot{a}_{\overline{n}|}^{(4)} < \ddot{a}_{\overline{n}|}^{(2)} < \ddot{a}_{\overline{n}|}, \\[6pt]
+s_{\overline{n}|} &< s_{\overline{n}|}^{(2)} < s_{\overline{n}|}^{(4)} < s_{\overline{n}|}^{(12)} < \bar{s}_{\overline{n}|} < \ddot{s}_{\overline{n}|}^{(12)} < \ddot{s}_{\overline{n}|}^{(4)} < \ddot{s}_{\overline{n}|}^{(2)} < \ddot{s}_{\overline{n}|}.
+\end{aligned}
+$$
+:::
+
+::: {.callout-warning}
+## The #1 MCQ Frequency Trap: Increasing $p$ Moves Arrears UP, But Advance DOWN!
+Students lose easy marks by thinking *"higher frequency $p$ always means a bigger annuity"* — **FALSE!** Think in plain English about **when your R1 arrives during the year**:
+- **In arrears ($a_{\overline{n}|}^{(p)}, s_{\overline{n}|}^{(p)}$):** Paying monthly ($p=12$) instead of annually ($p=1$) means you start receiving slices at month $1, 2, \dots$ instead of waiting until month $12$ $\implies$ money arrives **EARLIER** $\implies$ increasing $p$ pushes **$a_{\overline{n}|}^{(p)}$ and $s_{\overline{n}|}^{(p)}$ UP** toward $\bar{a}_{\overline{n}|}$ and $\bar{s}_{\overline{n}|}$!
+- **In advance ($\ddot{a}_{\overline{n}|}^{(p)}, \ddot{s}_{\overline{n}|}^{(p)}$):** With annual-in-advance ($p=1$), you receive the **entire R1 on Day 1**! Switching to monthly-in-advance ($p=12$) means you only get R$1/12$ on Day 1 and wait for the remaining $11/12$ across the year $\implies$ money arrives **LATER** $\implies$ increasing $p$ pushes **$\ddot{a}_{\overline{n}|}^{(p)}$ and $\ddot{s}_{\overline{n}|}^{(p)}$ DOWN** toward $\bar{a}_{\overline{n}|}$ and $\bar{s}_{\overline{n}|}$!
+- **Memory picture:** Both sides **squeeze inward** toward the continuous middle ($\bar{a}_{\overline{n}|}$ and $\bar{s}_{\overline{n}|}$): arrears rises from below, advance falls from above!
+:::
+
+| Rank (Smallest $\to$ Largest) | Annuity Symbol | Denominator at $i = 8\%$ | PV at $n = 10, i = 8\%$ | AV at $n = 10, i = 8\%$ | Plain-English Timing |
+| :---: | :---: | :---: | :---: | :---: | :--- |
+| **1 (Smallest)** | $a_{\overline{n}|}$ / $s_{\overline{n}|}$ | $i = 8.0000\%$ | $6.7101$ | $14.4866$ | Entire R1 paid **latest** (end of year) |
+| **2** | $a_{\overline{n}|}^{(2)}$ / $s_{\overline{n}|}^{(2)}$ | $i^{(2)} = 7.8461\%$ | $6.8417$ | $14.7707$ | Half-yearly in arrears |
+| **3** | $a_{\overline{n}|}^{(4)}$ / $s_{\overline{n}|}^{(4)}$ | $i^{(4)} = 7.7706\%$ | $6.9082$ | $14.9142$ | Quarterly in arrears |
+| **4** | $a_{\overline{n}|}^{(12)}$ / $s_{\overline{n}|}^{(12)}$ | $i^{(12)} = 7.7208\%$ | $6.9527$ | $15.0104$ | Monthly in arrears |
+| **5 (Exact Middle)** | $\bar{a}_{\overline{n}|}$ / $\bar{s}_{\overline{n}|}$ | $\delta = 7.6961\%$ | $6.9750$ | $15.0586$ | Continuous stream ($p \to \infty$) |
+| **6** | $\ddot{a}_{\overline{n}|}^{(12)}$ / $\ddot{s}_{\overline{n}|}^{(12)}$ | $d^{(12)} = 7.6715\%$ | $6.9974$ | $15.1069$ | Monthly in advance |
+| **7** | $\ddot{a}_{\overline{n}|}^{(4)}$ / $\ddot{s}_{\overline{n}|}^{(4)}$ | $d^{(4)} = 7.6225\%$ | $7.0424$ | $15.2039$ | Quarterly in advance |
+| **8** | $\ddot{a}_{\overline{n}|}^{(2)}$ / $\ddot{s}_{\overline{n}|}^{(2)}$ | $d^{(2)} = 7.5499\%$ | $7.1101$ | $15.3502$ | Half-yearly in advance |
+| **9 (Largest)** | $\ddot{a}_{\overline{n}|}$ / $\ddot{s}_{\overline{n}|}$ | $d = 7.4074\%$ | $7.2469$ | $15.6455$ | Entire R1 paid **earliest** (start of year) |
+
+### 2. Increasing & Decreasing Annuity Comparisons (Universal vs. Practical Rules)
+
+1. **Same-numerator increasing trio (ALWAYS holds for all $i > 0, n \ge 1$):**
+   All three share the **exact same numerator** $(\ddot{a}_{\overline{n}|} - n v^n)$ and pay identical total raw cash $\frac{n(n+1)}{2}$, so dividing by $i > \delta > d$ strictly forces:
+   $$
+   (Ia)_{\overline{n}|} < (I\bar{a})_{\overline{n}|} < (I\ddot{a})_{\overline{n}|}.
+   $$
+2. **Continuously increasing $(\bar{I}\bar{a})_{\overline{n}|}$ vs. annual-stepped $(I\bar{a})_{\overline{n}|}$ (ALWAYS holds for all $i > 0$):**
+   At every instant $t \in (k - 1, k)$, the continuous rate $t$ is strictly less than the stepped rate $k$, so $(\bar{I}\bar{a})_{\overline{n}|} < (I\bar{a})_{\overline{n}|}$ always! Moreover, because $(\bar{I}\bar{a})_{\overline{n}|}$ pays total raw cash $\int_0^n t\,dt = \frac{n^2}{2}$ (less than $\frac{n(n+1)}{2}$ by $\frac{n}{2}$), at all realistic interest rates ($i \lesssim 30\%$) we also have $(\bar{I}\bar{a})_{\overline{n}|} < (Ia)_{\overline{n}|}$.
+3. **Decreasing $(Da)_{\overline{n}|}$ vs. Increasing $(Ia)_{\overline{n}|}$ (ALWAYS holds for all $i > 0, n \ge 2$):**
+   Both pay the **exact same** total raw cash $\frac{n(n+1)}{2}$, but $(Da)_{\overline{n}|}$ pays the largest cashflows ($n, n-1, \dots$) **earlier** while $(Ia)_{\overline{n}|}$ delays them to the end $\implies$
+   $$
+   (Ia)_{\overline{n}|} < (Da)_{\overline{n}|} \qquad \text{and} \qquad (Ia)_{\overline{n}|} + (Da)_{\overline{n}|} = (n + 1)\,a_{\overline{n}|}!
+   $$
+
+### 3. The 12 Exact Equivalence Identities (How MCQs Disguise Equal Annuities!)
+
+| # | Exact Equivalence Identity | Why It Works (1-Line Proof) | Classic MCQ Distractor Trap |
+| :---: | :--- | :--- | :--- |
+| **1** | $\dfrac{a_{\overline{n}|}^{(p)}}{a_{\overline{n}|}} = \dfrac{s_{\overline{n}|}^{(p)}}{s_{\overline{n}|}} = \dfrac{i}{i^{(p)}}$ | Same numerator; inverse ratio of denominators | Flipping fraction to $i^{(p)} / i$ |
+| **2** | $\ddot{a}_{\overline{n}|}^{(p)} = (1+i)^{1/p} a_{\overline{n}|}^{(p)} = \dfrac{i^{(p)}}{d^{(p)}} a_{\overline{n}|}^{(p)}$ | Every payment shifts $1/p$ year earlier ($\times (1+i)^{1/p}$) | Multiplying by full $(1+i)$ instead of $(1+i)^{1/p}$ |
+| **3** | $\ddot{a}_{\overline{n}|} = 1 + a_{\overline{n-1}|} = (1+i)\,a_{\overline{n}|}$ | Payments at $0, 1, \dots, n-1$ = $1$ today $+$ $(n-1)$ in arrears | Writing $1 + a_{\overline{n}|}$ (counts $n+1$ payments!) |
+| **4** | $\ddot{s}_{\overline{n}|} = s_{\overline{n+1}|} - 1 = (1+i)\,s_{\overline{n}|}$ | Payments at $0, \dots, n-1$ accumulated to $n$ = $(n+1)$ arrears minus $1$ at $t=n$ | Writing $s_{\overline{n-1}|} + 1$ (swaps the index & sign!) |
+| **5** | $\ddot{a}_{\overline{n}|}^{(p)} = \dfrac{1}{p} + a_{\overline{n - 1/p}|}^{(p)}$ | Peel off the single $\frac{1}{p}$ payment at $t = 0$ | Using $+1$ instead of $+1/p$ |
+| **6** | $\ddot{s}_{\overline{n}|}^{(p)} = s_{\overline{n + 1/p}|}^{(p)} - \dfrac{1}{p}$ | Add phantom $\frac{1}{p}$ at $t = n$, then subtract it | Using $-1$ instead of $-1/p$ |
+| **7** | $\ddot{a}_{\overline{n}|}^{(p)} - a_{\overline{n}|}^{(p)} = \dfrac{1 - v^n}{p}$ (`Apr 2019 Spec`) | Follows from $\dfrac{1}{d^{(p)}} - \dfrac{1}{i^{(p)}} = \dfrac{1}{p}$ (independent of $i$!) | Thinking the difference depends on $i$ in the denominator |
+| **8** | $\ddot{s}_{\overline{n}|}^{(p)} - s_{\overline{n}|}^{(p)} = \dfrac{(1+i)^n - 1}{p}$ | Same identity $\frac{1}{d^{(p)}} - \frac{1}{i^{(p)}} = \frac{1}{p}$ times $(1+i)^n - 1$ | Forgetting the $1/p$ factor |
+| **9** | $\dfrac{1}{a_{\overline{n}|}} - \dfrac{1}{s_{\overline{n}|}} = i$ (and $\dfrac{1}{\ddot{a}_{\overline{n}|}} - \dfrac{1}{\ddot{s}_{\overline{n}|}} = d$) | $\frac{i}{1-v^n} - \frac{i v^n}{1-v^n} = i$ (sinking-fund vs. amortisation identity!) | Writing $+i$ or swapping $a$ and $s$ ($\frac{1}{s} - \frac{1}{a} = -i$!) |
+| **10** | ${}_{m|}a_{\overline{n}|} = v^m a_{\overline{n}|} = a_{\overline{m+n}|} - a_{\overline{m}|}$ | Payments $m+1 \dots m+n$ = all $m+n$ minus first $m$ | Writing $a_{\overline{m+n}|} - a_{\overline{m-1}|}$ |
+| **11** | $a_{\overline{m+n}|} = a_{\overline{m}|} + v^m a_{\overline{n}|}$ | Split stream at $t = m$ and discount second piece by $v^m$ | Using $v^n$ instead of $v^m$ |
+| **12** | $(Ia)_{\overline{n}|} = (Ia)_{\overline{n-1}|} + n\,v^n$ (`Sep 2025 Q1`) | Peel off the final payment $n$ at $t = n$! | Forgetting $+n v^n$ when replacing $(Ia)_{\overline{n}|}$ |
+
+### 4. The 10-Second MCQ Elimination Weapons ($i \to 0^+$ & $n = 1$ Tests!)
+
+When an MCQ gives four messy algebraic formulas and asks *"Which one equals...?"*, **NEVER panic or expand everything blindly!** Run these two 5-second stress tests:
+
+1. **Zero-Interest Test ($i \to 0^+$, so $v = 1$):**
+   - Every unit level annuity ($a_{\overline{n}|}, \ddot{a}_{\overline{n}|}, a_{\overline{n}|}^{(p)}, \bar{a}_{\overline{n}|}, s_{\overline{n}|}, \ddot{s}_{\overline{n}|}^{(p)}$) MUST collapse to **$n$** (total raw cash paid!).
+   - Every arithmetic annuity paying $X, X+Y, \dots, X+(n-1)Y$ MUST collapse to $nX + Y\frac{(n-1)n}{2}$!
+   - Any option that evaluates to $n + 1$, $n - 1$, or $nX + Y\frac{n(n+1)}{2}$ is **100% WRONG — eliminate immediately!**
+2. **Single-Year Test ($n = 1$):**
+   - Plug $n = 1$: $a_{\overline{1}|} = v$, $\ddot{a}_{\overline{1}|} = 1$, $s_{\overline{1}|} = 1$, $\ddot{s}_{\overline{1}|} = 1 + i$, $(Ia)_{\overline{1}|} = v$, $(I\ddot{a})_{\overline{1}|} = 1$, $(Ia)_{\overline{0}|} = 0$!
+   - *Watch it destroy `ASSA Sep 2025 Q1(iv)` in 4 seconds!* For payments $X, X+Y, \dots$ over $n = 1$ year, there is ONLY ONE payment: **$X$ at $t = 1$**, so PV MUST equal **$X v$**!
+     - Option A: $X a_{\overline{1}|} + Y (Ia)_{\overline{1}|} = Xv + Yv \neq Xv$ ❌
+     - Option B: $(X - Y)a_{\overline{1}|} + Y(Ia)_{\overline{0}|} = (X - Y)v \neq Xv$ ❌
+     - Option C: $(X + Y)(Ia)_{\overline{1}|} = (X + Y)v \neq Xv$ ❌
+     - Option D: $(X - Y)a_{\overline{1}|} + Y(Ia)_{\overline{0}|} + Y(1)v^1 = (X - Y)v + 0 + Yv = \mathbf{Xv}$ ✅ **INSTANT WINNER!**
+
+::: {.callout-tip collapse="true"}
+## Quick Drill — Test Yourself on `ASSA Sep 2025 Q1(ii)–(iii)`!
+**Question:** At effective annual rate $i > 0$, which of $\{s_{\overline{n}|},\; \ddot{s}_{\overline{n}|}^{(12)},\; \bar{s}_{\overline{n}|},\; s_{\overline{n}|}^{(4)}\}$ has the **highest** numerical value, and why?
+
+**Answer:** **$\ddot{s}_{\overline{n}|}^{(12)}$**!
+- **Method 1 (Denominator Rule):** All four share the identical numerator $(1+i)^n - 1$, and their denominators satisfy $d^{(12)} < \delta < i^{(4)} < i$. Since $d^{(12)}$ is the **smallest** denominator, $\ddot{s}_{\overline{n}|}^{(12)} = \frac{(1+i)^n - 1}{d^{(12)}}$ is strictly the **largest**!
+- **Method 2 (Timing Intuition):** All four invest the same total cash R$n$, but $\ddot{s}_{\overline{n}|}^{(12)}$ makes payments **in advance** (at the start of each month), so on average every Rand is invested **earlier** than continuous ($\bar{s}_{\overline{n}|}$), quarterly-in-arrears ($s_{\overline{n}|}^{(4)}$), or annual-in-arrears ($s_{\overline{n}|}$), earning more compound interest by time $n$!
+:::
+
 ## Deferred Annuities (Syllabus 1.6.2)
 
 An annuity deferred for $m$ years makes its first payment in the $(m+1)$-th year. Discounting the standard annuity value at $t = m$ back to $t = 0$ by $v^m$ gives:
@@ -445,6 +551,18 @@ pv23_quad, _ = quad(lambda t: (240 - 15*(t-3)) * np.exp(-d23 * t), 3, 15)
 i_b1 = 1.036**2 - 1; d4_b1 = 4*(1 - (1+i_b1)**(-1/4))
 fv23_15 = (3400 * ((1+i_b1)**10 - 1) / d4_b1) * ((1 - 0.06/12)**(-60))
 print(f"Example 2.3 Verification: Part(a) PV0 = R{pv23_0:,.2f} (quad R{pv23_quad:,.2f}) | Part(b) FV15 = R{fv23_15:,.2f}")
+
+# --- Verify Section 2.1.2 Master Annuity Ordering & Equivalence Identities (n=10, i=8%) ---
+n_c, i_c = 10, 0.08
+v_c = 1 / (1 + i_c); d_c = i_c * v_c; delta_c = np.log(1 + i_c)
+chain_a = [a_n(n_c, i_c, 1), a_n(n_c, i_c, 2), a_n(n_c, i_c, 4), a_n(n_c, i_c, 12),
+           a_bar_n(n_c, i_c), a_due_n(n_c, i_c, 12), a_due_n(n_c, i_c, 4), a_due_n(n_c, i_c, 2), a_due_n(n_c, i_c, 1)]
+assert all(chain_a[k] < chain_a[k+1] for k in range(len(chain_a) - 1)), "Ordering violated!"
+# Verify Apr 2019 Specimen identity: a_due^(p) - a^(p) = (1 - v^n)/p
+diff_p4 = a_due_n(n_c, i_c, 4) - a_n(n_c, i_c, 4)
+exact_p4 = (1 - v_c**n_c) / 4.0
+print(f"Annuity Ordering Verified (n=10, i=8%): a_10={chain_a[0]:.4f} < a_bar={chain_a[4]:.4f} < a_due={chain_a[-1]:.4f}")
+print(f"Equivalence Check (Apr 2019 Specimen): a_due^(4) - a^(4) = {diff_p4:.6f} == (1-v^10)/4 = {exact_p4:.6f}")
 print(f"  PV3 (continuous rho=200t) : R{pv3:,.2f}  | quadrature = R{pv3_quad:,.2f}")
 
 # --- Plots ---

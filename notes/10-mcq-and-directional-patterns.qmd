@@ -16,7 +16,7 @@ Unlike open-ended calculations, **MCQs and directional questions follow highly p
 | # | Topic Area | Classic Question Trigger | Exact Distractor / Trap Engineered | Fast Elimination & Decision Rule |
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | **Interest Rates & $\delta(t)$** | Rate conversions; "How does PV change if $\delta(t)$ shifts?" (`Oct 2026 Q2(ii)`) | Mixing $i, i^{(p)}, \delta, d^{(p)}, d$; swapping nominal vs. real; wrong PV direction | **Ordering invariant:** $d < d^{(p)} < \delta < i^{(p)} < i$. Lower $\delta(t)$ on any sub-interval $\implies$ weaker discounting $\implies$ **higher PV**! |
-| **2** | **Annuities & Deferral** | Deferred immediate vs. deferred due; $p$-thly annuities (`Oct 2026 Q3`) | Off by $(1+i)$ or $v$; multiplying by $v^{m-1}$ instead of $v^m$; using per-period payment with $a_{\overline{n}|}^{(p)}$ | Check ratios of options ($\times(1+i)$ signals due vs. immediate). Draw 3 ticks $(0, m, m+1)$: ${}_{m|}a$ starts at $m+1$, ${}_{m|}\ddot{a}$ at $m$. |
+| **2** | **Annuities & Deferral** | Comparing/ranking annuities (`Sep 2025 Q1`), equivalence identities (`Oct 2026 Q3`), deferral | Thinking higher $p$ raises $\ddot{a}^{(p)}$ (it **lowers** it!); swapping $1+a_{\overline{n-1}|}$ and $s_{\overline{n+1}|}-1$; off-by-one deferral | **Master chain:** $a < a^{(2)} < a^{(12)} < \bar{a} < \ddot{a}^{(12)} < \ddot{a}^{(2)} < \ddot{a}$ (same for $s$!). For algebraic equivalences, run the **5-second $n=1$ & $i=0$ tests** (see [Ch. 2, Sec. 2.2](02-annuities-compound-interest-functions.qmd#sec-comparing-annuities))! |
 | **3** | **Term Structure** | Spot vs. forward vs. par yield; "Is GRY higher or lower than par yield?" (`Apr 2026 Q4(iii)`, `Oct 2026 Q4`) | Using spot $y_r$ instead of forward $f_{t,r}$; forgetting coupon effect | Upward spot curve $\implies$ $yc_n < y_n < f_{n-1,1}$. A par-redeemed bond with coupon $D \ge yc_n$ priced **below par** ($P < 100$) MUST have **$\text{GRY} > D \ge yc_n$**! |
 | **4** | **Duration & Immunisation** | "Under what shift does the fund make a loss?" (`May 2022 Q4(iv)`, `Oct 2026 Q5(ii)`) | Confusing $\tau$ with $\nu = v\tau$; forgetting sign of $\Delta P$; ignoring $C_A < C_L$ | If $\tau_A = \tau_L$ but $C_A < C_L$: **loss on ANY small shift** (up or down). If $\tau_A > \tau_L$: **loss when rates RISE**. If $\tau_A < \tau_L$: **loss when rates FALL**. |
 | **5** | **Loans & APR** | Interest/capital split of payment $k$; flat rate vs. APR (`Oct 2026 Q6`) | Using $I_k = i L_k$ instead of $i L_{k-1}$; picking flat rate instead of $\approx 2 i_{\text{flat}}$ | **Instant APR screen:** $\text{APR} \approx 2\,i_{\text{flat}}$ (slightly less for long terms, slightly more for short terms). Capital $C_k = X v^{n-k+1}$ always **rises** with $k$. |
@@ -212,6 +212,48 @@ Projects X and Y both require an outlay of R$1\,000$ at $t = 0$ and each returns
 - **Proof by stochastic dominance in timing:** Because both projects start with $-1\,000$ and end with the same total inflow $1\,600$, shifting cashflows **earlier** strictly increases present value at *every* positive discount rate $i > 0$! Hence $\text{NPV}_X(i) > \text{NPV}_Y(i)$ for all $i > 0$ (no crossover rate $i_c > 0$ exists — they only touch at $i = 0$!), which immediately forces $\text{IRR}_X > \text{IRR}_Y$ ($\text{IRR}_X = 29.64\%$ vs. $\text{IRR}_Y = 17.11\%$).
 - **Trap in B:** Ignores time value of money completely.
 - **Trap in D:** A positive crossover rate requires the back-loaded project to have **strictly larger total undiscounted inflows** ($\text{NPV}_Y(0) > \text{NPV}_X(0)$)!
+:::
+
+---
+
+### MCQ 9 — Ranking $p$-thly Advance vs. Arrears Annuities (Pattern 2 · `Sep 2025 Q1` Archetype)
+
+At a positive annual effective interest rate $i > 0$ and term $n \ge 2$, which of the following strict inequalities is **ALWAYS TRUE**?
+
+- **A.** $\ddot{a}_{\overline{n}|}^{(12)} > \ddot{a}_{\overline{n}|}^{(4)} > \ddot{a}_{\overline{n}|}$
+- **B.** $s_{\overline{n}|}^{(4)} < \bar{s}_{\overline{n}|} < \ddot{s}_{\overline{n}|}^{(12)} < \ddot{s}_{\overline{n}|}^{(2)}$
+- **C.** $\bar{a}_{\overline{n}|} < a_{\overline{n}|}^{(12)} < \ddot{a}_{\overline{n}|}^{(12)}$
+- **D.** $(Ia)_{\overline{n}|} > (Da)_{\overline{n}|}$
+
+::: {.callout-tip collapse="true"}
+## Reveal Answer & Distractor Autopsy (MCQ 9)
+**Correct Answer: B.**
+
+- **Why B is right:** All four accumulated values share the numerator $(1+i)^n - 1$, and their denominators strictly decrease: $i^{(4)} > \delta > d^{(12)} > d^{(2)} \implies s_{\overline{n}|}^{(4)} < \bar{s}_{\overline{n}|} < \ddot{s}_{\overline{n}|}^{(12)} < \ddot{s}_{\overline{n}|}^{(2)}$!
+- **Trap in A (THE #1 Frequency Trap!):** Reverses the direction for **advance** annuities! Increasing $p$ delays part of each year's payment past Day 1, so $\ddot{a}_{\overline{n}|}^{(12)} < \ddot{a}_{\overline{n}|}^{(4)} < \ddot{a}_{\overline{n}|}$!
+- **Trap in C:** Continuous payments arrive *earlier* on average than monthly-in-arrears payments ($\delta < i^{(12)}$), so $\bar{a}_{\overline{n}|} > a_{\overline{n}|}^{(12)}$!
+- **Trap in D:** $(Da)_{\overline{n}|}$ pays the largest cashflows *earlier* than $(Ia)_{\overline{n}|}$ for the same total cash $\frac{n(n+1)}{2}$, so $(Da)_{\overline{n}|} > (Ia)_{\overline{n}|}$ for all $n \ge 2, i > 0$!
+:::
+
+---
+
+### MCQ 10 — Disguised Algebraic Annuity Equivalences (Pattern 2 · `Sep 2025 Q1(iv)` & `Apr 2019 Specimen`)
+
+For any positive effective annual interest rate $i > 0$, integer $n \ge 2$, and integer $p \ge 2$, which ONE of the following identities is **FALSE**?
+
+- **A.** $\ddot{a}_{\overline{n}|}^{(p)} - a_{\overline{n}|}^{(p)} = \dfrac{1 - v^n}{p}$
+- **B.** $\dfrac{1}{a_{\overline{n}|}^{(p)}} - \dfrac{1}{s_{\overline{n}|}^{(p)}} = i^{(p)}$
+- **C.** $(X - Y)a_{\overline{n}|} + Y(Ia)_{\overline{n-1}|} + Y n v^n = \sum_{k=1}^{n} \big(X + (k - 1)Y\big)\,v^k$
+- **D.** $\ddot{s}_{\overline{n}|} = s_{\overline{n-1}|} + 1$
+
+::: {.callout-tip collapse="true"}
+## Reveal Answer & Distractor Autopsy (MCQ 10)
+**Correct Answer: D (FALSE!).**
+
+- **5-second $n = 1$ / $i = 0$ kill-shot on D:** Look at $i \to 0^+$: LHS $\ddot{s}_{\overline{n}|} \to n$, while RHS $s_{\overline{n-1}|} + 1 \to (n-1) + 1 = n$ (passes $i = 0$!). Now plug **$n = 1$** with $i > 0$: LHS is $\ddot{s}_{\overline{1}|} = 1 + i$, whereas RHS is $s_{\overline{0}|} + 1 = 0 + 1 = 1 \neq 1 + i$ ❌! The **true** identity is **$\ddot{s}_{\overline{n}|} = s_{\overline{n+1}|} - 1$** (option D copied the index-shift direction from $\ddot{a}_{\overline{n}|} = 1 + a_{\overline{n-1}|}$!).
+- **Why A is TRUE (`Apr 2019 Specimen`):** $\frac{1}{d^{(p)}} - \frac{1}{i^{(p)}} = \frac{1}{p}$ identically for all $i > 0$, so multiplying by $(1 - v^n)$ gives $\ddot{a}_{\overline{n}|}^{(p)} - a_{\overline{n}|}^{(p)} = \frac{1 - v^n}{p}$.
+- **Why B is TRUE:** $\frac{i^{(p)}}{1 - v^n} - \frac{i^{(p)}}{(1+i)^n - 1} = \frac{i^{(p)}(1 - v^n)}{1 - v^n} = i^{(p)}$.
+- **Why C is TRUE (`Sep 2025 Q1(iv)`):** Since $(Ia)_{\overline{n-1}|} + n v^n = (Ia)_{\overline{n}|}$, the LHS equals $(X - Y)a_{\overline{n}|} + Y(Ia)_{\overline{n}|} = \sum_{k=1}^n \big((X - Y) + kY\big)v^k = \sum_{k=1}^n \big(X + (k - 1)Y\big)v^k$!
 :::
 
 ## Python Verification & Distractor Anatomy Visualisation

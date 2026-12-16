@@ -53,8 +53,9 @@ Each cashflow is classified along two axes:
 ## ASSA Past-Paper & Examiner's Report Insights (2019–2026)
 - **Cashflow descriptions (`Oct 2026 Q1`, `May 2024 Q1`, `Nov 2023 Q2`, `May 2023 Q2`):** Candidates repeatedly lose easy marks by omitting *either* timing or amount certainty, or by failing to describe insurance contracts (e.g., **term assurance** in `May 2023 Q2` — one of the worst-answered questions — and a **one-year car insurance policy with monthly premiums** in `Oct 2026 Q1`).
 - **Piecewise $\delta(t)$ & continuous integration (`Oct 2026 Q2`, `Apr 2026 Q2`, `Nov 2024 Q2`, `Nov 2023 Q4`):** This appears in almost **every sitting**. Common examiner criticisms: (1) getting the **boundary constants** wrong on the 2nd and 3rd pieces of $A(0, t)$ (always check continuity at the splice points $t = t_1, t_2$!); (2) writing only a calculator-evaluated integral without showing the algebraic antiderivative; (3) in `May 2023 Q3`, trying to apply one constant equivalent annual rate over the whole period instead of separate interval integrals for each individual cashflow!
-- **Smart substitution trick (`Apr 2026 Q2`, `Oct 2026 Q2`):** Whenever $\rho(t)$ is proportional to $\delta(t)$—e.g. $\rho(t) = 140 + 4t = 2\,000(0.07 + 0.002t) = 2\,000\,\delta(t)$—use the exact identity:
+- **Smart substitution trick (`Apr 2026 Q2`, `Oct 2026 Q2`):** Whenever $\rho(t)$ is proportional to $\delta(t)$—e.g. $\rho(t) = 140 + 4t = 2\,000(0.07 + 0.002t) = 2\,000\,\delta(t)$—the present value integral collapses immediately via $u$-substitution to:
   $$\int_a^b c\,\delta(t)\,\exp\!\left(-\int_0^t \delta(s)\,ds\right)dt = c\Big[-v(t)\Big]_a^b = c\big(v(a) - v(b)\big).$$
+  *(See [the full step-by-step derivation and worked `Apr 2026 Q2` & `Oct 2026 Q2` exam solutions](#sec-smart-substitution) below — zero steps skipped!)*
 - **Real vs. money rates (`Sep 2020`, `Nov 2019`):** Do not waste exam time converting rates to annual effective rates when a $p$-thly effective rate matches the cashflow frequency directly; always check whether a quoted yield is nominal or real before applying the Fisher equation.
 :::
 
@@ -143,7 +144,10 @@ $$
 Integrating over $[t_1, t_2]$ gives the exact accumulation and discount factors:
 
 $$
-A(t_1, t_2) = \exp\!\left(\int_{t_1}^{t_2} \delta(s)\,ds\right), \qquad v(t_1, t_2) = \frac{1}{A(t_1, t_2)} = \exp\!\left(-\int_{t_1}^{t_2} \delta(s)\,ds\right).
+\begin{aligned}
+A(t_1, t_2) &= \exp\!\left(\int_{t_1}^{t_2} \delta(s)\,ds\right), \\
+v(t_1, t_2) &= \frac{1}{A(t_1, t_2)} = \exp\!\left(-\int_{t_1}^{t_2} \delta(s)\,ds\right).
+\end{aligned}
 $$
 
 The **equivalent annual effective rate of interest** $i_{\text{eq}}$ over $[t_1, t_2]$ (duration $T = t_2 - t_1 > 0$) satisfies $(1 + i_{\text{eq}})^T = A(t_1, t_2)$, so:
@@ -157,11 +161,280 @@ $$
 Core Rate Conversion Summary (ASSA A211)
 :::
 $$
-i^{(p)} = p\!\left[(1+i)^{1/p} - 1\right], \qquad
-d^{(p)} = p\!\left[1 - (1+i)^{-1/p}\right], \qquad
-\delta = \ln(1+i) = -\ln(1-d), \qquad
-\frac{i^{(p)}}{d^{(p)}} = \left(1 + \frac{i^{(p)}}{p}\right) = (1+i)^{1/p}.
+\begin{aligned}
+i^{(p)} &= p\!\left[(1+i)^{1/p} - 1\right], &
+d^{(p)} &= p\!\left[1 - (1+i)^{-1/p}\right], \\[6pt]
+\delta &= \ln(1+i) = -\ln(1-d), &
+\frac{i^{(p)}}{d^{(p)}} &= 1 + \frac{i^{(p)}}{p} = (1+i)^{1/p}.
+\end{aligned}
 $$
+:::
+
+### Continuous Cashflows & The $\rho(t) = c\,\delta(t)$ Substitution Method {#sec-smart-substitution}
+
+When a continuous payment stream is paid at rate $\rho(t)$ per annum from $t = a$ to $t = b$ under a time-varying force of interest $\delta(t)$, its **Present Value at $t = 0$** is:
+
+$$
+\text{PV}_0 = \int_a^b \rho(t)\,v(t)\,dt = \int_a^b \rho(t)\,\exp\!\left(-\int_0^t \delta(s)\,ds\right)dt,
+$$
+
+and its **Accumulated Value at any later date $T \ge b$** is:
+
+$$
+\text{FV}_T = \int_a^b \rho(t)\,A(t, T)\,dt = \int_a^b \rho(t)\,\exp\!\left(\int_t^T \delta(s)\,ds\right)dt = \text{PV}_0 \times A(0, T).
+$$
+
+#### Why Does the "Smart Substitution Trick" Exist? (Plain-English First Principles)
+
+Suppose $\delta(t) = 0.07 + 0.002t$. When you integrate $\delta(s)$ to build the discount factor, you get a **quadratic** inside the exponential:
+
+$$
+v(t) = \exp\!\left(-\int_0^t (0.07 + 0.002s)\,ds\right) = \exp\!\big(-0.07t - 0.001t^2\big).
+$$
+
+**Here is the catch from calculus:** you **cannot** integrate $\int e^{-0.07t - 0.001t^2}\,dt$ on its own — there is no closed-form antiderivative (for the exact same reason you cannot integrate the Normal bell curve $\int e^{-t^2}\,dt$ by hand!).
+
+So how can an ASSA exam possibly ask you to evaluate $\int_a^b \rho(t)\,e^{-0.07t - 0.001t^2}\,dt$ without a computer? **Only when the function $\rho(t)$ sitting in front of the exponential is a constant multiple of the derivative of the exponent!**
+
+Recall the **Chain Rule in reverse** (standard $u$-substitution):
+
+$$
+\frac{d}{dt}\Big(e^{f(t)}\Big) = f'(t)\,e^{f(t)}
+\quad \Longrightarrow \quad
+\int_a^b f'(t)\,e^{f(t)}\,dt = \Big[e^{f(t)}\Big]_a^b = e^{f(b)} - e^{f(a)}.
+$$
+
+Now choose $f(t)$ to be the exponent of the discount factor $v(t)$:
+
+$$
+f(t) := -\int_0^t \delta(s)\,ds \qquad \text{so that} \qquad v(t) = e^{f(t)}.
+$$
+
+1. **Differentiate $f(t)$ using the Fundamental Theorem of Calculus:** differentiating an integral simply recovers the function inside!
+   $$
+   f'(t) = -\delta(t).
+   $$
+2. **Differentiate $v(t) = e^{f(t)}$ using the Chain Rule:**
+   $$
+   \frac{d}{dt}\big[v(t)\big] = f'(t)\,e^{f(t)} = -\delta(t)\,v(t)
+   \quad \Longleftrightarrow \quad
+   \delta(t)\,v(t)\,dt = -dv(t).
+   $$
+3. **Now suppose $\rho(t)$ is a constant multiple of $\delta(t)$**, i.e. $\rho(t) = c\,\delta(t)$ for some constant $c$:
+   $$
+   \begin{aligned}
+   \text{PV}_0
+   &= \int_a^b \underbrace{c\,\delta(t)}_{\rho(t)}\,\underbrace{\exp\!\left(-\int_0^t \delta(s)\,ds\right)}_{v(t)}\,dt \\
+   &= -c \int_a^b \underbrace{\big(-\delta(t)\big)}_{f'(t)}\,\exp\!\Big(\underbrace{-\int_0^t \delta(s)\,ds}_{f(t)}\Big)\,dt \\
+   &= -c\,\Big[v(t)\Big]_a^b
+    = -c\,\big(v(b) - v(a)\big)
+    = \mathbf{c\,\big(v(a) - v(b)\big)}.
+   \end{aligned}
+   $$
+
+::: {.callout-tip}
+## How to Spot This Trick in 5 Seconds During the Exam
+Whenever you see a continuous cashflow rate $\rho(t)$ paired with a non-constant force of interest $\delta(t)$, **immediately divide $\rho(t)$ by $\delta(t)$**:
+
+$$
+c = \frac{\rho(t)}{\delta(t)}.
+$$
+
+- **If $c$ simplifies to a pure constant** (every $t$ cancels out!), you have a guaranteed exact $u$-substitution:
+  - `Apr 2026 Q2`: $\rho(t) = 140 + 4t$ and $\delta(t) = 0.07 + 0.002t \implies \frac{140}{0.07} = 2\,000$ and $\frac{4}{0.002} = 2\,000 \implies \mathbf{c = 2\,000}$.
+  - `Oct 2026 Q2`: on $(3, 7]$, $\rho(t) = 0.15t$ and $\delta(t) = 0.01t \implies \frac{0.15t}{0.01t} = \mathbf{15} \implies \mathbf{c = 15}$.
+- **What if $\rho(t)/\delta(t)$ is NOT constant?** Then either $\delta(t)$ is constant on that interval (so you integrate $e^{-\delta t}$ directly or use $\bar{a}_{\overline{n}|}$), or you split $\rho(t)$ into $c\,\delta(t)$ plus a simpler term.
+:::
+
+::: {.exam-box}
+**Worked Exam Example 1.3 (Full `ASSA A211 April 2026 Q2` — Every Step Shown in Full Detail!).**
+
+**Question.** The force of interest at time $t$ (measured in years) is:
+$$
+\delta(t) = 0.07 + 0.002t \qquad \text{for } t \ge 0.
+$$
+A continuous cashflow stream is paid into an investment account at an annual rate of $\rho(t) = 140 + 4t$ for a period of **four years**, starting at time zero ($0 \le t \le 4$).
+
+1. Calculate the **accumulated value** of this investment after **eight years** ($t = 8$). *(9 marks)*
+2. Calculate the **total interest earned** on the investment over the eight-year period. *(2 marks)*
+
+---
+
+**Solution to Part 1 — Method A (Explicit Textbook $u$-Substitution, Exact Examiners' Report Method):**
+
+- **Step 1 (Set up the integral — watch the limits carefully!):**
+  Deposits occur only from $t = 0$ to $t = 4$, so the outer integral runs from $0$ to $4$. Each tiny deposit $\rho(t)\,dt$ made at time $t$ sits in the account earning interest from time $t$ all the way to time $8$, so it gets multiplied by $A(t, 8) = \exp\!\left(\int_t^8 \delta(s)\,ds\right)$:
+  $$
+  \text{FV}_8 = \int_0^4 (140 + 4t)\,\exp\!\left(\int_t^8 (0.07 + 0.002s)\,ds\right)dt.
+  $$
+
+- **Step 2 (Evaluate the inner exponent integral from $s = t$ to $s = 8$):**
+  Integrate term-by-term ($\int 0.07\,ds = 0.07s$ and $\int 0.002s\,ds = \frac{0.002}{2}s^2 = 0.001s^2$):
+  $$
+  \begin{aligned}
+  \int_t^8 (0.07 + 0.002s)\,ds
+  &= \Big[0.07s + 0.001s^2\Big]_t^8 \\
+  &= \big(0.07(8) + 0.001(8^2)\big) - \big(0.07t + 0.001t^2\big) \\
+  &= (0.56 + 0.064) - 0.07t - 0.001t^2 \\
+  &= 0.624 - 0.07t - 0.001t^2.
+  \end{aligned}
+  $$
+
+- **Step 3 (Pull the constant exponential $e^{0.624}$ outside the integral):**
+  Using the law of indices $e^{0.624 - 0.07t - 0.001t^2} = e^{0.624}\cdot e^{-0.07t - 0.001t^2}$:
+  $$
+  \text{FV}_8 = e^{0.624}\int_0^4 (140 + 4t)\,e^{-0.07t - 0.001t^2}\,dt.
+  $$
+
+- **Step 4 (Perform the $u$-substitution — zero steps skipped!):**
+  Choose $u$ to be the **entire remaining exponent**:
+  $$
+  u = -0.07t - 0.001t^2.
+  $$
+  Differentiate $u$ with respect to $t$:
+  $$
+  \frac{du}{dt} = -0.07 - 0.002t \quad \Longrightarrow \quad du = (-0.07 - 0.002t)\,dt.
+  $$
+  Now compare the factor we **have** in the integrand (`140 + 4t`) with the factor we **need** for $du$ (`-0.07 - 0.002t`):
+  $$
+  \frac{140}{-0.07} = -2\,000, \qquad \frac{4}{-0.002} = -2\,000 \quad \Longrightarrow \quad 140 + 4t = -2\,000\,(-0.07 - 0.002t).
+  $$
+  *(Quick sanity check: multiplying back out gives $(-2\,000)(-0.07) = +140$ and $(-2\,000)(-0.002t) = +4t$ — exact match!)*
+
+- **Step 5 (Convert the integration limits from $t$ to $u$):**
+  - Lower limit $t = 0 \implies u(0) = -0.07(0) - 0.001(0)^2 = 0$.
+  - Upper limit $t = 4 \implies u(4) = -0.07(4) - 0.001(4^2) = -0.28 - 0.016 = -0.296$.
+
+- **Step 6 (Substitute $u$ and $du$, integrate $e^u$, and evaluate carefully):**
+  $$
+  \begin{aligned}
+  \text{FV}_8
+  &= e^{0.624}\int_0^4 (-2\,000)\underbrace{(-0.07 - 0.002t)\,dt}_{du}\,\underbrace{e^{-0.07t - 0.001t^2}}_{e^u} \\
+  &= -2\,000\,e^{0.624}\int_{0}^{-0.296} e^u\,du \\
+  &= -2\,000\,e^{0.624}\Big[e^u\Big]_{0}^{-0.296} \\
+  &= -2\,000\,e^{0.624}\big(e^{-0.296} - e^0\big) \\
+  &= +2\,000\,e^{0.624}\big(1 - e^{-0.296}\big) \\
+  &= 2\,000 \times 1.8663786 \times (1 - 0.7437874) \\
+  &= \mathbf{\text{R}956.38} \quad (\text{exact: R}956.379346).
+  \end{aligned}
+  $$
+
+---
+
+**Solution to Part 1 — Method B (Using the Two-Step $\text{PV}_0 = c\big(v(a)-v(b)\big)$ Shortcut!):**
+
+See how Method B produces the **exact same formula** in half the time and with far less chance of a sign error:
+
+1. **Spot $c$:** $\rho(t) = 140 + 4t = 2\,000(0.07 + 0.002t) = 2\,000\,\delta(t)$, so $c = 2\,000$ on $[a, b] = [0, 4]$.
+2. **Compute $v(0)$ and $v(4)$:**
+   $$
+   v(0) = e^{0} = 1, \qquad
+   v(4) = \exp\!\left(-\int_0^4 (0.07 + 0.002s)\,ds\right) = e^{-0.296} = 0.7437874.
+   $$
+3. **Instant Present Value at $t = 0$:**
+   $$
+   \text{PV}_0 = c\big(v(0) - v(4)\big) = 2\,000(1 - e^{-0.296}) = \text{R}512.4251.
+   $$
+4. **Accumulate $\text{PV}_0$ forward from $t = 0$ to $t = 8$** using $A(0, 8) = \exp\!\left(\int_0^8 (0.07 + 0.002s)\,ds\right) = e^{0.624} = 1.8663786$:
+   $$
+   \text{FV}_8 = \text{PV}_0 \times A(0, 8) = 2\,000(1 - e^{-0.296})\,e^{0.624} = \mathbf{\text{R}956.38}!
+   $$
+
+---
+
+**Solution to Part 2 (Total Interest Earned Over 8 Years):**
+
+Total interest earned is always **Final Accumulated Value minus Total Raw Principal Paid In** (with NO discounting on the principal!):
+
+1. **Compute total cash paid into the account over $t \in [0, 4]$:**
+   $$
+   \text{Total Principal} = \int_0^4 \rho(t)\,dt = \int_0^4 (140 + 4t)\,dt = \Big[140t + 2t^2\Big]_0^4 = 140(4) + 2(16) = 560 + 32 = \text{R}592.00.
+   $$
+2. **Subtract from the accumulated value at $t = 8$:**
+   $$
+   \text{Total Interest Earned} = \text{FV}_8 - \text{Total Principal} = 956.38 - 592.00 = \mathbf{\text{R}364.38}.
+   $$
+:::
+
+::: {.exam-box}
+**Worked Exam Example 1.4 (Full `ASSA A211 October 2026 Q2` — Piecewise $\delta(t)$ + The Exact Same Substitution Trick!).**
+
+**Question.** The annual force of interest $\delta(t)$ (for $t > 0$ in years) is:
+$$
+\delta(t) = \begin{cases}
+0.03, & 0 \le t < 3, \\
+0.01t, & t \ge 3.
+\end{cases}
+$$
+An investor receives a continuous payment stream between times $2$ and $7$ at annual rate:
+$$
+\rho(t) = \begin{cases}
+e^{0.05}, & 2 < t \le 3, \\
+0.15t, & 3 < t \le 7,
+\end{cases}
+$$
+in exchange for a lump sum invested at time $0$.
+
+1. Calculate the lump sum invested at time $0$ (i.e., $\text{PV}_0$). *(12 marks)*
+2. Suppose the switch point in $\delta(t)$ moves from $t = 3$ to $t = 5$ (so $\delta(t) = 0.03$ on $[0, 5)$ and $0.01t$ for $t \ge 5$). Explain, with reasons, how the lump sum at $t = 0$ changes relative to Part 1 (no further calculations required). *(3 marks)*
+
+---
+
+**Solution (Zero Skipped Steps):**
+
+**Part 1:** Split the payment stream at the splice boundary $t = 3$ into two pieces: $\text{PV}_0 = \text{PV}_1 + \text{PV}_2$.
+
+- **Step 1 (Build the continuous discount factor $v(t)$ across both regimes — NEVER reset at $t = 3$!):**
+  - For $0 \le t \le 3$:
+    $$
+    v(t) = \exp\!\left(-\int_0^t 0.03\,ds\right) = e^{-0.03t}.
+    $$
+    At the splice point $t = 3$: $v(3) = e^{-0.03(3)} = e^{-0.09} = 0.9139312$.
+  - For $t \ge 3$ (accumulate from $0 \to 3$, then $3 \to t$):
+    $$
+    v(t) = v(3)\exp\!\left(-\int_3^t 0.01s\,ds\right) = e^{-0.09}\exp\!\left(-\Big[0.005s^2\Big]_3^t\right) = e^{-0.09}\exp\!\big(-0.005t^2 + 0.045\big).
+    $$
+    At $t = 7$: $v(7) = e^{-0.09}\exp(-0.005(49) + 0.045) = e^{-0.09}e^{-0.20} = e^{-0.29} = 0.7482636$.
+
+- **Step 2 (Value Piece 1 on $2 < t \le 3$, where $\delta(t) = 0.03$ and $\rho(t) = e^{0.05}$ are BOTH constant):**
+  Since $\rho(t) = e^{0.05}$ is constant over $[2, 3]$ and $\delta = 0.03$ is constant over $[0, 3]$, integrate directly (or use $e^{-0.03\times 2} e^{0.05}\bar{a}_{\overline{1}|}$):
+  $$
+  \begin{aligned}
+  \text{PV}_1
+  &= \int_2^3 e^{0.05}\,e^{-0.03t}\,dt
+   = e^{0.05}\left[\frac{e^{-0.03t}}{-0.03}\right]_2^3 \\
+  &= e^{0.05}\,\frac{e^{-0.06} - e^{-0.09}}{0.03}
+   = 1.0512711 \times \frac{0.9417645 - 0.9139312}{0.03}
+   = \mathbf{0.975346}.
+  \end{aligned}
+  $$
+
+- **Step 3 (Value Piece 2 on $3 < t \le 7$, where $\rho(t) = 0.15t$ and $\delta(t) = 0.01t$):**
+  Check the ratio first!
+  $$
+  \frac{\rho(t)}{\delta(t)} = \frac{0.15t}{0.01t} = \mathbf{15} \quad (\text{pure constant } c = 15!).
+  $$
+  - *Via explicit $u$-substitution:*
+    $$
+    \text{PV}_2 = \int_3^7 0.15t\,e^{-0.09}\,e^{0.045}\,e^{-0.005t^2}\,dt.
+    $$
+    Let $u = -0.005t^2 \implies du = -0.01t\,dt$, so $0.15t\,dt = -15\,du$, with limits $u(3) = -0.045$ and $u(7) = -0.245$:
+    $$
+    \text{PV}_2 = -15\,e^{-0.09}\,e^{0.045}\Big[e^u\Big]_{-0.045}^{-0.245} = 15\,e^{-0.09}\,e^{0.045}\big(e^{-0.045} - e^{-0.245}\big) = 15\big(e^{-0.09} - e^{-0.29}\big).
+    $$
+  - *Via the instant shortcut $\text{PV}_2 = c\big(v(3) - v(7)\big)$:*
+    $$
+    \text{PV}_2 = 15\,\big(v(3) - v(7)\big) = 15\,(0.9139312 - 0.7482636) = 15 \times 0.1656676 = \mathbf{2.485014}.
+    $$
+  *(Both routes match to every single digit!)*
+
+- **Step 4 (Sum the two pieces):**
+  $$
+  \text{PV}_0 = \text{PV}_1 + \text{PV}_2 = 0.975346 + 2.485014 = \mathbf{3.460361}.
+  $$
+
+**Part 2 (Qualitative Change When Switch Moves From $t = 3$ to $t = 5$):**
+On the interval $t \in [3, 5)$, the old force of interest was $\delta_{\text{old}}(t) = 0.01t$, which grew from $3\%$ at $t = 3$ up to $5\%$ at $t = 5$. Under the new regime, $\delta_{\text{new}}(t) = 0.03$ stays strictly **lower** throughout $(3, 5)$ (and is identical everywhere else). Lower discounting rates mean every cashflow received after $t = 3$ has a **larger** present value — therefore the **lump sum invested at time $0$ will strictly INCREASE**!
 :::
 
 ## Real vs. Money (Nominal) Interest Rates (Syllabus 1.3)
@@ -326,6 +599,26 @@ print(f"  Integral(1->7) = {integral_val:.6f}")
 print(f"  Accumulated Value = R{acc_val:,.2f}")
 print(f"  Equivalent Annual Effective Rate i_eq = {i_eq*100:.4f}%")
 print(f"  Exact Real Effective Rate r = {r_real*100:.4f}%")
+
+# --- Verify Example 1.3 (ASSA A211 Apr 2026 Q2) numerically vs. closed form ---
+delta_apr = lambda s: 0.07 + 0.002 * s
+rho_apr = lambda t: 140.0 + 4.0 * t
+fv8_quad, _ = quad(lambda t: rho_apr(t) * np.exp(quad(delta_apr, t, 8.0)[0]), 0.0, 4.0)
+fv8_exact = 2000.0 * np.exp(0.624) * (1.0 - np.exp(-0.296))
+principal_apr, _ = quad(rho_apr, 0.0, 4.0)
+print(f"\nExample 1.3 (Apr 2026 Q2) Verification:")
+print(f"  FV_8 (exact u-sub) = R{fv8_exact:.6f} -> R{fv8_exact:.2f}")
+print(f"  FV_8 (quad check)  = R{fv8_quad:.6f} (abs err = {abs(fv8_exact - fv8_quad):.2e})")
+print(f"  Total Principal = R{principal_apr:.2f}, Total Interest = R{fv8_exact - principal_apr:.2f}")
+
+# --- Verify Example 1.4 (ASSA A211 Oct 2026 Q2) numerically vs. closed form ---
+v_oct = lambda t: np.exp(-0.03 * t) if t <= 3.0 else np.exp(-0.09 - 0.005 * (t**2 - 9.0))
+pv1_oct, _ = quad(lambda t: np.exp(0.05) * v_oct(t), 2.0, 3.0)
+pv2_oct_quad, _ = quad(lambda t: 0.15 * t * v_oct(t), 3.0, 7.0)
+pv2_oct_exact = 15.0 * (v_oct(3.0) - v_oct(7.0))
+print(f"\nExample 1.4 (Oct 2026 Q2) Verification:")
+print(f"  PV1 = {pv1_oct:.6f}, PV2 (exact) = {pv2_oct_exact:.6f}, PV2 (quad) = {pv2_oct_quad:.6f}")
+print(f"  Total Lump Sum PV_0 = {pv1_oct + pv2_oct_exact:.6f}")
 
 # --- Plot ---
 fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)

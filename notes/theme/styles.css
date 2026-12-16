@@ -172,3 +172,21 @@ body.quarto-dark .exam-box {
   border-color: rgba(230, 169, 74, 0.35);
   border-left-color: #E6A94A;
 }
+
+/* Prevent wide display equations from overflowing into the right TOC sidebar */
+.assa-formula-box,
+.exam-box,
+.theorem,
+.proof,
+.callout {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+mjx-container[jax="CHTML"][display="true"],
+.math.display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+}

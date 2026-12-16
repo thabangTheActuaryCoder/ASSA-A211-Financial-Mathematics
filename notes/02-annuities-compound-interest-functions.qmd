@@ -43,7 +43,14 @@ For integer term $n \ge 1$ and payment frequency $p \ge 1$ per year (total payme
 2. **Annual in advance (due):**
    $$\ddot{a}_{\overline{n}|} = \sum_{k=0}^{n-1} v^k = \frac{1 - v^n}{d} = (1+i)a_{\overline{n}|} = 1 + a_{\overline{n-1}|}, \qquad \ddot{s}_{\overline{n}|} = \frac{(1+i)^n - 1}{d}.$$
 3. **Payable $p$-thly in arrears & in advance:**
-   $$a_{\overline{n}|}^{(p)} = \frac{1 - v^n}{i^{(p)}}, \qquad s_{\overline{n}|}^{(p)} = \frac{(1+i)^n - 1}{i^{(p)}}, \qquad \ddot{a}_{\overline{n}|}^{(p)} = \frac{1 - v^n}{d^{(p)}}, \qquad \ddot{s}_{\overline{n}|}^{(p)} = \frac{(1+i)^n - 1}{d^{(p)}}.$$
+   $$
+   \begin{aligned}
+   a_{\overline{n}|}^{(p)} &= \frac{1 - v^n}{i^{(p)}}, &
+   s_{\overline{n}|}^{(p)} &= \frac{(1+i)^n - 1}{i^{(p)}}, \\[6pt]
+   \ddot{a}_{\overline{n}|}^{(p)} &= \frac{1 - v^n}{d^{(p)}}, &
+   \ddot{s}_{\overline{n}|}^{(p)} &= \frac{(1+i)^n - 1}{d^{(p)}}.
+   \end{aligned}
+   $$
 4. **Continuously payable at unit rate per year:**
    $$\bar{a}_{\overline{n}|} = \int_0^n v^t\,dt = \frac{1 - v^n}{\delta}, \qquad \bar{s}_{\overline{n}|} = \int_0^n (1+i)^{n-t}\,dt = \frac{(1+i)^n - 1}{\delta}.$$
 :::
@@ -53,11 +60,14 @@ We prove (3) and (4); (1) and (2) are the special cases $p = 1$.
 
 For $a_{\overline{n}|}^{(p)}$, payments of $1/p$ occur at times $1/p, 2/p, \dots, np/p = n$. Summing the finite geometric series with first term $v^{1/p}/p$, common ratio $v^{1/p}$, and $np$ terms:
 $$
-a_{\overline{n}|}^{(p)} = \frac{1}{p}\sum_{k=1}^{np} v^{k/p}
-= \frac{1}{p} \cdot \frac{v^{1/p}(1 - v^n)}{1 - v^{1/p}}
-= \frac{1 - v^n}{p\big(v^{-1/p} - 1\big)}
-= \frac{1 - v^n}{p\big((1+i)^{1/p} - 1\big)}
-= \frac{1 - v^n}{i^{(p)}}.
+\begin{aligned}
+a_{\overline{n}|}^{(p)}
+&= \frac{1}{p}\sum_{k=1}^{np} v^{k/p}
+ = \frac{1}{p} \cdot \frac{v^{1/p}(1 - v^n)}{1 - v^{1/p}} \\
+&= \frac{1 - v^n}{p\big(v^{-1/p} - 1\big)}
+ = \frac{1 - v^n}{p\big((1+i)^{1/p} - 1\big)}
+ = \frac{1 - v^n}{i^{(p)}}.
+\end{aligned}
 $$
 For $\ddot{a}_{\overline{n}|}^{(p)}$, each payment is shifted earlier by $1/p$ year, multiplying PV by $(1+i)^{1/p}$:
 $$
@@ -88,13 +98,13 @@ Notice the unifying **denominator rule**: every level unit annuity over $n$ year
 An annuity deferred for $m$ years makes its first payment in the $(m+1)$-th year. Discounting the standard annuity value at $t = m$ back to $t = 0$ by $v^m$ gives:
 
 $$
-{}_{m|}a_{\overline{n}|} = v^m a_{\overline{n}|} = a_{\overline{m+n}|} - a_{\overline{m}|}, \qquad
-{}_{m|}\ddot{a}_{\overline{n}|} = v^m \ddot{a}_{\overline{n}|} = \ddot{a}_{\overline{m+n}|} - \ddot{a}_{\overline{m}|},
-$$
-$$
-{}_{m|}a_{\overline{n}|}^{(p)} = v^m a_{\overline{n}|}^{(p)}, \qquad
-{}_{m|}\ddot{a}_{\overline{n}|}^{(p)} = v^m \ddot{a}_{\overline{n}|}^{(p)}, \qquad
-{}_{m|}\bar{a}_{\overline{n}|} = v^m \bar{a}_{\overline{n}|} = \bar{a}_{\overline{m+n}|} - \bar{a}_{\overline{m}|}.
+\begin{aligned}
+{}_{m|}a_{\overline{n}|} &= v^m a_{\overline{n}|} = a_{\overline{m+n}|} - a_{\overline{m}|}, &
+{}_{m|}\ddot{a}_{\overline{n}|} &= v^m \ddot{a}_{\overline{n}|} = \ddot{a}_{\overline{m+n}|} - \ddot{a}_{\overline{m}|}, \\[6pt]
+{}_{m|}a_{\overline{n}|}^{(p)} &= v^m a_{\overline{n}|}^{(p)}, &
+{}_{m|}\ddot{a}_{\overline{n}|}^{(p)} &= v^m \ddot{a}_{\overline{n}|}^{(p)}, \\[6pt]
+{}_{m|}\bar{a}_{\overline{n}|} &= v^m \bar{a}_{\overline{n}|} = \bar{a}_{\overline{m+n}|} - \bar{a}_{\overline{m}|}. & &
+\end{aligned}
 $$
 
 ::: {.callout-warning}

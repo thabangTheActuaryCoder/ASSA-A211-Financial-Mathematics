@@ -7,6 +7,13 @@
 [[Lecture Slides (PDF)](slides-pdf/L08_Project_Appraisal.pdf)]{.assa-pill .assa-pill-slate}
 :::
 
+
+::: {.chapter-epigraph}
+"Plans are nothing; planning is everything."
+
+[— Dwight D. Eisenhower]{.epigraph-author}
+:::
+
 Actuaries and corporate finance teams evaluate capital investments—such as launching a new insurance product, constructing infrastructure, or acquiring a portfolio—using discounted cashflow (DCF) criteria: **Net Present Value (NPV)**, **Accumulated Profit**, **Internal Rate of Return (IRR)**, **Payback Period (PP)**, and **Discounted Payback Period (DPP)** [@assa2027a211; @garrett2013introduction].
 
 ::: {.callout-tip}

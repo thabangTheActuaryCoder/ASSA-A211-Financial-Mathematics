@@ -7,6 +7,13 @@
 [[Lecture Slides (PDF)](slides-pdf/L05_Equations_of_Value_Loans.pdf)]{.assa-pill .assa-pill-slate}
 :::
 
+
+::: {.chapter-epigraph}
+"Balance is not something you find; it is something you create."
+
+[— Jana Kingsford]{.epigraph-author}
+:::
+
 Every pricing, yield-solving, and loan-amortisation problem in actuarial science reduces to a single unifying principle: the **equation of value** [@assa2027a211; @garrett2013introduction].
 
 ::: {.callout-tip}

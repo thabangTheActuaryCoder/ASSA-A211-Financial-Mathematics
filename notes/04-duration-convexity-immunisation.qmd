@@ -7,6 +7,13 @@
 [[Lecture Slides (PDF)](slides-pdf/L04_Duration_Convexity_Immunisation.pdf)]{.assa-pill .assa-pill-slate}
 :::
 
+
+::: {.chapter-epigraph}
+"The actuary must look to the future, not as a prophet, but as a careful navigator preparing for any wind."
+
+[— Frank M. Redington (spirit of immunisation)]{.epigraph-author}
+:::
+
 Life insurers and pension funds hold assets to back long-term liabilities. Because present values move inversely with interest rates, a mismatch between asset and liability cashflow timings exposes the fund to insolvency when yields shift. **Duration**, **convexity**, and **Redington's theory of immunisation** provide the mathematical toolkit to measure and neutralise this risk [@assa2027a211; @redington1952review].
 
 ::: {.callout-tip}

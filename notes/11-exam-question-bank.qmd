@@ -6,6 +6,13 @@
 [40 Exam-Grade Problems · Full Solutions]{.assa-pill .assa-pill-teal}
 :::
 
+
+::: {.chapter-epigraph}
+"Success is the sum of small efforts, repeated day in and day out."
+
+[— Robert Collier]{.epigraph-author}
+:::
+
 This chapter is your **all-in-one ASSA Subject A211 40-question exam preparation bank**, synthesised from four complete sources: **ActEd 2019 CM1/CT1 notes**, **Stephen J. Garrett (*An Introduction to the Mathematics of Finance: A Deterministic Approach*)**, **ASSA A211 past papers (2019–2026)**, and **IFoA CT1/CM1 past papers**. Every problem is calibrated at **Exam / Exam+ difficulty** so that sitting the actual ASSA paper feels familiar and manageable.
 
 ::: {.callout-tip}

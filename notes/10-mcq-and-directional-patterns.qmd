@@ -7,6 +7,13 @@
 [[Lecture Slides (PDF)](slides-pdf/L10_MCQ_Directional_Patterns.pdf)]{.assa-pill .assa-pill-slate}
 :::
 
+
+::: {.chapter-epigraph}
+"Clarity precedes mastery."
+
+[— Robin Sharma]{.epigraph-author}
+:::
+
 In multiple-choice assessments (online quizzes, university tests, SOA-style drills) and ASSA A211's growing bank of **zero-partial-credit objective & "No further calculations required" directional sub-questions** (`Sep 2021`, `May/Nov 2022`, `May 2023`, `May 2024 Q1`, `Apr 2026 Q4(iii) & Q7(ii)`, `Oct 2026 Q2(ii), Q5(ii) & Q7(ii)`), a single sign flip, off-by-one exponent, or conceptual trap forfeits the entire mark.
 
 Unlike open-ended calculations, **MCQs and directional questions follow highly predictable structural patterns**. Every wrong distractor is deliberately engineered from one of a small set of recurring candidate mistakes. Learn the **8 Pattern Rules** below and you can eliminate wrong options in seconds!

@@ -7,6 +7,13 @@
 [[Lecture Slides (PDF)](slides-pdf/L07_Equities_Property_Inflation.pdf)]{.assa-pill .assa-pill-slate}
 :::
 
+
+::: {.chapter-epigraph}
+"Someone is sitting in the shade today because someone planted a tree a long time ago."
+
+[— Warren Buffett]{.epigraph-author}
+:::
+
 Unlike fixed-interest bonds, **ordinary shares (equities)** and **freehold property** have no fixed maturity date and deliver cashflows (dividends or rental income) that are expected to grow over time—providing a long-term hedge against inflation [@assa2027a211; @garrett2013introduction].
 
 ::: {.callout-tip}

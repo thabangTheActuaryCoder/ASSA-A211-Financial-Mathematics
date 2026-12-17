@@ -7,6 +7,13 @@
 [[Lecture Slides (PDF)](slides-pdf/L01_Cashflow_Models_Interest_Rates.pdf)]{.assa-pill .assa-pill-slate}
 :::
 
+
+::: {.chapter-epigraph}
+"Small daily improvements over time lead to stunning results."
+
+[— Robin Sharma]{.epigraph-author}
+:::
+
 Financial mathematics models every contract—whether a bank deposit, a South African government bond, a home loan, or a life assurance policy—as a sequence of dated cashflows valued using an interest-rate model [@assa2027a211; @garrett2013introduction].
 
 ::: {.callout-tip}

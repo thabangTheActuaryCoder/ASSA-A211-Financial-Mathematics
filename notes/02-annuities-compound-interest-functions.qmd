@@ -7,6 +7,13 @@
 [[Lecture Slides (PDF)](slides-pdf/L02_Annuities_Compound_Interest_Functions.pdf)]{.assa-pill .assa-pill-slate}
 :::
 
+
+::: {.chapter-epigraph}
+"Discipline is choosing between what you want now and what you want most."
+
+[— Abraham Lincoln (attributed)]{.epigraph-author}
+:::
+
 Actuarial valuations rely on compact closed-form expressions for the present value (PV) and accumulated value (AV) of regular, deferred, continuous, and varying streams of cashflows [@assa2027a211; @ifoa2002tables].
 
 ::: {.callout-tip}

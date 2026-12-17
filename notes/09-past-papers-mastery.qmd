@@ -7,6 +7,13 @@
 [[Lecture Slides (PDF)](slides-pdf/L09_Past_Paper_Mastery_2019_2026.pdf)]{.assa-pill .assa-pill-slate}
 :::
 
+
+::: {.chapter-epigraph}
+"The more you sweat in training, the less you bleed in battle."
+
+[— Richard Marcinko]{.epigraph-author}
+:::
+
 Passing ASSA Subject A211 on the first attempt requires pairing **core theoretical mastery** (aligned to the **2019 CM1 Financial Mathematics notes** and the **2027 ASSA A211 Syllabus**) with **surgical exam technique** tuned to how ASSA examiners actually set questions and award marks [@assa2027a211].
 
 ::: {.callout-important}

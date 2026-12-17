@@ -7,6 +7,13 @@
 [[Lecture Slides (PDF)](slides-pdf/L06_Bonds_Fixed_Interest_Taxation.pdf)]{.assa-pill .assa-pill-slate}
 :::
 
+
+::: {.chapter-epigraph}
+"Price is what you pay. Value is what you get."
+
+[— Warren Buffett]{.epigraph-author}
+:::
+
 Fixed-interest securities (government bonds, corporate debentures) and inflation-linked bonds (such as South Africa's I-series SAGBs) are among the most heavily examined applications in ASSA Subject A211—particularly when **income tax**, **capital gains tax (CGT)**, **optional redemption dates**, and **indexation lags** are combined [@assa2027a211; @garrett2013introduction; @mccutcheon1986introduction].
 
 ::: {.callout-tip}

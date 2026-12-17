@@ -11,6 +11,13 @@
 :::
 :::
 
+
+::: {.chapter-epigraph}
+"Education is the most powerful weapon which you can use to change the world."
+
+[— Nelson Mandela]{.epigraph-author}
+:::
+
 Welcome to the interactive study notes and computational companion for **Subject A211 — Financial Mathematics** of the **Actuarial Society of South Africa (ASSA)**, aligned 100% to the **2027 Intermediate Technical Syllabus** [@assa2027a211].
 
 Subject A211 establishes the deterministic mathematical foundations of actuarial modelling: quantifying the time value of money, constructing equations of value, pricing fixed-interest securities, equities, and property, analysing the term structure of interest rates, immunising liability portfolios against interest-rate movements, and appraising capital investment projects.

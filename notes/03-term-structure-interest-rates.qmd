@@ -7,6 +7,13 @@
 [[Lecture Slides (PDF)](slides-pdf/L03_Term_Structure_Interest_Rates.pdf)]{.assa-pill .assa-pill-slate}
 :::
 
+
+::: {.chapter-epigraph}
+"The best way to predict the future is to understand the forces shaping the present."
+
+[— Peter Drucker (adapted)]{.epigraph-author}
+:::
+
 In practice, interest rates are not flat across maturities: a 1-year South African Treasury bill and a 20-year SAGB rarely offer the same yield. The **term structure of interest rates** captures how zero-coupon yields vary with term to maturity [@assa2027a211; @garrett2013introduction].
 
 ::: {.callout-tip}

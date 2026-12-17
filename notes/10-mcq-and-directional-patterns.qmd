@@ -434,3 +434,18 @@ ax2.legend(frameon=True, fontsize=8.1)
 plt.tight_layout()
 plt.show()
 ```
+
+---
+
+## Excel CBA Formula Snippets & Verified Results (A211 / CM1B)
+
+Use these exact copy-paste Excel formulas to solve core **A211 Financial Mathematics** calculations in seconds during computer-based / Excel assessments (every result matches our Python verification above):
+
+| A211 Task | Exact Excel Formula | Verified Result | Classic Excel Trap! |
+| :--- | :--- | :---: | :--- |
+| **Deferred Annuity PV (MCQ 2)** | `=-PV(6%, 8, 1000, 0, 0) * (1.06)^-4` | **`R 4,918.74`** | Last arg `0` = arrears (`1` = advance)! First payment at $t=5 \implies$ discount by $v^4$, NOT $v^5$! |
+| **Flat-Rate Loan True APR (MCQ 5)** | `=(1 + RATE(48, -5500, 200000))^12 - 1` | **`15.33%`** | `RATE()` returns **monthly** effective $j = 1.1960\%$ — NEVER forget `(1+j)^12 - 1`! |
+| **Project IRR & NPV (MCQ 8, X)** | `=IRR({-1000,700,500,200,200})` and `=-1000+NPV(10%, B2:B5)` | **`29.64%`** | Excel `=NPV(i, range)` starts at **$t = 1$** — NEVER include the $t = 0$ outlay inside `NPV()`! |
+| **Taxed Bond Price ($n=8$, MCQ 6)** | `=PV(4.3%, 8, -(1-0.18)*6, -103, 0)` | **`R 106.27`** | Both coupon & redemption must share the **same sign** inside `PV()`! |
+| **Macaulay Duration $\tau$** | `=SUMPRODUCT(A2:A10, B2:B10, (1+$E$1)^-A2:A10) / SUMPRODUCT(B2:B10, (1+$E$1)^-A2:A10)` | Exact $\tau$ | Volatility $\nu = \tau / (1 + i)$; Convexity multiplies by `t*(t+1)*(1+i)^-(t+2)`! |
+| **Irregular Dates IRR** | `=XIRR(B2:B10, A2:A10)` | Exact effective p.a. | `XIRR` automatically returns an **annual effective** rate using exact calendar day counts! |

@@ -322,6 +322,47 @@ $$
 ::: {.callout-tip collapse="true"}
 ## Reveal Full Step-by-Step Solution (Q8)
 
+```{python}
+#| label: fig-qbank-q8-timeline
+#| fig-cap: "Q8 Cashflow & Piecewise Force-of-Interest Number Line: marking the three δ(t) regimes, splice points t = 3 and t = 7, continuous deposit stream ρ(t) over [0, 7], and final accumulation to t = 10."
+#| echo: false
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+fig, ax = plt.subplots(figsize=(10.2, 3.0), dpi=130)
+ax.set_xlim(-0.5, 10.8); ax.set_ylim(-1.45, 1.85); ax.axis("off")
+
+ax.axvspan(0, 3, ymin=0.40, ymax=0.58, color=SLATE, alpha=0.14)
+ax.axvspan(3, 7, ymin=0.40, ymax=0.58, color=TEAL, alpha=0.14)
+ax.axvspan(7, 10, ymin=0.40, ymax=0.58, color=GOLD, alpha=0.14)
+
+ax.annotate("", xy=(10.5, 0), xytext=(-0.2, 0), arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.9))
+for t_val in (0, 3, 7, 10):
+    ax.plot([t_val, t_val], [-0.11, 0.11], color=SLATE_DEEP, lw=1.6)
+    ax.text(t_val, -0.22, f"$t={t_val}$", ha="center", va="top", fontsize=9, fontweight="bold", color=SLATE_DEEP)
+for sp in (3, 7):
+    ax.plot([sp, sp], [-0.55, 1.10], color=GOLD, ls="--", lw=1.6)
+
+ax.fill_between([0, 3], 0.14, 0.45, color=SLATE, alpha=0.28)
+ax.text(1.5, 0.30, r"$\rho=300$ p.a.", ha="center", va="center", fontsize=8.3, color=SLATE_DEEP, fontweight="bold")
+ax.fill_between([3, 7], 0.14, 0.45, color=TEAL, alpha=0.28)
+ax.text(5.0, 0.30, r"$\rho=35+5t=1000\delta(t)$", ha="center", va="center", fontsize=8.2, color=SLATE_DEEP, fontweight="bold")
+ax.text(8.5, 0.30, r"No new deposits ($\rho=0$)", ha="center", va="center", fontsize=8.1, color=GOLD, fontweight="bold")
+
+ax.text(1.5, -0.82, r"$\delta=0.05$" + "\n" + r"$v(3)=e^{-0.15}$", ha="center", va="top", fontsize=8.2, color=SLATE, fontweight="bold")
+ax.text(5.0, -0.82, r"$\delta=0.05+0.005(t-3)$" + "\n" + r"$v(7)=e^{-0.39}$", ha="center", va="top", fontsize=8.2, color=TEAL, fontweight="bold")
+ax.text(8.5, -0.82, r"$\delta=0.07$" + "\n" + r"$A(0,10)=e^{0.60}$", ha="center", va="top", fontsize=8.2, color=GOLD, fontweight="bold")
+
+arc = FancyArrowPatch((0.08, 0.65), (9.92, 0.65), connectionstyle="arc3,rad=-0.16",
+                      arrowstyle="-|>", mutation_scale=13, color=CRIMSON, lw=1.8)
+ax.add_patch(arc)
+ax.text(5.0, 1.48, r"$\mathrm{PV}_0 = \mathrm{R}1\,019.40 \;\times\,e^{0.60}\;=\; \mathrm{FV}_{10} = \mathrm{R}1\,857.47$",
+        ha="center", fontsize=9.2, color=CRIMSON, fontweight="bold")
+plt.tight_layout(); plt.show()
+```
+
 1. **Discount & accumulation factors (NEVER reset at splice points $t = 3$ and $t = 7$!):**
    - On $[0, 3]$: $\int_0^3 0.05\,ds = 0.15 \implies v(3) = e^{-0.15} = \mathbf{0.860708}$.
    - On $[3, 7]$: $\int_3^7 \big(0.05 + 0.005(s - 3)\big)\,ds = \big[0.05s + 0.0025(s-3)^2\big]_3^7 = (0.35 + 0.04) - (0.15 + 0) = 0.24$.
@@ -365,6 +406,49 @@ At a nominal interest rate of **$i^{(2)} = 8\%$ p.a.** compounded half-yearly, c
 
 ::: {.callout-tip collapse="true"}
 ## Reveal Full Step-by-Step Solution (Q9)
+
+```{python}
+#| label: fig-qbank-q9-timeline
+#| fig-cap: "Q9 Multi-Stage Contract Number Line: Inflow A (quarterly arrears over [0, 5]), Inflow B (5%-escalating annual payments at t = 6…15), and Outflow C (R8,000 maintenance every 3 years forever)."
+#| echo: false
+
+import matplotlib.pyplot as plt
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+fig, ax = plt.subplots(figsize=(10.2, 3.2), dpi=130)
+ax.set_xlim(-0.6, 17.5); ax.set_ylim(-1.45, 1.85); ax.axis("off")
+
+ax.annotate("", xy=(17.1, 0), xytext=(-0.2, 0), arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.9))
+for t_val in (0, 3, 5, 6, 9, 12, 15):
+    ax.plot([t_val, t_val], [-0.10, 0.10], color=SLATE_DEEP, lw=1.4)
+    ax.text(t_val, -0.20, f"${t_val}$", ha="center", va="top", fontsize=8.6,
+            fontweight="bold" if t_val in (0, 5, 6, 15) else "normal", color=SLATE_DEEP)
+
+# Inflow A: quarterly arrears over [0, 5]
+ax.fill_between([0, 5], 0.10, 0.55, color=TEAL, alpha=0.22)
+for x in (0.5, 1.5, 2.5, 3.5, 4.5, 5.0):
+    ax.annotate("", xy=(x, 0.58), xytext=(x, 0.05), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.4))
+ax.text(2.5, 0.72, "Inflow A: R9,600 p.a.\nquarterly arrears (5 yrs)",
+        ha="center", va="bottom", fontsize=8.3, color=TEAL, fontweight="bold")
+
+# Inflow B: escalating annual t = 6..15
+for k, x in enumerate(range(6, 16)):
+    h = 0.55 + 0.075 * k
+    ax.annotate("", xy=(x, h), xytext=(x, 0.05), arrowprops=dict(arrowstyle="-|>", color=SLATE, lw=1.7))
+ax.text(10.8, 1.38, r"Inflow B: $\mathrm{R}12\mathrm{k} \times 1.05^{k-1}$ ($t=6\ldots 15$, discount back $v^5$!)",
+        ha="center", va="bottom", fontsize=8.4, color=SLATE, fontweight="bold")
+
+# Outflow C: 3-yearly perpetuity at t = 3, 6, 9, 12, 15...
+for x in (3, 6, 9, 12, 15):
+    ax.annotate("", xy=(x, -0.95), xytext=(x, -0.05), arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.0))
+ax.text(16.2, -0.55, r"$\cdots \infty$", fontsize=11, color=CRIMSON, fontweight="bold")
+ax.text(9.0, -1.12, r"Outflow C: $-\mathrm{R}8\,000$ every 3 years forever ($j_3 = 1.0816^3 - 1$)",
+        ha="center", va="top", fontsize=8.4, color=CRIMSON, fontweight="bold")
+
+ax.set_title(r"Q9 Timeline at $i^{(2)} = 8\%$ ($i = 8.16\%$): $\mathrm{NPV}_0 = \mathrm{R}39\,317.81 + \mathrm{R}65\,827.42 - \mathrm{R}30\,152.38 = \mathrm{R}74\,992.85$",
+             fontsize=9.2, fontweight="bold", color=SLATE_DEEP, pad=4)
+plt.tight_layout(); plt.show()
+```
 
 - **Step 1 (Rates):** $i = (1.04)^2 - 1 = \mathbf{8.1600\%}$, $v = 1.0816^{-1}$, and $i^{(4)} = 4(1.0816^{1/4} - 1) = 0.0792156$.
 - **Step 2 (Inflow A — remember annual rate = $4 \times 2\,400 = \text{R}9\,600$ p.a.!):**
@@ -441,6 +525,43 @@ An insurer must pay **R180,000 at $t = 6$** and **R420,000 at $t = 11$** at a fl
 ::: {.callout-tip collapse="true"}
 ## Reveal Full Step-by-Step Solution (Q11)
 
+```{python}
+#| label: fig-qbank-q11-timeline
+#| fig-cap: "Q11 Redington Balance-Point Number Line: two ZCB assets at t = 4 and t = 14 straddle both liabilities at t = 6 and t = 11 around the shared fulcrum τ = 9.10 years, guaranteeing C_A = 101.08 > C_L = 84.56."
+#| echo: false
+
+import matplotlib.pyplot as plt
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+fig, ax = plt.subplots(figsize=(10.2, 3.1), dpi=130)
+ax.set_xlim(-0.5, 15.5); ax.set_ylim(-1.45, 1.85); ax.axis("off")
+
+ax.annotate("", xy=(15.1, 0), xytext=(-0.2, 0), arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.9))
+for t_val in (0, 4, 6, 9.0955, 11, 14):
+    lbl = r"$\tau=9.10$" if abs(t_val - 9.0955) < 0.01 else f"$t={int(t_val)}$"
+    ax.plot([t_val, t_val], [-0.10, 0.10], color=GOLD if abs(t_val - 9.0955) < 0.01 else SLATE_DEEP, lw=1.5)
+    ax.text(t_val, -0.20, lbl, ha="center", va="top", fontsize=8.6,
+            fontweight="bold", color=GOLD if abs(t_val - 9.0955) < 0.01 else SLATE_DEEP)
+
+ax.scatter([9.0955], [-0.08], marker="^", s=170, color=GOLD, edgecolor=SLATE_DEEP, zorder=6)
+
+# Assets (up)
+ax.annotate("", xy=(4, 1.15), xytext=(4, 0.06), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.5))
+ax.text(4, 1.24, r"$+F_4 = \mathrm{R}200.6\mathrm{k}$" + "\n" + r"($w_4=49.0\%$)", ha="center", va="bottom", fontsize=8.4, color=TEAL, fontweight="bold")
+ax.annotate("", xy=(14, 1.35), xytext=(14, 0.06), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.5))
+ax.text(14, 1.44, r"$+F_{14} = \mathrm{R}429.4\mathrm{k}$" + "\n" + r"($w_{14}=51.0\%$)", ha="center", va="bottom", fontsize=8.4, color=TEAL, fontweight="bold")
+
+# Liabilities (down)
+ax.annotate("", xy=(6, -0.95), xytext=(6, -0.06), arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.4))
+ax.text(6, -1.04, r"$-\mathrm{R}180\mathrm{k}$", ha="center", va="top", fontsize=8.5, color=CRIMSON, fontweight="bold")
+ax.annotate("", xy=(11, -1.20), xytext=(11, -0.06), arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.6))
+ax.text(11, -1.28, r"$-\mathrm{R}420\mathrm{k}$", ha="center", va="top", fontsize=8.5, color=CRIMSON, fontweight="bold")
+
+ax.text(9.10, 0.65, r"Wider asset spread: $4 < 6 < 11 < 14 \;\Rightarrow\; C_A=101.08 > C_L=84.56$",
+        ha="center", fontsize=8.7, color=SLATE_DEEP, fontweight="bold")
+plt.tight_layout(); plt.show()
+```
+
 1. **Liability metrics at $i_0 = 7.5\%$ ($v = 1.075^{-1}$):**
    - $V_L = 180\,000 v^6 + 420\,000 v^{11} = 116\,633.08 + 189\,564.13 = \mathbf{\text{R}306\,197.21}$.
    - $\tau_L = \frac{6(116\,633.08) + 11(189\,564.13)}{306\,197.21} = \mathbf{9.0955\text{ years}}$; $\quad \nu_L = \tau_L v = \mathbf{8.4609}$.
@@ -497,6 +618,41 @@ A homeowner borrows **R2,400,000** over **15 years** at **$i^{(12)} = 9.6\%$ p.a
 
 ::: {.callout-tip collapse="true"}
 ## Reveal Full Step-by-Step Solution (Q13)
+
+```{python}
+#| label: fig-qbank-q13-timeline
+#| fig-cap: "Q13 Mortgage Restructuring Number Line: 60 payments at 9.6%, followed by the R250k lump sum + jump to 10.8% at month 60, showing Option 1 (120 lower payments M') vs. Option 2 (103 full payments M + drop payment at month 104)."
+#| echo: false
+
+import matplotlib.pyplot as plt
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+fig, ax = plt.subplots(figsize=(10.2, 3.1), dpi=130)
+ax.set_xlim(-8, 192); ax.set_ylim(-1.45, 1.85); ax.axis("off")
+
+ax.axvspan(0, 60, ymin=0.40, ymax=0.58, color=SLATE, alpha=0.14)
+ax.axvspan(60, 164, ymin=0.40, ymax=0.58, color=TEAL, alpha=0.14)
+ax.axvspan(164, 180, ymin=0.40, ymax=0.58, color=GOLD, alpha=0.14)
+
+ax.annotate("", xy=(188, 0), xytext=(-3, 0), arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.9))
+for m, lbl in [(0, "m=0"), (60, "m=60\n(Yr 5)"), (163, "m=163"), (164, "m=164\n(Drop)"), (180, "m=180\n(Yr 15)")]:
+    ax.plot([m, m], [-0.10, 0.10], color=SLATE_DEEP, lw=1.4)
+    ax.text(m, -0.20, lbl, ha="center", va="top", fontsize=8.0, fontweight="bold" if m in (0, 60, 164, 180) else "normal", color=SLATE_DEEP)
+
+ax.annotate("", xy=(0, 1.15), xytext=(0, 0.06), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.5))
+ax.text(2, 1.24, r"Loan $+R2.4\mathrm{m}$", ha="left", va="bottom", fontsize=8.6, color=TEAL, fontweight="bold")
+
+ax.plot([60, 60], [-1.15, 1.25], color=GOLD, ls="--", lw=1.8)
+ax.annotate("", xy=(60, -1.05), xytext=(60, -0.06), arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.4))
+ax.text(60, -1.12, r"Extra $-\mathrm{R}250\mathrm{k}$", ha="center", va="top", fontsize=8.4, color=CRIMSON, fontweight="bold")
+ax.text(60, 1.30, r"$B_{60}^{\mathrm{pre}}=\mathrm{R}1.94\mathrm{m} \to B_{60}^{\mathrm{post}}=\mathrm{R}1.69\mathrm{m}$",
+        ha="center", va="bottom", fontsize=8.3, color=GOLD, fontweight="bold")
+
+ax.text(30, 0.35, r"Phase 1: $j=0.8\%$" + "\n" + r"$M=\mathrm{R}25\,206.41$", ha="center", va="bottom", fontsize=8.1, color=SLATE, fontweight="bold")
+ax.text(118, 0.35, r"Phase 2 ($j'=0.9\%$): keep term $\Rightarrow M'=\mathrm{R}23\,085.63$" + "\n" + r"OR keep $M \Rightarrow 103$ full + drop $\mathrm{R}5\,102.93$ at m=164!",
+        ha="center", va="bottom", fontsize=8.1, color=TEAL, fontweight="bold")
+plt.tight_layout(); plt.show()
+```
 
 1. Original monthly effective rate $j = \frac{9.6\%}{12} = 0.8\%$, $N = 180$ months:
    - $a_{\overline{180}|0.8\%} = 95.21388 \implies M = \dfrac{2\,400\,000}{95.21388} = \mathbf{\text{R}25\,206.41}$.
@@ -564,6 +720,41 @@ A 6-year **semi-annual** index-linked bond (per R100 nominal) pays real coupons 
 ::: {.callout-tip collapse="true"}
 ## Reveal Full Step-by-Step Solution (Q15)
 
+```{python}
+#| label: fig-qbank-q15-timeline
+#| fig-cap: "Q15 Semi-Annual Index-Linked Bond CPI Lag Number Line (L = 6 months): showing how Q(0) = 132.6 fixes the first coupon at t = 0.5 exactly, while t = 1.0…6.0 reference projected CPI Q(t - 0.5) leaving the lag factor 0.995418."
+#| echo: false
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+fig, ax = plt.subplots(figsize=(10.2, 2.9), dpi=130)
+ax.set_xlim(-0.8, 6.6); ax.set_ylim(-1.25, 1.85); ax.axis("off")
+
+ax.axvspan(-0.5, 0.0, ymin=0.28, ymax=0.65, color=SLATE, alpha=0.16)
+ax.text(-0.25, -0.78, "Known\nCPI", ha="center", va="top", fontsize=8.0, color=SLATE, fontweight="bold")
+
+ax.annotate("", xy=(6.4, 0), xytext=(-0.6, 0), arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.8))
+for x, lbl in [(-0.5, "$-0.5$\n$130.0$"), (0.0, "$0$\n$132.6$"), (0.5, "$0.5$"), (1.0, "$1.0$"), (5.5, "$5.5$"), (6.0, "$6.0$")]:
+    ax.plot([x, x], [-0.10, 0.10], color=SLATE_DEEP, lw=1.4)
+    ax.text(x, -0.20, lbl, ha="center", va="top", fontsize=8.2, fontweight="bold" if x in (-0.5, 0, 0.5, 6.0) else "normal", color=SLATE_DEEP)
+ax.text(3.25, -0.22, r"$\cdots$ semi-annual coupons ($e=5\%$, $r=3.5\%$) $\cdots$", ha="center", va="top", fontsize=8.3, color=SLATE)
+
+for src, dst, lbl, col in [(0.0, 0.5, r"$2\frac{132.6}{130}=\mathrm{R}2.04$", CRIMSON),
+                           (0.5, 1.0, r"$2\frac{Q(0.5)}{130}$", TEAL),
+                           (5.5, 6.0, r"$102\frac{Q(5.5)}{130}$", TEAL)]:
+    arc = FancyArrowPatch((src, 0.14), (dst, 0.14), connectionstyle="arc3,rad=-0.45",
+                          arrowstyle="-|>", mutation_scale=11, color=GOLD, lw=1.7)
+    ax.add_patch(arc)
+    ax.annotate("", xy=(dst, 1.05), xytext=(dst, 0.06), arrowprops=dict(arrowstyle="-|>", color=col, lw=2.1))
+    ax.text(dst, 1.15, lbl, ha="center", va="bottom", fontsize=8.2, color=col, fontweight="bold")
+
+ax.text(3.3, -0.95, r"Tail ($t=1.0\ldots 6.0$): lag factor $\frac{132.6}{130.0}(1.05)^{-0.5} = 0.995418$ $\Rightarrow$ $P = 1.96 + 100.42 = \mathrm{R}102.38$",
+        ha="center", fontsize=8.4, color=SLATE_DEEP, fontweight="bold")
+plt.tight_layout(); plt.show()
+```
+
 - **Step 1 (Nominal yield via Fisher):** $1 + i_{\text{nom}} = (1.035)(1.05) = 1.08675 \implies i_{\text{nom}} = \mathbf{8.6750\%}$.
 - **Step 2 (First coupon at $t = 0.5$ — reference index $Q(0) = 132.6$ is ALREADY KNOWN!):**
   $$
@@ -625,6 +816,47 @@ A project requires **R3,000,000 at $t = 0$**, plus continuous construction outfl
 
 ::: {.callout-tip collapse="true"}
 ## Reveal Full Step-by-Step Solution (Q17)
+
+```{python}
+#| label: fig-qbank-q17-timeline
+#| fig-cap: "Q17 Two-Rate Commercial Project Number Line: separating Year-1 construction, overdraft repayment [1, 6.08] at i_1 = 10%, and surplus accumulation [6.08, 8] at i_2 = 6.5% plus R400k salvage."
+#| echo: false
+
+import matplotlib.pyplot as plt
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+fig, ax = plt.subplots(figsize=(10.2, 3.0), dpi=130)
+ax.set_xlim(-0.6, 8.9); ax.set_ylim(-1.45, 1.85); ax.axis("off")
+
+ax.axvspan(0, 1, ymin=0.40, ymax=0.58, color=CRIMSON, alpha=0.14)
+ax.axvspan(1, 6.0785, ymin=0.40, ymax=0.58, color=GOLD, alpha=0.14)
+ax.axvspan(6.0785, 8, ymin=0.40, ymax=0.58, color=TEAL, alpha=0.16)
+
+ax.annotate("", xy=(8.6, 0), xytext=(-0.2, 0), arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.9))
+for x, lbl in [(0, "$t=0$"), (1, "$t=1$"), (6.0785, "DPP\n$6.08$y"), (8, "$t=8$")]:
+    ax.plot([x, x], [-0.11, 0.11], color=SLATE_DEEP, lw=1.5)
+    ax.text(x, -0.22, lbl, ha="center", va="top", fontsize=8.5, fontweight="bold", color=SLATE_DEEP)
+
+ax.annotate("", xy=(0, -1.15), xytext=(0, -0.05), arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.5))
+ax.text(0.10, -1.22, r"$-\mathrm{R}3.0\mathrm{m}$", ha="left", va="top", fontsize=8.5, color=CRIMSON, fontweight="bold")
+ax.fill_between([0, 1], -0.45, -0.12, color=CRIMSON, alpha=0.25)
+ax.text(0.5, 0.95, "Build:\n$-500\\mathrm{k}$/yr", ha="center", va="bottom", fontsize=8.0, color=CRIMSON, fontweight="bold")
+
+ax.fill_between([1, 8], 0.14, 0.44, color=TEAL, alpha=0.24)
+ax.text(4.5, 0.29, r"Continuous net inflow $+\mathrm{R}950\mathrm{k}$ p.a. over $[1, 8]$",
+        ha="center", va="center", fontsize=8.4, color=SLATE_DEEP, fontweight="bold")
+
+ax.plot([6.0785, 6.0785], [-0.95, 1.15], color=GOLD, ls="--", lw=1.8)
+ax.text(3.55, 0.98, r"Overdraft ($i_1=10\%$): pay off $B(1)=\mathrm{R}3.82\mathrm{m}$",
+        ha="center", va="bottom", fontsize=8.2, color=GOLD, fontweight="bold")
+ax.text(7.05, 0.98, r"Surplus ($i_2=6.5\%$)", ha="center", va="bottom", fontsize=8.2, color=TEAL, fontweight="bold")
+
+ax.annotate("", xy=(8, 1.05), xytext=(8, 0.44), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.3))
+ax.text(8.05, 0.78, r"$+400\mathrm{k}$" + "\nsalvage", ha="left", va="center", fontsize=8.1, color=TEAL, fontweight="bold")
+ax.text(6.0785, -1.05, r"$B(6.08)=0 \;\Rightarrow\; \mathrm{Profit}(8)=\mathrm{R}2\,340\,423.95$",
+        ha="center", va="top", fontsize=8.4, color=SLATE_DEEP, fontweight="bold")
+plt.tight_layout(); plt.show()
+```
 
 Let $\delta_1 = \ln(1.10) = 0.0953102$, $\delta_2 = \ln(1.065) = 0.0629748$, $v_1 = 1.10^{-1}$.
 
@@ -1197,6 +1429,50 @@ $$
 
 ::: {.callout-tip collapse="true"}
 ## Reveal Full Step-by-Step Solution (Q40)
+
+```{python}
+#| label: fig-qbank-q40-timeline
+#| fig-cap: "Q40 Capstone Number Line: purchase (-R96k), net R6k coupons reinvested across the δ(t) switch at t = 2 (6% → 8%), redemption (+R100k), and CGT (-R800) at t = 4."
+#| echo: false
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch
+
+CRIMSON, SLATE_DEEP, SLATE, TEAL, GOLD = "#C31330", "#2B3448", "#4E5A7A", "#1B7A78", "#C98A2B"
+fig, ax = plt.subplots(figsize=(10.2, 3.1), dpi=130)
+ax.set_xlim(-0.4, 4.7); ax.set_ylim(-1.45, 1.95); ax.axis("off")
+
+ax.axvspan(0, 2, ymin=0.40, ymax=0.58, color=SLATE, alpha=0.14)
+ax.axvspan(2, 4, ymin=0.40, ymax=0.58, color=TEAL, alpha=0.14)
+ax.plot([2, 2], [-0.55, 1.25], color=GOLD, ls="--", lw=1.6)
+
+ax.annotate("", xy=(4.45, 0), xytext=(-0.15, 0), arrowprops=dict(arrowstyle="-|>", color=SLATE_DEEP, lw=1.9))
+for t_val in range(5):
+    ax.plot([t_val, t_val], [-0.10, 0.10], color=SLATE_DEEP, lw=1.5)
+    ax.text(t_val, -0.20, f"$t={t_val}$", ha="center", va="top", fontsize=8.8, fontweight="bold", color=SLATE_DEEP)
+
+ax.annotate("", xy=(0, -1.15), xytext=(0, -0.05), arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.5))
+ax.text(0.06, -1.22, r"Buy $-\mathrm{R}96\mathrm{k}$", ha="left", va="top", fontsize=8.6, color=CRIMSON, fontweight="bold")
+
+for t_val in (1, 2, 3, 4):
+    ax.annotate("", xy=(t_val, 0.75), xytext=(t_val, 0.05), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.0))
+    ax.text(t_val, 0.80, r"$+\mathrm{R}6\mathrm{k}$", ha="center", va="bottom", fontsize=8.2, color=TEAL, fontweight="bold")
+
+ax.annotate("", xy=(4, 1.48), xytext=(4, 0.80), arrowprops=dict(arrowstyle="-|>", color=SLATE, lw=2.3))
+ax.text(4.06, 1.22, r"$+\mathrm{R}100\mathrm{k}$" + "\nredemp.", ha="left", va="center", fontsize=8.2, color=SLATE, fontweight="bold")
+ax.annotate("", xy=(4, -0.95), xytext=(4, -0.05), arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.0, ls="--"))
+ax.text(4.0, -1.04, r"CGT $-\mathrm{R}800$", ha="center", va="top", fontsize=8.2, color=CRIMSON, fontweight="bold")
+
+for src, lbl, rad in [(1, r"$\times e^{0.22}$", -0.28), (2, r"$\times e^{0.16}$", -0.24), (3, r"$\times e^{0.08}$", -0.26)]:
+    arc = FancyArrowPatch((src + 0.04, 0.98), (3.96, 1.02), connectionstyle=f"arc3,rad={rad}",
+                          arrowstyle="-|>", mutation_scale=11, color=GOLD, lw=1.4)
+    ax.add_patch(arc)
+ax.text(2.5, 1.62, r"Reinvest net coupons to $t=4$: $A(1,4)=e^{0.22},\; A(2,4)=e^{0.16},\; A(3,4)=e^{0.08} \;\Rightarrow\; W_4=\mathrm{R}126\,217.25$",
+        ha="center", fontsize=8.4, color=SLATE_DEEP, fontweight="bold")
+ax.text(1.0, -0.80, r"$\delta=0.06$", ha="center", fontsize=8.3, color=SLATE, fontweight="bold")
+ax.text(3.0, -0.80, r"$\delta=0.08$", ha="center", fontsize=8.3, color=TEAL, fontweight="bold")
+plt.tight_layout(); plt.show()
+```
 
 1. **Terminal Wealth $W_4$ at $t = 4$:**
    - Each annual net coupon is $0.75 \times 8\,000 = \mathbf{\text{R}6\,000}$ at $t = 1, 2, 3, 4$.

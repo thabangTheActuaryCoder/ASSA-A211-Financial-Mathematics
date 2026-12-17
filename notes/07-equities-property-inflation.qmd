@@ -334,7 +334,23 @@ plt.show()
 3. **Implied real yield from a nominal property or equity purchase price** (`May 2024 Q7`, `Example 7.1`):
    - *Look out for:* Solve for the nominal effective yield $i$ from the nominal cashflows first (or via linear interpolation), then convert to the exact real yield via $r = \frac{1+i}{1+e} - 1$.
 
-## Python Lab: Equity Sensitivity & Property Valuation Engine
+## Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' 1. Gordon Growth & Non-Dividend-Date Equity (D0 = 5, g = 4%, i = 10%, paid 4 months ago)
+Ex-Div Price (t = -1/3):   =(5 * 1.04) / (0.10 - 0.04)                  -->  R 86.67
+Price Today (t = 0):       =((5 * 1.04) / (0.10 - 0.04)) * (1.10)^(1/3) -->  R 89.46
+
+' 2. Property with k-Year Rent Reviews (Rent R0, growth g, yield i, review every k years)
+Effective k-yr factor:     a_dot_k_at_i = -PV(i, k, 1, 0, 1)
+Perpetual Property PV:     =R0 * a_dot_k_at_i / (1 - ((1+g)/(1+i))^k)
+```
+
+#### Python Verification
 
 ```{python}
 #| label: fig-equity-property
@@ -412,3 +428,5 @@ ax2.legend(frameon=True, fontsize=8.2)
 plt.tight_layout()
 plt.show()
 ```
+
+:::

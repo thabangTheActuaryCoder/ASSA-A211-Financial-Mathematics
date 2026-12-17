@@ -399,7 +399,22 @@ plt.show()
 5. **Flat rate vs. statutory APR** (UCT `CHAP9`):
    - *Look out for:* Total charge for credit $= mnX - L_0$, flat rate $= \frac{mnX - L_0}{n L_0}$, and statutory APR is the effective annual rate rounded down to the nearest $0.1\%$ (or to 2 d.p. unless stated otherwise in ASSA).
 
-## Python Lab: Loan Amortisation Engine & Flat Rate vs. APR Solver
+## Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Loan Amortisation & Flat-Rate APR (L0 = R200,000, n = 48 months, monthly payment = R5,500)
+Level Payment (at j):      =-PMT(j, n, L0, 0, 0)
+Interest in Period k:      =-IPMT(j, k, n, L0)     (or =j * Balance_{k-1})
+Capital in Period k:       =-PPMT(j, k, n, L0)     (or =Payment - Interest_k)
+Outstanding Balance L_k:   =-PV(j, n - k, Payment, 0, 0)
+True APR from Flat Rate:   =(1 + RATE(48, -5500, 200000))^12 - 1        -->  15.33%
+```
+
+#### Python Verification
 
 ```{python}
 #| label: fig-loan-amortisation
@@ -497,3 +512,5 @@ ax2.legend(frameon=True, fontsize=8.5)
 plt.tight_layout()
 plt.show()
 ```
+
+:::

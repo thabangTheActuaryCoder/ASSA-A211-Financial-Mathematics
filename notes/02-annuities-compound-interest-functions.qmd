@@ -554,7 +554,22 @@ plt.show()
 4. **Annuities payable every $k$ years ($k > 1$, e.g., biennial or 3-yearly maintenance costs)**:
    - *Look out for:* Treat $k$ years as one effective period with effective $k$-year rate $j = (1+i)^k - 1$, or apply the geometric-series denominator $i^{(1/k)} = \frac{1}{k}\big[(1+i)^k - 1\big]$.
 
-## Python Lab: Actuarial Compound-Interest Engine & Visualisation
+## Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Standard & Deferred Annuities at i = 6% (B1), n = 10 (B2), Payment = 1 (use negative PMT for +PV)
+a_10 (Arrears):            =-PV(B1, B2, 1, 0, 0)                        -->  7.3601
+a_dot_10 (Advance):        =-PV(B1, B2, 1, 0, 1)                        -->  7.8017
+s_10 (Accum Arrears):      =-FV(B1, B2, 1, 0, 0)                        -->  13.1808
+Deferred 4|a_8 (t=5..12):  =-PV(6%, 8, 1, 0, 0) * (1.06)^-4             -->  4.9187
+Increasing (Ia)_n:         =(a_dot_n - n * (1+i)^-n) / i   (or =SUMPRODUCT(t_range, (1+i)^-t_range))
+```
+
+#### Python Verification
 
 ```{python}
 #| label: fig-annuity-functions
@@ -667,3 +682,5 @@ ax2.legend(frameon=True, fontsize=8.5)
 plt.tight_layout()
 plt.show()
 ```
+
+:::

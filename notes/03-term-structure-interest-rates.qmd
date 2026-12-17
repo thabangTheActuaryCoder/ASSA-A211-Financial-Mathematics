@@ -328,7 +328,21 @@ plt.show()
 4. **Compare Expectations, Liquidity Preference, and Market Segmentation theories in a real-world scenario** (`May 2024 Q3`, `Ch14Slides`):
    - *Look out for:* Explain how **each** theory accounts for a **downward-sloping (inverted)** or **humped** curve (e.g., Liquidity Preference alone predicts upward sloping, so an inverted curve requires expected sharp short-rate cuts large enough to outweigh the positive liquidity premium!).
 
-## Python Lab: Yield Curve Bootstrapping & Nelson–Siegel Term Structure
+## Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Spot, Forward & Par Yield from Discount Factors v(t) = (1 + y_t)^-t
+Spot Rate y_n from P_n:    =(100 / P_n)^(1 / n) - 1
+1-Yr Forward f_{t,1}:      =((1 + y_{t+1})^(t+1) / (1 + y_t)^t) - 1
+n-Yr Par Yield yc_n:       =(1 - (1 + y_n)^-n) / SUM((1 + y_range)^-t_range)
+Bond Price from Spots:     =SUMPRODUCT(CF_range, (1 + y_range)^-t_range)
+```
+
+#### Python Verification
 
 ```{python}
 #| label: fig-term-structure
@@ -418,3 +432,5 @@ ax2.legend(frameon=True, fontsize=8.5)
 plt.tight_layout()
 plt.show()
 ```
+
+:::

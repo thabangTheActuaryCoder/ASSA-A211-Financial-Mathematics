@@ -379,7 +379,22 @@ plt.show()
 4. **Critically discuss why Redington immunisation fails or is costly in practice** (`May 2024 Q4`, `Nov 2024 Q4`):
    - *Look out for:* Always list at least 4 distinct points: (1) non-parallel shifts/twists, (2) large yield shocks, (3) continuous rebalancing & transaction costs, (4) unavailability of matching long-dated bonds / uncertain or defaultable cashflows.
 
-## Python Lab: Price–Yield Convexity & Redington Surplus Profile
+## Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Place times t in A2:A10, cashflows C_t in B2:B10, yield i in $E$1
+Present Value V(i):        =SUMPRODUCT(B2:B10, (1 + $E$1)^-A2:A10)
+Macaulay Duration (DMT):   =SUMPRODUCT(A2:A10, B2:B10, (1 + $E$1)^-A2:A10) / E2
+Modified Duration (Vol):   =E3 / (1 + $E$1)
+Convexity C(i):            =SUMPRODUCT(A2:A10, A2:A10+1, B2:B10, (1+$E$1)^-(A2:A10+2)) / E2
+Redington Check:           V_A = V_L,   DMT_A = DMT_L,   and   C_A > C_L (Spread_A > Spread_L)!
+```
+
+#### Python Verification
 
 ```{python}
 #| label: fig-redington-immunisation
@@ -478,3 +493,5 @@ ax2.legend(frameon=True, fontsize=8.5)
 plt.tight_layout()
 plt.show()
 ```
+
+:::

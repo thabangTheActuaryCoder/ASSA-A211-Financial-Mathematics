@@ -329,7 +329,21 @@ plt.show()
 3. **Critically evaluate PP, DPP, IRR, and NPV for a board decision** (`Sep 2025 Q8`, `Ch10Slides`):
    - *Look out for:* Beyond textbook pros/cons, mention **non-financial / strategic considerations** from the 2019 notes (`CM1-12`): cashflow & liquidity constraints, borrowing capacity, management/resource requirements, parameter uncertainty/sensitivity, and indirect strategic benefits.
 
-## Python Lab: Project Balance Trajectory & Mutually Exclusive Crossover Analysis
+## Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Cashflows at t = 0..4 in B2:B6 (e.g. Project X: -1000, 700, 500, 200, 200), hurdle rate i = 10%
+NPV (NEVER put t=0 inside NPV!):  =B2 + NPV(10%, B3:B6)                 -->  R 335.43
+Internal Rate of Return (IRR):    =IRR(B2:B6)                           -->  29.64%
+Irregular Dates IRR (dates in A): =XIRR(B2:B6, A2:A6)
+Differential Rate Roll-Up:        =IF(Bal_prev < 0, Bal_prev*(1+i_borrow), Bal_prev*(1+i_lend)) + CF_t
+```
+
+#### Python Verification
 
 ```{python}
 #| label: fig-project-appraisal
@@ -444,3 +458,5 @@ ax2.legend(frameon=True, fontsize=8.2)
 plt.tight_layout()
 plt.show()
 ```
+
+:::

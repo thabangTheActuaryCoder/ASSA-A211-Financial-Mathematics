@@ -5,6 +5,7 @@ project:
     - "slides-pdf/*.pdf"
 
 book:
+  favicon: images/khalanga-favicon.png
   title: "ASSA Subject A211: Financial Mathematics"
   subtitle: "Intermediate Technical Study Notes & Python Lab · Khalanga Actuarial Series"
   author: "Thabang Bongani Junior Baloyi"
@@ -38,10 +39,11 @@ book:
         - 06-bonds-fixed-interest-taxation.qmd
         - 07-equities-property-inflation.qmd
         - 08-project-appraisal.qmd
-    - part: "Part III: Past-Paper & MCQ Mastery (2019–2026)"
+    - part: "Part III: Past-Paper, MCQ & Question-Bank Mastery (2019–2026)"
       chapters:
         - 09-past-papers-mastery.qmd
         - 10-mcq-and-directional-patterns.qmd
+        - 11-exam-question-bank.qmd
     - references.qmd
 
 bibliography: references.bib

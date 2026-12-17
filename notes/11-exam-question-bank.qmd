@@ -22,6 +22,41 @@ This chapter is your **all-in-one ASSA Subject A211 40-question exam preparation
 - **Zero Numerical Drift:** Every calculation across **Q7–Q40** is independently verified in the **Python Verification Suite** at the bottom of this chapter.
 :::
 
+## Master Exam-Hack & Trick-Recognition Playbook (Spot the Shortcut in 5 Seconds!) {#sec-exam-tricks}
+
+The secret to finishing ASSA A211 with **20 minutes to spare** is **never grinding through brute-force algebra when a structural shortcut is hiding in plain sight**. Before touching your calculator on ANY question, scan the problem statement for these **15 instant recognition triggers**:
+
+| # | When You **SEE** This in the Question... | **IMMEDIATELY DO THIS** (5-Second Shortcut!) | Questions Using It |
+| :---: | :--- | :--- | :---: |
+| **1** | Non-constant $\delta(t)$ paired with continuous stream $\rho(t)$ | **Divide $\rho(t)/\delta(t)$ FIRST!** If it reduces to a constant $c$, skip integration by parts completely: $\text{PV}_0 = c\big(v(a) - v(b)\big)$! | Q8, Q22, Q20(9) |
+| **2** | *"Nominal rate compounded every $k$ years"* ($k > 1$) | Set $p = \mathbf{1/k}$ in $i^{(1/k)} = \frac{1}{k}\big[(1+i)^k - 1\big]$. Always verify $i^{(1/k)} > i$! | Q7, Q20(1) |
+| **3** | Comparing / ranking ANY two level annuities ($a$ or $s$) | **Ignore the numerator!** Flip $d < d^{(2)} < d^{(4)} < d^{(12)} < \delta < i^{(12)} < i^{(4)} < i^{(2)} < i$ when dividing. Higher $p$ pushes **arrears UP**, **advance DOWN** toward continuous! | Q2, Q20(2), Ch. 2 |
+| **4** | Messy algebraic annuity identity MCQ | **Plug $n = 1$ (and $i \to 0^+$) BEFORE doing algebra!** Using $a_{\overline{1}|}=v$, $\ddot{a}_{\overline{1}|}=1$, $s_{\overline{1}|}=1$, $\ddot{s}_{\overline{1}|}=1+i$, $(Ia)_{\overline{0}|}=0$ eliminates 3 distractors in 5 seconds! | Q20, Ch. 10 |
+| **5** | Payments escalating geometrically at compound rate $g$ | **Never sum term-by-term!** Switch to adjusted rate $j = \frac{i - g}{1 + g}$ and value in ONE line as $\frac{P_1}{1+g}\,a_{\overline{n}|\,j}$! | Q9, Q30 |
+| **6** | Payments occurring every $k$ years ($k > 1$, e.g. 3- or 6-yearly) | **Change the clock to $k$-year periods!** Use effective $k$-year rate $j_k = (1+i)^k - 1$ (level perpetuity $= C/j_k$; growing perpetuity $= C\frac{r}{1-r}$ with $r = (\frac{1+g}{1+i})^k$). | Q9, Q16, Q36 |
+| **7** | Escalating annuity where growth rate $g$ **EQUALS** yield $i$ | **STOP CALCULATING!** Every discounted cashflow $c_k v^k = c_1 v$ is identical $\implies \text{PV} = n\,c_1 v$ and **$\text{DMT} = \frac{n + 1}{2}$** instantly! | Q12 |
+| **8** | Two ZCBs at $t_1, t_2$ immunising a portfolio of DMT $\tau_L$ | **Skip 2×2 simultaneous equations!** Use the **Seesaw Weight Shortcut**: $w_2 = \dfrac{\tau_L - t_1}{t_2 - t_1}$, $w_1 = 1 - w_2$, then $F_k = w_k V_L (1+i)^{t_k}$! Straddling ($t_1 < \text{all } t_L < t_2$) guarantees $C_A > C_L$! | Q11, Q19, Q28 |
+| **9** | Single liability at $T$ with symmetric ZCBs at $T-m$ and $T+m$ | **Value at $t = T$ (NOT $t = 0$)!** Zero torque around $T$ gives $(1+i)^{2m} = F_2/F_1 \implies m = \frac{\ln(F_2/F_1)}{2\ln(1+i)}$ in 2 lines! | Ch. 4 Ex 4.4 |
+| **10** | Loan with grace/roll-up period OR mid-term rate/payment switch | **Move your equation-of-value date to the switch point!** Never drag everything back to $t = 0$; roll forward to the switch date and price Phase 2 cleanly from there! | Q13, Ch. 5 Ex 5.2 |
+| **11** | Loan with rounded instalments or a smaller final **drop payment** | Use **Prospective** ONLY when remaining payments are exact & level; switch immediately to **Retrospective** ($L_k = L_0(1+i)^k - X s_{\overline{k}|}$) for drop payments! | Q13, Q24 |
+| **12** | Bond with tax ($t_1, t_2$), serial tranches, or optional dates $[n_1, n_2]$ | **Run Garrett's 1-line test FIRST:** $i^{(p)} > (1-t_1)g_0 \implies$ **Capital Gain** (CGT applies, **latest $n_2$** worst); $i^{(p)} < (1-t_1)g_0 \implies$ **Capital Loss** (CGT $= 0$, **earliest $n_1$** worst). For serial loans, compute $K$ ONCE and use Makeham! *(Under indexed CGT, check BOTH $n_1$ and $n_2$!)* | Q14, Q32, Q33 |
+| **13** | Index-linked bond with positive CPI lag $L > 0$ | **Split into Head + Tail!** Value the 1–3 early coupons where $t - L \le 0$ individually using **known historical CPI** at $i_{\text{nom}} = (1+r)(1+e)-1$; collapse ALL remaining coupons + redemption into ONE real annuity $\times$ **lag factor** $\frac{Q(0)}{Q(-L)}(1+e)^{-L}$! | Q15, Ch. 6 Ex 6.3 |
+| **14** | Share or bond bought **between** dividend/coupon dates | **Value on the NEXT payment date first** (integer term!), add that payment if **cum-div** (exclude if **ex-div**), then discount back by $v^h$! | Q16, Q31 |
+| **15** | Two-rate project ($i_1 > i_2$) with early construction / marketing | **Collapse the entire messy early phase to ONE debt balance $B(t_0)$** at the end of construction/marketing at borrowing rate $i_1$; solve $B(t_0) = \rho\bar{a}_{\overline{\tau}|i_1}$ via $\ln$ for $t^* = t_0 + \tau$; accumulate post-$t^*$ surplus at $i_2$! | Q17, Ch. 8 Ex 8.3 |
+
+::: {.assa-formula-box}
+::: {.assa-formula-title}
+5-Second Sanity-Check Audit (Catch Calculator Slips Before Moving On!)
+:::
+- **Rates:** Always confirm $d < d^{(p)} < \delta < i^{(p)} < i < i^{(1/k)}$ and $\text{APR} \approx 2\,i_{\text{flat}}$.
+- **Yield Curves:** Upward spot curve $\implies yc_n < y_n < f_{n-1, 1}$; inverted curve $\implies f_{n-1, 1} < y_n < yc_n$.
+- **Bonds:** If $i^{(p)} > (1-t_1)g_0$, your price MUST satisfy $P < R$; if $i^{(p)} < (1-t_1)g_0$, your price MUST satisfy $P > R$; discount bond $\implies \text{GRY} > \text{Running Yield}$.
+- **Immunisation:** $\tau_L$ MUST lie strictly between the earliest and latest liability times; straddling ZCB weights MUST satisfy $0 < w_1, w_2 < 1$; any small shift $\pm\Delta i$ MUST produce positive surplus.
+- **Fund Returns:** Large inflow right before a crash $\implies \text{MWRR} < \text{TWRR}$; right before a rally $\implies \text{MWRR} > \text{TWRR}$.
+- **Perpetuity Duration Shortcut:** For any level perpetuity $P(i) = C/i$, differentiate $P(i)$ directly ($\nu = -P'/P = 1/i$, $\tau = (1+i)/i$) instead of summing infinite series!
+- **Crossover Rate Shortcut (`Q37`):** For two 3-year projects with equal initial outlay, $\text{NPV}_A - \text{NPV}_B = 0$ divides cleanly by $v > 0$ into a **quadratic** in $v$ — solve **exact** with the quadratic formula (zero trial-and-error interpolation needed!).
+:::
+
 ---
 
 ## Zone A — Bookwork, Cashflow Descriptions & Directional Questions
@@ -364,6 +399,7 @@ plt.tight_layout(); plt.show()
 ```
 
 1. **Discount & accumulation factors (NEVER reset at splice points $t = 3$ and $t = 7$!):**
+   *(Trick #1 Spotted: On $[3, 7]$, $\delta(t) = 0.035 + 0.005t$ and $\rho(t) = 35 + 5t = 1\,000\,\delta(t)$, so we skip integration by parts completely and jump straight to $1\,000(v(3) - v(7))$!)*
    - On $[0, 3]$: $\int_0^3 0.05\,ds = 0.15 \implies v(3) = e^{-0.15} = \mathbf{0.860708}$.
    - On $[3, 7]$: $\int_3^7 \big(0.05 + 0.005(s - 3)\big)\,ds = \big[0.05s + 0.0025(s-3)^2\big]_3^7 = (0.35 + 0.04) - (0.15 + 0) = 0.24$.
      Carry forward $v(3)$: $v(7) = e^{-0.15}e^{-0.24} = e^{-0.39} = \mathbf{0.677057}$.
@@ -451,6 +487,7 @@ plt.tight_layout(); plt.show()
 ```
 
 - **Step 1 (Rates):** $i = (1.04)^2 - 1 = \mathbf{8.1600\%}$, $v = 1.0816^{-1}$, and $i^{(4)} = 4(1.0816^{1/4} - 1) = 0.0792156$.
+  *(Tricks #5 & #6 Spotted: Value 10-year geometric growth in ONE line using adjusted rate $j = \frac{i-g}{1+g}$, and treat the 3-yearly perpetuity on a 3-year clock $j_3 = (1+i)^3 - 1$!)*
 - **Step 2 (Inflow A — remember annual rate = $4 \times 2\,400 = \text{R}9\,600$ p.a.!):**
   $$
   \text{PV}_A = 9\,600\,a_{\overline{5}|}^{(4)} = 9\,600\,\frac{1 - 1.0816^{-5}}{0.0792156} = \mathbf{\text{R}39\,317.81}.
@@ -563,6 +600,7 @@ plt.tight_layout(); plt.show()
 ```
 
 1. **Liability metrics at $i_0 = 7.5\%$ ($v = 1.075^{-1}$):**
+   *(Trick #8 Spotted: Skip solving 2×2 simultaneous equations for $F_4, F_{14}$! Once you have $\tau_L = 9.0955$, the seesaw weight shortcut gives $w_{14} = \frac{9.0955 - 4}{14 - 4} = 0.509546$ in 3 seconds!)*
    - $V_L = 180\,000 v^6 + 420\,000 v^{11} = 116\,633.08 + 189\,564.13 = \mathbf{\text{R}306\,197.21}$.
    - $\tau_L = \frac{6(116\,633.08) + 11(189\,564.13)}{306\,197.21} = \mathbf{9.0955\text{ years}}$; $\quad \nu_L = \tau_L v = \mathbf{8.4609}$.
    - $C_L = \frac{6(7)(116\,633.08) + 11(12)(189\,564.13)}{306\,197.21}\,v^2 = \mathbf{84.5588}$.
@@ -689,6 +727,7 @@ plt.tight_layout(); plt.show()
 ## Reveal Full Step-by-Step Solution (Q14)
 
 1. **Serial Loan via Garrett's Makeham-with-CGT:**
+   *(Trick #12 Spotted: NEVER price the 4 tranches one by one! Run $i^{(2)} > (1-t_1)g_0$ once, compute total $K$ once, and plug straight into Garrett's Makeham-with-CGT formula! For Part 2's indexed CGT, ALWAYS test both $n_1 = 6$ and $n_2 = 10$!)*
    - $C = 1.06 \times 2\,000\,000 = \text{R}2\,120\,000$ (each tranche $C_r = \text{R}530\,000$), gross annual coupon $DN = \text{R}140\,000$.
    - Capital Gain Test: $(1 - t_1)g_0 = \frac{0.72 \times 140\,000}{2\,120\,000} = 4.7547\% < i^{(2)} = 2(1.085^{1/2} - 1) = \mathbf{8.3267\%}$ $\implies$ **Capital Gain $\implies$ CGT applies!**
    - Total redemption PV: $K = 530\,000\,v^4 a_{\overline{4}|8.5\%} = 530\,000(0.721574)(3.275597) = \mathbf{\text{R}1\,252\,700.75}$, with $K/C = 0.5908966$.
@@ -756,6 +795,7 @@ plt.tight_layout(); plt.show()
 ```
 
 - **Step 1 (Nominal yield via Fisher):** $1 + i_{\text{nom}} = (1.035)(1.05) = 1.08675 \implies i_{\text{nom}} = \mathbf{8.6750\%}$.
+  *(Trick #13 Spotted: Only $t = 0.5$ uses known historical CPI $Q(0) = 132.6$; bundle ALL 11 remaining half-years into ONE real annuity $\times$ lag factor $\frac{132.6}{130}(1.05)^{-0.5}$ instead of discounting 12 coupons individually!)*
 - **Step 2 (First coupon at $t = 0.5$ — reference index $Q(0) = 132.6$ is ALREADY KNOWN!):**
   $$
   C_{0.5}^{\text{nom}} = 2 \times \frac{132.6}{130.0} = \text{R}2.0400 \implies \text{PV}_1 = \frac{2.0400}{(1.08675)^{0.5}} = \mathbf{\text{R}1.9569}.
@@ -859,6 +899,7 @@ plt.tight_layout(); plt.show()
 ```
 
 Let $\delta_1 = \ln(1.10) = 0.0953102$, $\delta_2 = \ln(1.065) = 0.0629748$, $v_1 = 1.10^{-1}$.
+*(Trick #15 Spotted: Roll both the R3m outlay AND the Year-1 continuous construction cost to ONE single debt balance $B(1)$ at $t = 1$, then solve for $\tau = t^* - 1$ directly with one $\ln$!)*
 
 1. **NPV at $i_1 = 10\%$:**
    $$
